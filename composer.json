@@ -1,0 +1,9 @@
+{
+    "name": "admin/cyber_crime_project",
+    "description": "Project to check mobile numbers against an Excel file",
+    "type": "project",
+    "minimum-stability": "stable",
+    "require": {
+        "phpoffice/phpspreadsheet": "^2.1"
+    }
+}
