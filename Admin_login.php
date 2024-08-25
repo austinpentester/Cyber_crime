@@ -15,6 +15,7 @@ if (isset($_COOKIE['role']) || isset($_COOKIE['user']) || isset($_COOKIE['token'
 
 }
 
+//hello test git
 // Check if form is submitted
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Retrieve form data
