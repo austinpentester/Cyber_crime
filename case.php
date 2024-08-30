@@ -3,8 +3,6 @@ include 'conn/conn.php';
 include 'function.php';
 include 'fun.php';
 
-/// verfing session
-// Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'super_admin'])) {
     if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
         $user = htmlspecialchars($_COOKIE['user']);
