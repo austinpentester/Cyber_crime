@@ -2,29 +2,54 @@
 
 include 'conn/conn.php';
 
+// delete function with where condition
+
+function deleteWhere($delete_id, $table)
+{
+    global $conn;
+    $sql = "DELETE FROM `$table` WHERE `id` = $delete_id";
+    if (mysqli_query($conn, $sql)) {
+        return true;
+
+    } else {
+        return false;
+    }
+}
+
+// Select All Data From DataBase
+function selectAll($table)
+{
+    global $conn;
+    $sql = "SELECT * FROM $table";
+    $result = mysqli_query($conn, $sql);
+
+    $data = [];
+
+    if (mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
+    }
+
+    return $data;
+}
+
 function delete_data($delete_id, $table)
 {
     global $conn;
 
-    // Ensure $delete_id is not empty and is an integer
     if (!empty($delete_id) && is_numeric($delete_id)) {
-        // Sanitize $delete_id to prevent SQL injection
         $delete_id = mysqli_real_escape_string($conn, $delete_id);
 
-        // Construct the SQL query
         $sql = "DELETE FROM `$table` WHERE `id` = $delete_id";
 
-        // Execute the query
         if (mysqli_query($conn, $sql)) {
-            // Redirect back to the previous page after successful deletion
             header("Location: " . $_SERVER['HTTP_REFERER']);
-            exit(); // Stop further execution
+            exit();
         } else {
-            // Handle errors
             echo "Error: " . mysqli_error($conn);
         }
     } else {
-        // Handle case where $delete_id is empty or not a valid integer
         echo "Error: Invalid or empty delete ID.";
     }
 }

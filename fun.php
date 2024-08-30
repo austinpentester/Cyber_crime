@@ -30,39 +30,6 @@ function activate($usrname)
 
 }
 
-// login function
-
-// password nu eruka orgumend la user input kudukanuim
-
-// function do_login($usrname, $passwor)
-// {
-//     // $hash = pwdencode($passwor);
-//     $role = 'admin';
-//     global $conn;
-//     $query = "SELECT * FROM admin WHERE username='$usrname'";
-//     $res = mysqli_query($conn, $query);
-//     if (mysqli_num_rows($res) > 0) {
-//         $row = mysqli_fetch_assoc($res);
-//         $a = $row['password'];
-//         $userId = $row['id'];
-//         $district = $row['district'];
-//         if ($a == $passwor) {
-//             $token = pwdencode(rand(100000, 999999));
-//             $expiry = time() + (86400 * 60);
-//             add_session($userId, $token, $expiry, $role, $district);
-//             return true;
-
-//         } else {
-
-//             return 0;
-
-//         }
-//     } else {
-//         return 0;
-//     }
-
-// }
-
 // cookie create source function
 
 function add_session($userId, $token, $expiry, $role, $district, $ipv4, $ipv6)

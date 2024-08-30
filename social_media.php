@@ -4,6 +4,7 @@ session_start();
 
 include 'conn/conn.php';
 include_once 'fun.php';
+include_once 'function.php';
 
 // Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
@@ -44,15 +45,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['social_media'])) {
     exit();
 }
 
-// Handle deletion of a station limit
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
     $id = $_POST['id'];
-
-    // Prepare and execute delete query
-    $stmt = $conn->prepare("DELETE FROM `add_application` WHERE `id` = ?");
-    $stmt->bind_param("i", $id);
-
-    if ($stmt->execute()) {
+    if (deleteWhere($id, 'add_application')) {
         $_SESSION['message'] = "Deleted successfully.";
     } else {
         $_SESSION['message'] = "Failed to delete .";
@@ -62,10 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
     exit();
 }
 
-// Fetch data from the database
-$query = "SELECT * FROM `add_application`";
-$result = $conn->query($query);
-$sub_divisions = $result->fetch_all(MYSQLI_ASSOC);
+$sub_divisions = selectAll('add_application');
 
 ?>
 
@@ -130,7 +122,7 @@ if (isset($_SESSION['message'])) {
                                 </thead>
                                 <tbody>
                                     <?php
-$id = 1;
+$id = 1; // S.NO
 foreach ($sub_divisions as $division): ?>
                                     <tr>
                                         <td><?php echo $id; ?></td>

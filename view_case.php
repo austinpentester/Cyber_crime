@@ -187,8 +187,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['Submitdomin'])) {
     }
 }
 
-// Get the current user ID from the session
-//$Current_user = $_SESSION['user_id'];
+
 $Current_user = $_COOKIE['user'];
 
 // Handle form submissions

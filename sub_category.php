@@ -4,6 +4,7 @@ session_start();
 
 include 'conn/conn.php';
 include_once 'fun.php';
+include 'function.php';
 
 // Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
@@ -26,15 +27,10 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
     exit();
 }
 
-// Handle addition of a new station limit
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sub_Category'])) {
     $sub_Category = $_POST['sub_Category'];
     $complint_type = $_POST['complint_type'];
-    // echo $sub_Category;
-    // die();
 
-    // Prepare and execute insert query
     $stmt = $conn->prepare("INSERT INTO `sub_category` (`complint_type`, `sub_Category`) VALUES (?, ?)");
     $stmt->bind_param("ss", $complint_type, $sub_Category);
 
@@ -44,38 +40,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sub_Category'])) {
         $_SESSION['message'] = "Failed";
     }
 
-    $stmt->close(); // Close the prepared statement
+    $stmt->close();
 
     header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
 
-// Handle deletion of a station limit
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
-    $id = $_POST['id'];
-
-    // Prepare and execute delete query
-    $stmt = $conn->prepare("DELETE FROM `sub_category` WHERE `id` = ?");
-    $stmt->bind_param("i", $id);
-
-    if ($stmt->execute()) {
+    if (deleteWhere($_POST['id'], 'add_application')) {
         $_SESSION['message'] = "Deleted successfully.";
     } else {
         $_SESSION['message'] = "Failed to delete .";
     }
-
     header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
 
-// Fetch data from the database
-$query = "SELECT * FROM `sub_category`";
-$result = $conn->query($query);
-$sub_divisions = $result->fetch_all(MYSQLI_ASSOC);
-
+$sub_divisions = selectAll('sub_category');
 ?>
-
-
 <?php include 'include/head.php';
 ?>
 
