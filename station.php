@@ -1,11 +1,8 @@
 <?php
-// Include database configuration
-
+include_once 'function.php';
 include 'conn/conn.php';
-session_start();
-// Check if the user is logged in
-
 include_once 'fun.php';
+session_start();
 
 // Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
@@ -28,53 +25,36 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
     exit();
 }
 
-// Handle addition of a new division
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add'])) {
-    $station_limit = $_POST['station_limit'];
-    $district = $_POST['district'];
-
-    // Prepare and execute insert query
-    $stmt = $conn->prepare("INSERT INTO `sub_division` (`Division`, `district`) VALUES (?, ?)");
-    $stmt->bind_param("ss", $station_limit, $district);
-
-    if ($stmt->execute()) {
+    $data = [
+        'Division' => $_POST['station_limit'],
+        'district' => $_POST['district'],
+    ];
+    if (insertData('sub_division', $data)) {
         $_SESSION['message'] = "Division added successfully.";
     } else {
         $_SESSION['message'] = "Failed to add division.";
     }
-
     header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
 
-// Handle deletion of a division
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
-    $division_id = $_POST['division_id'];
-
-    // Prepare and execute delete query
-    $stmt = $conn->prepare("DELETE FROM `sub_division` WHERE `id` = ?");
-    $stmt->bind_param("i", $division_id);
-
-    if ($stmt->execute()) {
+    if (deleteWhere($_POST['division_id'], 'sub_division')) {
         $_SESSION['message'] = "Division deleted successfully.";
     } else {
         $_SESSION['message'] = "Failed to delete division.";
     }
-
     header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
 
-// Handle addition of a new station limit
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_station'])) {
-    $sub_division = $_POST['sub_division'];
-    $station_limit = $_POST['station_limit'];
-
-    // Prepare and execute insert query
-    $stmt = $conn->prepare("INSERT INTO `station_limit` (`Sub Division`, `station_Limit`) VALUES (?, ?)");
-    $stmt->bind_param("ss", $sub_division, $station_limit);
-
-    if ($stmt->execute()) {
+    $data = [
+        'SubDivision' => $_POST['sub_division'],
+        'station_Limit' => $_POST['station_limit'],
+    ];
+    if (insertData('station_limit', $data)) {
         $_SESSION['message'] = "Station added successfully.";
     } else {
         $_SESSION['message'] = "Failed to add station.";
@@ -84,33 +64,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_station'])) {
     exit();
 }
 
-// Handle deletion of a station limit
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_station'])) {
-    $station_id = $_POST['station_id'];
-
-    // Prepare and execute delete query
-    $stmt = $conn->prepare("DELETE FROM `station_limit` WHERE `id` = ?");
-    $stmt->bind_param("i", $station_id);
-
-    if ($stmt->execute()) {
+    if (deleteWhere($_POST['station_id'], 'station_limit')) {
         $_SESSION['message'] = "Station deleted successfully.";
     } else {
         $_SESSION['message'] = "Failed to delete station.";
     }
-
     header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
 
-// Fetch data from the database
-$query = "SELECT * FROM `sub_division`";
-$result = $conn->query($query);
-$sub_divisions = $result->fetch_all(MYSQLI_ASSOC);
-
-// Fetch data from the districts
-$query = "SELECT * FROM `districts`";
-$result = $conn->query($query);
-$districts = $result->fetch_all(MYSQLI_ASSOC);
+$sub_divisions = selectAll('sub_division');
+$districts = selectAll('districts');
 
 if (isset($_POST['value'])) {
     // Handle AJAX request
@@ -124,7 +89,6 @@ if (isset($_POST['value'])) {
             $response[] = $row['Division']; // Fix the correct column name here
         }
     }
-
     echo json_encode($response);
     $conn->close();
     exit;
@@ -305,7 +269,7 @@ if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
         echo "<tr>";
         echo "<td>" . $id . "</td>";
-        echo "<td>" . $row["Sub Division"] . "</td>";
+        echo "<td>" . $row["SubDivision"] . "</td>";
         echo "<td>" . $row["station_Limit"] . "</td>";
         echo "<td>";
         echo "<form method='post' action=''>";

@@ -5,6 +5,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 include 'conn/conn.php';
 include_once 'fun.php';
+include_once 'function.php';
 
 // Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
@@ -54,20 +55,12 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['Register'])) {
     }
 }
 
-// End Insert Opration
-
-// Handle form submissions
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (isset($_POST['delete'])) {
-        $userId = $_POST['user_id'];
-        $query = "DELETE FROM `admin` WHERE `id` = $userId";
-        if (mysqli_query($conn, $query)) {
-            $_SESSION['message'] = 'Admin Delete successfully.';
-        } else {
-            $_SESSION['message'] = 'Failed to Delete user.';
-        }
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['delete'])) {
+    if (deleteWhere($_POST['user_id'], 'admin')) {
+        $_SESSION['message'] = 'Admin Delete successfully.';
+    } else {
+        $_SESSION['message'] = 'Failed to Delete user.';
     }
-
     header('Location: ' . $_SERVER['PHP_SELF']);
     exit;
 }
@@ -92,10 +85,7 @@ if ($result) {
     $_SESSION['message'] = 'Failed to fetch user data.';
 }
 
-// Fetch data from the districts
-$query = "SELECT * FROM `districts`";
-$result = $conn->query($query);
-$districts = $result->fetch_all(MYSQLI_ASSOC);
+$districts = selectAll('districts')
 ?>
 
 <?php include 'include/head.php';?>

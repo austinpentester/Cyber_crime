@@ -27,20 +27,15 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
     exit();
 }
 
-// Handle addition of a new station limit
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['social_media'])) {
-    $social_media = $_POST['social_media'];
-
-    // Prepare and execute insert query
-    $stmt = $conn->prepare("INSERT INTO `add_application` (`social_media`) VALUES (?)");
-    $stmt->bind_param("s", $social_media);
-
-    if ($stmt->execute()) {
+    $data = [
+        'social_media' => $_POST['social_media'],
+    ];
+    if (insertData('add_application', $data)) {
         $_SESSION['message'] = "Social Media added successfully.";
     } else {
         $_SESSION['message'] = "Failed to add station.";
     }
-
     header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }

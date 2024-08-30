@@ -1,11 +1,9 @@
 <?php
 session_start();
 // Check if the user is logged in
-
 include 'conn/conn.php';
 include_once 'fun.php';
 include 'function.php';
-
 // Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
     if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
@@ -28,26 +26,21 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sub_Category'])) {
-    $sub_Category = $_POST['sub_Category'];
-    $complint_type = $_POST['complint_type'];
-
-    $stmt = $conn->prepare("INSERT INTO `sub_category` (`complint_type`, `sub_Category`) VALUES (?, ?)");
-    $stmt->bind_param("ss", $complint_type, $sub_Category);
-
-    if ($stmt->execute()) {
+    $data = [
+        'complint_type' => $_POST['sub_Category'],
+        'sub_Category' => $_POST['complint_type'],
+    ];
+    if (insertData('sub_category', $data)) {
         $_SESSION['message'] = "Sub Category added successfully.";
     } else {
         $_SESSION['message'] = "Failed";
     }
-
-    $stmt->close();
-
     header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
-    if (deleteWhere($_POST['id'], 'add_application')) {
+    if (deleteWhere($_POST['id'], 'sub_category')) {
         $_SESSION['message'] = "Deleted successfully.";
     } else {
         $_SESSION['message'] = "Failed to delete .";
@@ -55,17 +48,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
     header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
-
 $sub_divisions = selectAll('sub_category');
 ?>
 <?php include 'include/head.php';
 ?>
 
 <body id="page-top">
-
     <!-- Page Wrapper -->
     <div id="wrapper">
-
         <!-- Sidebar -->
         <?php
 include 'include/sidebar.php';
@@ -149,15 +139,10 @@ endforeach;
                             </table>
                         </div>
                     </div>
-
-
-
                 </div>
                 <!-- /.container-fluid -->
-
             </div>
             <!-- End of Main Content -->
-
             <!-- Footer -->
             <?php include 'include/footer.php';?>
             <!-- End of Footer -->

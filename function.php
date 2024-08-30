@@ -34,6 +34,24 @@ function selectAll($table)
     return $data;
 }
 
+// insert opration code :-
+function insertData($tableName, $data)
+{
+    global $conn;
+    $columns = implode(", ", array_keys($data));
+    $values = implode(", ", array_map(function ($value) use ($conn) {
+        return "'" . mysqli_real_escape_string($conn, $value) . "'";
+    }, array_values($data)));
+
+    $query = "INSERT INTO $tableName ($columns) VALUES ($values)";
+    if (mysqli_query($conn, $query)) {
+        return true;
+    } else {
+        return "Error: " . mysqli_error($conn);
+    }
+
+}
+
 function delete_data($delete_id, $table)
 {
     global $conn;

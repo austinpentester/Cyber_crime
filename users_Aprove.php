@@ -1,10 +1,7 @@
 <?php
-// Include database configuration
-// Check if the user is logged in
-
 include 'conn/conn.php';
 include 'fun.php';
-
+include_once 'function.php';
 // Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['admin'])) {
     if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
@@ -28,9 +25,6 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['admin'])) {
 // Start session
 session_start();
 
-// if(isset($_COOKIE['']))
-
-// Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (isset($_POST['approve'])) {
         $userId = $_POST['user_id'];
@@ -41,17 +35,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['message'] = 'Failed to approve user.';
         }
     }
-
     if (isset($_POST['delete'])) {
-        $userId = $_POST['user_id'];
-        $query = "DELETE FROM `users` WHERE `id` = $userId";
-        if (mysqli_query($conn, $query)) {
+        if (deleteWhere($_POST['user_id'], 'users')) {
             $_SESSION['message'] = 'User deleted successfully.';
         } else {
             $_SESSION['message'] = 'Failed to delete user.';
         }
     }
-
     header('Location: ' . $_SERVER['PHP_SELF']);
     exit;
 }
