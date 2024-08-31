@@ -30,7 +30,7 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'sup
     exit();
 }
 
-// All delete code
+//  delete code
 
 // Check if the form is submitted for deleting a phone number
 if (isset($_POST['delete_id']) && isset($_POST['phone'])) {
@@ -51,7 +51,6 @@ if (isset($_POST['delete_id']) && isset($_POST['upi'])) {
     $data = $_POST['delete_id'];
     $table1 = 'upi';
     delete_data($data, $table1);
-    // echo 'hello';
 }
 
 // Check if the form is submitted for deleting a accused_data
@@ -59,7 +58,6 @@ if (isset($_POST['delete_id']) && isset($_POST['accused_name'])) {
     $data = $_POST['delete_id'];
     $table1 = 'accused_data';
     delete_data($data, $table1);
-    // echo 'hello';
 }
 
 // Check if the form is submitted for deleting a SMS number
@@ -67,7 +65,6 @@ if (isset($_POST['delete_id']) && isset($_POST['sms'])) {
     $data = $_POST['delete_id'];
     $table1 = 'sms';
     delete_data($data, $table1);
-    // echo 'hello';
 }
 
 // Check if the form is submitted for deleting a domin name
@@ -75,7 +72,6 @@ if (isset($_POST['delete_id']) && isset($_POST['domin'])) {
     $data = $_POST['delete_id'];
     $table1 = 'domin';
     delete_data($data, $table1);
-    // echo 'hello';
 }
 
 // Check if the form is submitted for deleting a Email
@@ -96,33 +92,30 @@ if (isset($_POST['delete_id']) && isset($_POST['imei'])) {
 
 // Handle form submissions
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['imei'])) {
-    // Check if the form is submitted for adding a IMEI Numeber
-    if (isset($_POST['imei'])) {
-        // Validate and sanitize input
-        $number = mysqli_real_escape_string($conn, $_POST['imei']);
-        $caseId = mysqli_real_escape_string($conn, $_GET['id']);
-        $case = mysqli_real_escape_string($conn, $_GET['case']);
-        $foc = mysqli_real_escape_string($conn, $_GET['FOC_no']);
-        // Check if the number already exists in the database
-        $matches = check_exists('imei', 'imei', $number);
-        if (!empty($matches)) {
-            $message = "This Value already exists with the following details:<br>";
-            foreach ($matches as $match) {
-                $message .= "Case: " . $match['case'] . ", No: " . $match['FOC_no'] . "<br>";
-            }
-            $_SESSION['message'] = $message;
+    $number = mysqli_real_escape_string($conn, $_POST['imei']);
+    $caseId = mysqli_real_escape_string($conn, $_GET['id']);
+    $case = mysqli_real_escape_string($conn, $_GET['case']);
+    $foc = mysqli_real_escape_string($conn, $_GET['FOC_no']);
+    // Check if the number already exists in the database
+    $matches = check_exists('imei', 'imei', $number);
+    if (!empty($matches)) {
+        $message = "This Value already exists with the following details:<br>";
+        foreach ($matches as $match) {
+            $message .= "Case: " . $match['case'] . ", No: " . $match['FOC_no'] . "<br>";
         }
-        // Insert the number into the database
-        $sql = "INSERT INTO `imei`(`imei`, `case`, `case_no`,`FOC_no`) VALUES ('$number','$case','$caseId','$foc')";
-        if (mysqli_query($conn, $sql)) {
-            // Success message or redirect to a success page
-            header("Location: " . $_SERVER['HTTP_REFERER']);
-            exit(); // Stop further execution
-        } else {
-            // Handle errors
-            echo "Error: " . mysqli_error($conn);
-        }
+        $_SESSION['message'] = $message;
     }
+    // Insert the number into the database
+    $sql = "INSERT INTO `imei`(`imei`, `case`, `case_no`,`FOC_no`) VALUES ('$number','$case','$caseId','$foc')";
+    if (mysqli_query($conn, $sql)) {
+        // Success message or redirect to a success page
+        header("Location: " . $_SERVER['HTTP_REFERER']);
+        exit(); // Stop further execution
+    } else {
+        // Handle errors
+        echo "Error: " . mysqli_error($conn);
+    }
+
 }
 
 // Handle form submissions
@@ -186,7 +179,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['Submitdomin'])) {
         }
     }
 }
-
 
 $Current_user = $_COOKIE['user'];
 
@@ -601,11 +593,7 @@ if (isset($_POST['status'])) {
 //Convert CSR To FIR Code
 
 if (isset($_POST['Convert'])) {
-
     $firno = $_POST['fir_no'];
-
-    // $sql = "INSERT INTO fir (fir_no, ncrp_no, place_of_Occurance, date_of_Occurance, DIR, complint_type, case_type, money_lost, year_of_recod, name, father_name, phone_no, village_name, pincode, sub_div, station_limit, address, case_active, case_date, remark, closed_date, gist_of_case, action_taken, investigator, Are_You_Not_Victim, Complainant_Name, Complainant_Father_Name, Complainant_Phone_Number, Complainant_Address, Complainant_relation, age, gender, Arrested_Date, Arrested_Place, Accused_Name, Accused_Address, Accused_Phone, Accused_Passport, Accused_IMEI, Accused_UPI)
-    //         VALUES ('$firno','$ncrp_no','$place_of_occ','$date_of_occ','$dir','$complint_type','$case_type','$money_lost','$year_of_recod','$name','$father_name','$phone_no','$village_name','$pincode','$sub_div','$station_limit','$address','$case_active','$case_date','$remark','$closed_date','$gist','$action_taken','$investigator','$are_You_Not_Victim','$complainant_Name','$complainant_Father_Name','$complainant_Phone_Number','$complainant_Address','$Complainant_relation',$age,'$gender','$arrested_date','$arrested_place','$accused_name','$acccused_address','$acccused_phone','$acccused_passport','$acccused_IMEI','$acccused_UPI');";
     $id = mysqli_real_escape_string($conn, $_GET['id']);
     $sql = "INSERT INTO fir (`fir_no`, `ncrp_no`, `place_of_Occurance`, `date_of_Occurance`, `DIR`, `complint_type`, `case_type`, `money_lost`, `year_of_recod`, `name`, `father_name`, `phone_no`, `village_name`, `pincode`, `sub_div`, `station_limit`, `address`, `case_active`, `case_date`, `remark`, `closed_date`, `gist_of_case`, `action_taken`, `investigator`, `Are_You_Not_Victim`, `Complainant_Name`, `Complainant_Father_Name`, `Complainant_Phone_Number`, `Complainant_Address`, `Complainant_relation`, `age`, `gender`, `Arrested_Date`, `Arrested_Place`, `Accused_Name`, `Accused_Address`, `Accused_Phone`, `Accused_Passport`, `Accused_IMEI`, `Accused_UPI`,`v_account_no`,`v_acc_name`,`v_bank`,`v_ifsc_code`,`branch`,`copy_csr`)
         SELECT '$firno', `ncrp_no`, `place_of_Occurance`, `date_of_Occurance`, `DIR`, `complint_type`, `case_type`, `money_lost`, `year_of_recod`, `name`, `father_name`, `phone_no`, `village_name`, `pincode`, `sub_div`, `station_limit`, `address`, `case_active`, `case_date`, `remark`, `closed_date`, `gist_of_case`, `action_taken`, `investigator`, `Are_You_Not_Victim`, `Complainant_Name`, `Complainant_Father_Name`, `Complainant_Phone_Number`, `Complainant_Address`, `Complainant_relation`, `age`, `gender`, `Arrested_Date`, `Arrested_Place`, `Accused_Name`, `Accused_Address`, `Accused_Phone`, `Accused_Passport`, `Accused_IMEI`, `Accused_UPI`,`v_account_no`,`v_acc_name`,`v_bank`,`v_ifsc_code`,`branch`,$id
@@ -618,7 +606,7 @@ if (isset($_POST['Convert'])) {
         if ($result = mysqli_query($conn, $sql)) {
 
             $_SESSION['message'] = 'CSR To FIR Converting Successfully';
-            header('Location: case.php'); // replace with your desired URL
+            header('Location: case.php');
             exit;
         }
 
@@ -1928,12 +1916,6 @@ if (isset($_GET['case']) && $_GET['case'] == 'CSR') {
             <!-- Modal Structure -->
 
             <?php
-// php csr to fir conventing
-
-// INSERT INTO fir (id, column1, column2, column3, ...)
-// SELECT id, column1, column2, column3, ...
-// FROM csr
-// WHERE id = your_row_id;
 
 ?>
 
@@ -2099,17 +2081,6 @@ if (isset($_GET['case']) && $_GET['case'] == 'CSR') {
 
 
     });
-    // this is use to if Accused_arested
-
-    // $(document).ready(function() {
-    //     $('#status').on('change', function() {
-    //         if ($(this).val() == "Accused Arrested") {
-    //             $('.Accused_arrested').css('display', 'block');
-    //         } else {
-    //             $('.Accused_arrested').css('display', 'none');
-    //         }
-    //     });
-    // });
     </script>
 
 

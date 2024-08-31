@@ -4,8 +4,7 @@ include 'conn/conn.php';
 include_once 'function.php';
 include_once 'fun.php';
 
-session_start(); // Start the session
-
+session_start();
 if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
     if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
         $user = htmlspecialchars($_COOKIE['user']);
@@ -30,39 +29,17 @@ $current_user = $_SESSION['user_id'];
 $current_district = $_SESSION['district'];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Retrieve form data
-    $csr_no = $_POST['csr_no'];
-    $ncrp_no = $_POST['ncrp_no'];
-    $place_of_Occurance = $_POST['place_of_Occurance'];
-    $date_of_Occurance = $_POST['date_of_Occurance'];
-    $DIR = $_POST['DIR'];
-    $money_lost = $_POST['money_lost'];
-    $year_of_recod = $_POST['year_of_recod'];
-    $complint_type = $_POST['complint_type'];
-    $merg = $csr_no . "/" . $year_of_recod;
-    $sub_category = $_POST['sub_category'];
-
-    // Prepare and bind
-    $stmt = $conn->prepare("INSERT INTO `csr` (csr_no, ncrp_no, place_of_Occurance, date_of_Occurance, DIR, complint_type, money_lost, year_of_recod, investigator, district,case_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    if ($stmt === false) {
-        die('Prepare failed: ' . htmlspecialchars($conn->error));
-    }
-
-    $bind = $stmt->bind_param("sssssssssss", $merg, $ncrp_no, $place_of_Occurance, $date_of_Occurance, $DIR, $complint_type, $money_lost, $year_of_recod, $current_user, $current_district, $sub_category);
-    if ($bind === false) {
-        die('Bind failed: ' . htmlspecialchars($stmt->error));
-    }
-
-    // Execute the query
-    if ($stmt->execute()) {
+    $formData = $_POST;
+    $merg = $formData['csr_no'] . "/" . $formData['year_of_recod'];
+    $formData['investigator'] = $current_user;
+    $formData['csr_no'] = $merg;
+    if (insertData('csr', $formData)) {
         $_SESSION['message'] = ['type' => 'success', 'text' => $merg . ' CSR Created Successfully'];
-        // Redirect to avoid resubmission
         header("Location: " . $_SERVER['PHP_SELF']);
         exit();
     } else {
         $_SESSION['message'] = ['type' => 'danger', 'text' => $stmt->error];
     }
-
     $stmt->close();
 }
 
@@ -83,7 +60,7 @@ if (isset($_POST['value'])) {
     $conn->close();
     exit;
 }
-$sub_types = fetch_all('sub_category');
+$sub_types = selectAll('sub_category');
 
 $conn->close();
 ?>
@@ -168,7 +145,7 @@ if (isset($_SESSION['message'])) {
                                     <div class="form-group col-md-6">
                                         <label for="sub_category">Sub Category <span
                                                 style="color: red;">*</span></label>
-                                        <select class="form-control" id="sub_category" name="sub_category" required>
+                                        <select class="form-control" id="case_type" name="case_type" required>
                                             <option selected>Select Sub Category</option>
                                             <?php
 foreach ($sub_types as $sub_type) {
