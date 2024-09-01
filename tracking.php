@@ -348,18 +348,7 @@ endforeach;
         <i class="fas fa-angle-up"></i>
     </a>
 
-    <script>
-    $(document).ready(function() {
-        $('#dataTable').DataTable();
-        $('#dataTable2').DataTable();
-        // JavaScript to hide the alert after 2 seconds
-        setTimeout(function() {
-            $(".alert-success").fadeOut("slow", function() {
-                $(this).remove();
-            });
-        }, 2000); // Time in milliseconds (2000 ms = 2 seconds)
-    });
-    </script>
+    <script src='js/custom_scripts/tracking.js'></script>
     <!-- Bootstrap core JavaScript-->
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>

@@ -300,40 +300,4 @@ if ($result->num_rows > 0) {
     <script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.print.min.js"></script>
 
 
-    <script>
-    $(document).ready(function() {
-        $('#dataTable').DataTable({
-            dom: 'Bfrtip',
-            lengthChange: true,
-            lengthMenu: [
-                [10, 25, 50, -1],
-                [10, 25, 50, "All"]
-            ],
-            buttons: [
-                'copy', 'csv', 'excel', 'pdf', 'print'
-            ],
-        });
-
-    });
-    $(document).ready(function() {
-        $('#dataTable2').DataTable({
-            dom: 'Bfrtip',
-            lengthChange: true,
-            lengthMenu: [
-                [10, 25, 50, -1],
-                [10, 25, 50, "All"]
-            ],
-            buttons: [
-                'copy', 'csv', 'excel', 'pdf', 'print'
-            ],
-        });
-    });
-    // JavaScript to hide the alert after 3 seconds
-    $(document).ready(function() {
-        setTimeout(function() {
-            $(".alert-success").fadeOut("slow", function() {
-                $(this).remove();
-            });
-        }, 2000); // Time in milliseconds (3000 ms = 3 seconds)
-    });
-    </script>
+    <script src="js/custom_scripts/case.js"></script>
