@@ -1231,10 +1231,8 @@ if (mysqli_num_rows($result) > 0) {
                                                                 aria-label="Default select example" required>
                                                                 <option selected disabled>Select Application</option>
                                                                 <?php
-// Fetch data from the database
-$query = "SELECT * FROM `add_application`";
-$result = $conn->query($query);
-$socialapps = $result->fetch_all(MYSQLI_ASSOC);
+
+$socialapps = selectAll('add_application');
 foreach ($socialapps as $socialapp) {
     ?>
                                                                 <option

@@ -91,29 +91,3 @@ function invalid_session($user, $token, $district, $role)
     return mysqli_query($conn, $sql);
 
 }
-
-function do_singup($user, $email, $passwd, $cpasswd)
-{
-
-    global $conn;
-
-    $enpass = pwdencode($passwd);
-    $cenpass = pwdencode($cpasswd);
-    $otp = otpgen();
-
-    if (!$conn) {
-        die("Connection failed: " . mysqli_connect_error());
-    }
-
-    $sql = "INSERT INTO `register` (`id`, `uname1`, `email`, `upswd1`, `upswd2`, `singup_time`, `blocked`, `active`, `otp`) VALUES (NULL, '$user', '$email', '$enpass', '$cenpass', current_timestamp(), '0', '0', '$otp');";
-
-    if (mysqli_query($conn, $sql)) {
-        return 1;
-
-    } else {
-        return 0;
-
-    }
-    mysqli_close($conn);
-
-}

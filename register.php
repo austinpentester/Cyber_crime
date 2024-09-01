@@ -6,15 +6,28 @@ error_reporting(E_ALL);
 session_start();
 // Include database configuration
 include 'conn/conn.php';
+function selectAll($table)
+{
+    global $conn;
+    $sql = "SELECT * FROM $table";
+    $result = mysqli_query($conn, $sql);
 
-// Separate handling for form submission and AJAX request
+    $data = [];
+
+    if (mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
+    }
+
+    return $data;
+}
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (isset($_POST['full_name'])) {
         // Handle form submission
         $full_name = htmlspecialchars(trim($_POST['full_name']));
         $gender = htmlspecialchars(trim($_POST['gender']));
-        // $station_Limit = htmlspecialchars(trim($_POST['station_Limit']));
-        // $sub_division = htmlspecialchars(trim($_POST['sub_division']));
         $district = htmlspecialchars(trim($_POST['district']));
         $email = filter_var(trim($_POST['email']), FILTER_SANITIZE_EMAIL);
         $phone_number = htmlspecialchars(trim($_POST['phone_number']));
@@ -73,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         if ($result->num_rows > 0) {
             while ($row = $result->fetch_assoc()) {
-                $response[] = $row['Division']; // Fix the correct column name here
+                $response[] = $row['Division'];
             }
         }
 
@@ -83,10 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 
-// Fetch data from the districts
-$query = "SELECT * FROM `districts`";
-$result = $conn->query($query);
-$districts = $result->fetch_all(MYSQLI_ASSOC);
+$districts = selectAll('districts')
 ?>
 
 <!DOCTYPE html>

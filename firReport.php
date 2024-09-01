@@ -23,7 +23,7 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'sup
     exit();
 }
 include 'function.php';
-$sub_types = fetch_all('sub_category');
+$sub_types = selectAll('sub_category');
 
 session_start();
 

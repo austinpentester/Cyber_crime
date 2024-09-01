@@ -305,27 +305,6 @@ function fetchUser_track($data, $from, $to, $col2)
     return $users;
 }
 
-// fetch all data  from  data base
-function fetch_all($table)
-{
-    global $conn;
-
-    $table = mysqli_real_escape_string($conn, $table);
-
-    $sql = "SELECT * FROM `$table`";
-    $result = mysqli_query($conn, $sql);
-
-    $data = []; // Initialize as an empty array
-
-    if (mysqli_num_rows($result) > 0) {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $data[] = $row;
-        }
-    }
-
-    return $data;
-}
-
 // this is function is used to filter the report
 
 // filtter without date

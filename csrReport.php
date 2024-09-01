@@ -1,7 +1,5 @@
 <?php
 
-
-
 include 'conn/conn.php';
 include_once 'fun.php';
 // Verifying session
@@ -14,25 +12,24 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'sup
 
         if (!verfi_session($user, $token, $district, $role)) {
             header('Location: logout.php');
-            exit(); 
+            exit();
         }
     } else {
         header('Location: logout.php');
-        exit(); 
+        exit();
     }
 } else {
     header('Location: logout.php');
     exit();
 }
 include 'function.php';
-$sub_types = fetch_all('sub_category');
+$sub_types = selectAll('sub_category');
 
 session_start();
 
-
 // Fetch FIR records from the database
 $current_user = $_COOKIE['user'];
-if(isset($_GET['filter'])){
+if (isset($_GET['filter'])) {
     // Get filter values from form
     $startDate = isset($_GET['startDate']) ? $_GET['startDate'] : '';
     $endDate = isset($_GET['endDate']) ? $_GET['endDate'] : '';
@@ -43,71 +40,68 @@ if(isset($_GET['filter'])){
     $sub_category = isset($_GET['sub_category']) ? $_GET['sub_category'] : '';
     $gender = isset($_GET['gender']) ? $_GET['gender'] : '';
 
-
     // echo $action_taken;
     // die();
 
-    if($_COOKIE['role'] == 'user'){
+    if ($_COOKIE['role'] == 'user') {
         $investigator = $_COOKIE['user'];
         $sql = "SELECT * FROM csr WHERE `investigator`='$investigator'";
-    }elseif($_COOKIE['role'] == 'admin'){
+    } elseif ($_COOKIE['role'] == 'admin') {
         $district = $_COOKIE['district'];
         $sql = "SELECT * FROM csr WHERE `district`='$district'";
-    }elseif($_COOKIE['role'] == 'super_admin'){
-    
+    } elseif ($_COOKIE['role'] == 'super_admin') {
+
         $sql = "SELECT * FROM csr WHERE 1=1";
     }
 
-
-    if($action_taken){
+    if ($action_taken) {
         $sql .= " AND `action_taken` = '$action_taken'";
     }
-    if($sub_category){
+    if ($sub_category) {
         $sql .= " AND `case_type` = '$sub_category'";
     }
-    if($complaintType){
+    if ($complaintType) {
         $sql .= " AND `complint_type` = '$complaintType'";
     }
-    if($startDate && $endDate){
+    if ($startDate && $endDate) {
         $sql .= " AND `DIR` BETWEEN '$startDate' AND '$endDate'";
     }
-    if($agefrom && $ageto){
+    if ($agefrom && $ageto) {
         $sql .= " AND `age` BETWEEN '$agefrom' AND '$ageto'";
-    }    
-    if($gender){
+    }
+    if ($gender) {
         $sql .= " AND `gender` = '$gender'";
-    }  
+    }
 
     $res = mysqli_query($conn, $sql);
 
-}else{
-    if($_COOKIE['role'] == 'user'){
+} else {
+    if ($_COOKIE['role'] == 'user') {
         $investigator = $_COOKIE['user'];
         $sql = "SELECT * FROM csr WHERE `investigator`='$investigator'";
         $res = mysqli_query($conn, $sql);
 
-    }elseif($_COOKIE['role'] == 'admin'){
+    } elseif ($_COOKIE['role'] == 'admin') {
         $district = $_COOKIE['district'];
         $sql = "SELECT * FROM csr WHERE `district`='$district'";
         $res = mysqli_query($conn, $sql);
-    }elseif($_COOKIE['role'] == 'super_admin'){
-       
+    } elseif ($_COOKIE['role'] == 'super_admin') {
+
         $sql = "SELECT * FROM csr WHERE 1=1";
         $res = mysqli_query($conn, $sql);
     }
 }
 
-
 ?>
-<?php include 'include/head.php'; ?>
+<?php include 'include/head.php';?>
 
 
 <body id="page-top">
     <div id="wrapper">
-        <?php include 'include/sidebar.php'; ?>
+        <?php include 'include/sidebar.php';?>
         <div id="content-wrapper" class="d-flex flex-column">
             <div id="content">
-                <?php include 'include/topbar.php'; ?>
+                <?php include 'include/topbar.php';?>
                 <div class="container-fluid">
                     <h4 class="pb-5">CSR Report</h4>
 
@@ -202,10 +196,10 @@ if(isset($_GET['filter'])){
                                                     value="<?php echo isset($_GET['sub_category']) ? $_GET['sub_category'] : ''; ?>">
                                                     <?php echo isset($_GET['sub_category']) ? $_GET['sub_category'] : 'ALL'; ?>
                                                 </option>
-                                                <?php foreach ($sub_types as $sub_type) { ?>
-                                                <option value="<?= $sub_type['sub_Category'] ?>">
-                                                    <?= $sub_type['sub_Category'] ?></option>
-                                                <?php } ?>
+                                                <?php foreach ($sub_types as $sub_type) {?>
+                                                <option value="<?=$sub_type['sub_Category']?>">
+                                                    <?=$sub_type['sub_Category']?></option>
+                                                <?php }?>
                                             </select>
                                         </div>
                                     </div>
@@ -237,34 +231,34 @@ if(isset($_GET['filter'])){
                         </thead>
                         <tbody>
                             <?php
-        // Check if any records were returned
-        if (mysqli_num_rows($res) > 0) {
-            // Output data of each row
-            $id = 1;
-            while ($row = mysqli_fetch_assoc($res)) {
-                echo "<tr>";
-                echo "<td>" . $id . "</td>";
-                echo "<td>" . $row["ncrp_no"] . "</td>";
-                echo "<td>" . $row["csr_no"] . "</td>";
-                echo "<td>" . $row["money_lost"] . "</td>";
-                echo "<td>" . $row["complint_type"] . "</td>";
-                echo "<td>" . $row["date_of_Occurance"] . "</td>";
-                echo "<td>" . $row["DIR"] . "</td>";
-                echo "<td>" . $row["gist_of_case"] . "</td>";
-                echo "<td>" . $row["action_taken"] . "</td>";
-                echo "</tr>";
-                $id++;
-            }
-        } else {
-            echo "<tr><td colspan='9'>No records found</td></tr>";
-        }
-        ?>
+// Check if any records were returned
+if (mysqli_num_rows($res) > 0) {
+    // Output data of each row
+    $id = 1;
+    while ($row = mysqli_fetch_assoc($res)) {
+        echo "<tr>";
+        echo "<td>" . $id . "</td>";
+        echo "<td>" . $row["ncrp_no"] . "</td>";
+        echo "<td>" . $row["csr_no"] . "</td>";
+        echo "<td>" . $row["money_lost"] . "</td>";
+        echo "<td>" . $row["complint_type"] . "</td>";
+        echo "<td>" . $row["date_of_Occurance"] . "</td>";
+        echo "<td>" . $row["DIR"] . "</td>";
+        echo "<td>" . $row["gist_of_case"] . "</td>";
+        echo "<td>" . $row["action_taken"] . "</td>";
+        echo "</tr>";
+        $id++;
+    }
+} else {
+    echo "<tr><td colspan='9'>No records found</td></tr>";
+}
+?>
                         </tbody>
                     </table>
 
                 </div>
             </div>
-            <?php include 'include/footer.php'; ?>
+            <?php include 'include/footer.php';?>
         </div>
     </div>
     <a class="scroll-to-top rounded" href="#page-top">
@@ -290,7 +284,7 @@ if(isset($_GET['filter'])){
     <script>
     $(document).ready(function() {
 
-        // this is for data table code 
+        // this is for data table code
         $('#dataTable1').DataTable({
             dom: 'Bfrtip',
             lengthChange: true,

@@ -26,8 +26,6 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'sup
 session_start();
 
 if (isset($_GET['deleteFIR']) && $_COOKIE['role'] == 'user') {
-    $id = $_GET['deleteFIR'];
-    $sql = "DELETE FROM fir WHERE id='$id'";
     delete_crimeData('acc_numbers', 'FIR', $id);
     delete_crimeData('sms', 'FIR', $id);
     delete_crimeData('upi', 'FIR', $id);
@@ -36,7 +34,7 @@ if (isset($_GET['deleteFIR']) && $_COOKIE['role'] == 'user') {
     delete_crimeData('email', 'FIR', $id);
     delete_crimeData('domin', 'FIR', $id);
     delete_crimeData('imei', 'FIR', $id);
-    if ($conn->query($sql) === true) {
+    if (deleteWhere($_GET['deleteFIR'], 'fir')) {
         $_SESSION['message'] = 'FIR Deleted Successfully';
     } else {
         $_SESSION['message'] = 'Error deleting FIR: ' . $conn->error;
