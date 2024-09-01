@@ -172,15 +172,7 @@ foreach ($sub_types as $sub_type) {
                 </div>
             </div>
             <!-- End of Main Content -->
-            <script>
-            // Hide the alert after 3 seconds
-            setTimeout(function() {
-                var alertElement = document.getElementById('alertMessage');
-                if (alertElement) {
-                    alertElement.style.display = 'none';
-                }
-            }, 3000); // 3000 milliseconds = 3 seconds
-            </script>
+           
             <!-- Footer -->
             <?php include 'include/footer.php';?>
             <!-- End of Footer -->
@@ -195,26 +187,7 @@ foreach ($sub_types as $sub_type) {
 
 
 
-    <script>
-    $(document).ready(function() {
-        $("#moneyloss").hide();
-        $("#complint_type").change(function() {
-            var selected = $('#complint_type').val();
-            console.log(selected);
-
-            if (selected === 'Financial') {
-                $("#moneyloss").show();
-                $("#money_lost").attr("required", "required");
-            } else {
-                $("#moneyloss").hide();
-                $("#money_lost").removeAttr("required");
-
-
-            }
-
-        });
-    });
-    </script>
+    <script src="js/custom_scripts/CSR.js"></script>
 
 </body>
 

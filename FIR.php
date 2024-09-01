@@ -171,26 +171,7 @@ foreach ($sub_types as $sub_type) {
     <a class="scroll-to-top rounded" href="#page-top">
         <i class="fas fa-angle-up"></i>
     </a>
-    <script>
-    $(document).ready(function() {
-        $("#moneyloss").hide();
-        $("#complint_type").change(function() {
-            var selected = $('#complint_type').val();
-            console.log(selected);
-
-            if (selected === 'Financial') {
-                $("#moneyloss").show();
-                $("#money_lost").attr("required", "required");
-            } else {
-                $("#moneyloss").hide();
-                $("#money_lost").removeAttr("required");
-
-
-            }
-
-        });
-    });
-    </script>
+    <script src="js/custom_scripts/fir.js"> </script>
 </body>
 
 </html>
