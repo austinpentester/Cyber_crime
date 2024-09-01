@@ -3,9 +3,7 @@
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
-
 include 'conn/conn.php';
-
 include_once 'fun.php';
 
 // Verifying session
@@ -174,19 +172,19 @@ foreach ($csr_cases as $csr):
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);
     ?>
-	                                    <tr class="w-5" data-toggle="tooltip" data-placement="top"
-	                                        title="User Name: <?php echo $row['full_name']; ?> | Email: <?php echo $row['email']; ?> ">
+                                    <tr class="w-5" data-toggle="tooltip" data-placement="top"
+                                        title="User Name: <?php echo $row['full_name']; ?> | Email: <?php echo $row['email']; ?> ">
 
-	                                        <td><?php echo $id; ?></td>
-	                                        <td><?php echo $csr['formatted_timestamp']; ?></td>
+                                        <td><?php echo $id; ?></td>
+                                        <td><?php echo $csr['formatted_timestamp']; ?></td>
 
 
-	                                        <td><?php echo $row['full_name']; ?></td>
-	                                        <td><?php echo $row['district']; ?></td>
-	                                        <td>Creating New Record</td>
-	                                        <td>Creating New CSR Record: <?php echo $csr['csr_no']; ?></td>
-	                                    </tr>
-	                                    <?php
+                                        <td><?php echo $row['full_name']; ?></td>
+                                        <td><?php echo $row['district']; ?></td>
+                                        <td>Creating New Record</td>
+                                        <td>Creating New CSR Record: <?php echo $csr['csr_no']; ?></td>
+                                    </tr>
+                                    <?php
     $id++;
 endforeach;
 
@@ -197,19 +195,19 @@ foreach ($fir_cases as $csr):
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);
     ?>
-	                                    <tr class="w-5" data-toggle="tooltip" data-placement="top"
-	                                        title="User Name: <?php echo $row['full_name']; ?> | Email: <?php echo $row['email']; ?> ">
+                                    <tr class="w-5" data-toggle="tooltip" data-placement="top"
+                                        title="User Name: <?php echo $row['full_name']; ?> | Email: <?php echo $row['email']; ?> ">
 
-	                                        <td><?php echo $id; ?></td>
-	                                        <td><?php echo $csr['formatted_timestamp']; ?></td>
+                                        <td><?php echo $id; ?></td>
+                                        <td><?php echo $csr['formatted_timestamp']; ?></td>
 
 
-	                                        <td><?php echo $row['full_name']; ?></td>
-	                                        <td><?php echo $row['district']; ?></td>
-	                                        <td>Creating New Record</td>
-	                                        <td>Creating New FIR Record: <?php echo $csr['fir_no']; ?></td>
-	                                    </tr>
-	                                    <?php
+                                        <td><?php echo $row['full_name']; ?></td>
+                                        <td><?php echo $row['district']; ?></td>
+                                        <td>Creating New Record</td>
+                                        <td>Creating New FIR Record: <?php echo $csr['fir_no']; ?></td>
+                                    </tr>
+                                    <?php
     $id++;
 endforeach;
 
@@ -220,19 +218,19 @@ foreach ($ufir_cases as $csr):
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);
     ?>
-	                                    <tr class="w-5" data-toggle="tooltip" data-placement="top"
-	                                        title="User Name: <?php echo $row['full_name']; ?> | Email: <?php echo $row['email']; ?> ">
+                                    <tr class="w-5" data-toggle="tooltip" data-placement="top"
+                                        title="User Name: <?php echo $row['full_name']; ?> | Email: <?php echo $row['email']; ?> ">
 
-	                                        <td><?php echo $id; ?></td>
-	                                        <td><?php echo $csr['formatted_timestamp']; ?></td>
+                                        <td><?php echo $id; ?></td>
+                                        <td><?php echo $csr['formatted_timestamp']; ?></td>
 
 
-	                                        <td><?php echo $row['full_name']; ?></td>
-	                                        <td><?php echo $row['district']; ?></td>
-	                                        <td>Update Record</td>
-	                                        <td>Updated FIR Record: <?php echo $csr['fir_no']; ?></td>
-	                                    </tr>
-	                                    <?php
+                                        <td><?php echo $row['full_name']; ?></td>
+                                        <td><?php echo $row['district']; ?></td>
+                                        <td>Update Record</td>
+                                        <td>Updated FIR Record: <?php echo $csr['fir_no']; ?></td>
+                                    </tr>
+                                    <?php
     $id++;
 endforeach;
 
@@ -243,19 +241,19 @@ foreach ($ucsr_cases as $csr):
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);
     ?>
-	                                    <tr class="w-5" data-toggle="tooltip" data-placement="top"
-	                                        title="User Name: <?php echo $row['full_name']; ?> | Email: <?php echo $row['email']; ?> ">
+                                    <tr class="w-5" data-toggle="tooltip" data-placement="top"
+                                        title="User Name: <?php echo $row['full_name']; ?> | Email: <?php echo $row['email']; ?> ">
 
-	                                        <td><?php echo $id; ?></td>
-	                                        <td><?php echo $csr['formatted_timestamp']; ?></td>
+                                        <td><?php echo $id; ?></td>
+                                        <td><?php echo $csr['formatted_timestamp']; ?></td>
 
 
-	                                        <td><?php echo $row['full_name']; ?></td>
-	                                        <td><?php echo $row['district']; ?></td>
-	                                        <td>Update Record</td>
-	                                        <td>Updated CSR Record: <?php echo $csr['csr_no']; ?></td>
-	                                    </tr>
-	                                    <?php
+                                        <td><?php echo $row['full_name']; ?></td>
+                                        <td><?php echo $row['district']; ?></td>
+                                        <td>Update Record</td>
+                                        <td>Updated CSR Record: <?php echo $csr['csr_no']; ?></td>
+                                    </tr>
+                                    <?php
     $id++;
 endforeach;
 

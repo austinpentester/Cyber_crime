@@ -31,13 +31,17 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
 // Start session
 session_start();
 
-// Insert Opration
-
 if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['Register'])) {
     $email = $_POST['email'];
     $password = $_POST['password'];
     $district = $_POST['district'];
+    $data = [
+        'username' => $email,
+        'password' => $password,
+        'district' => $district,
+        'status' => 1,
 
+    ];
     // Check if the email and district already exist
     $check_sql = "SELECT * FROM `admin` WHERE `username` = '$email' or `district` = '$district'";
     $check_result = mysqli_query($conn, $check_sql);
@@ -45,13 +49,14 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['Register'])) {
     if (mysqli_num_rows($check_result) > 0) {
         $_SESSION['message'] = 'Email and District already exist.';
     } else {
-        $sql = "INSERT INTO `admin`(`username`, `password`, `status`, `district`) VALUES ('$email', '$password', 1, '$district')";
-        $result = mysqli_query($conn, $sql);
-        if ($result) {
+        if (insertData('admin', $data)) {
             $_SESSION['message'] = 'Admin Created successfully.';
         } else {
             $_SESSION['message'] = 'Error creating user.';
         }
+        header("Location: " . $_SERVER['PHP_SELF']);
+        exit;
+
     }
 }
 

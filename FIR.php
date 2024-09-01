@@ -184,10 +184,7 @@ foreach ($sub_types as $sub_type) {
             } else {
                 $("#moneyloss").hide();
                 $("#money_lost").removeAttr("required");
-
-
             }
-
         });
     });
     </script>

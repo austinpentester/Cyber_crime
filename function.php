@@ -239,8 +239,6 @@ function fetchMyuser($district)
     return $rows; // Return the $rows array
 }
 
-// fetchMyuser this function takes all district padi data ellam eduthudu varuim  atha fetchMyuserData atha data la ula users etha table la la irukagalo atha eduka help panuim  itha function
-
 function fetchMyuserData($data, $table, $column, $from, $to, $col2)
 {
     global $conn;
@@ -304,7 +302,6 @@ function fetchUser_track($data, $from, $to, $col2)
 
     return $users;
 }
-
 // this is function is used to filter the report
 
 // filtter without date

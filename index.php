@@ -445,9 +445,6 @@ echo $fmof;
                             </div>
                         </div>
 
-
-
-
                         <!-- Total CSR Yet to be Arrested Card Example -->
                         <div class="col-xl-3 col-md-6 mb-4">
                             <div class="card border-left-primary shadow h-100 py-2">
@@ -467,10 +464,6 @@ echo $faa;
                                 </div>
                             </div>
                         </div>
-
-
-
-
 
                         <!-- Total CSR Yet to be Arrested Card Example -->
                         <div class="col-xl-3 col-md-6 mb-4">
@@ -513,23 +506,7 @@ echo $fclosed;
                                 </div>
                             </div>
                         </div>
-
-
-
-
-
                     </div>
-                    <!-- Content Row -->
-
-
-
-
-                    <!-- only for admin and super Admin ; -->
-
-
-
-
-
 
                 </div>
                 <!-- /.container-fluid -->
