@@ -247,6 +247,7 @@ endforeach;?>
     });
     </script>
 
+    <script src="js/custom_scripts/users.js"></script>
 </body>
 
 </html>

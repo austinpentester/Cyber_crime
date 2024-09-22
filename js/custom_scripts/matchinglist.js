@@ -104,4 +104,17 @@ $(document).ready(function() {
 });
 
 
-console.log('matching list js')
+function SelectTabs(tabList){
+    for(let i=0;i<tabList.length ; i++){
+        console.log(tabList[i])
+        $(`#${tabList[i]}`).click(function(e){
+            sessionStorage.setItem('tab' , e.target.id)
+        })
+    }    
+}
+
+
+
+let tabIds = ['fir-tab' , 'csr-tab' , 'sms-tab' , 'upi-tab' , 'email-tab' , 'domin-tab' , 'social-tab' , 'imei-tab']
+
+SelectTabs(tabIds)
