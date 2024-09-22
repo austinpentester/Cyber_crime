@@ -79,7 +79,6 @@ if (isset($_POST['delete_id']) && isset($_POST['email'])) {
     $data = $_POST['delete_id'];
     $table1 = 'email';
     delete_data($data, $table1);
-    // echo 'hello';
 }
 
 // Check if the form is submitted for deleting a IMEI Number
@@ -87,7 +86,6 @@ if (isset($_POST['delete_id']) && isset($_POST['imei'])) {
     $data = $_POST['delete_id'];
     $table1 = 'imei';
     delete_data($data, $table1);
-    // echo 'hello';
 }
 
 // Handle form submissions
@@ -844,7 +842,7 @@ if ($_GET['case'] == 'FIR') {
                                             <div class="form-group col-md-6">
                                                 <label for="victim-pin-code">Pin Code <span
                                                         style="color: red;">*</span></label>
-                                                <input type="text" class="form-control" id="victim-pin-code"
+                                                <input type="number" class="form-control" id="victim-pin-code"
                                                     name="pincode" placeholder="Enter Pin Code"
                                                     value="<?php echo $pincode; ?>" required>
                                             </div>
@@ -924,7 +922,7 @@ if (mysqli_num_rows($result) > 0) {
                                             </div>
                                         </div>
                                         <button type="submit" name="update" value="update"
-                                            class="btn btn-primary">Submit</button>
+                                            class="btn btn-primary">Save</button>
                                     </form>
 
                                 </div>
@@ -978,8 +976,7 @@ if (mysqli_num_rows($result) > 0) {
 
                                                 </div>
 
-                                                <button type="submit" name="vbank"
-                                                    class="btn btn-primary">Submit</button>
+                                                <button type="submit" name="vbank" class="btn btn-primary">Save</button>
                                             </form>
                                         </div>
                                     </div>

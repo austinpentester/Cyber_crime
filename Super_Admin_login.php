@@ -3,7 +3,6 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-// Include database configuration
 include 'conn/conn.php';
 include 'fun.php';
 if (isset($_COOKIE['role']) || isset($_COOKIE['user']) || isset($_COOKIE['token']) || isset($_COOKIE['district'])) {
@@ -11,11 +10,8 @@ if (isset($_COOKIE['role']) || isset($_COOKIE['user']) || isset($_COOKIE['token'
     exit();
 
 }
-
-// Start session
 session_start();
 
-// Check if form is submitted
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Retrieve form data
     $username = trim($_POST['email']);
@@ -130,12 +126,7 @@ if (isset($_SESSION['message'])) {
                                         </div>
 
                                         <button type="submit" class="btn btn-primary btn-user btn-block">Login</button>
-                                        <!-- <hr> -->
                                     </form>
-
-                                    <!-- <div class="text-center">
-                                        <a class="small" href="register.php">Create an Account!</a>
-                                    </div> -->
                                 </div>
                             </div>
                         </div>
