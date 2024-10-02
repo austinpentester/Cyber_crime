@@ -4,15 +4,13 @@ ini_set('display_errors', 1);
 
 include_once '../conn/conn.php';
 
-// Read parameters sent by DataTable
 $draw = $_GET['draw'];
 $start = $_GET['start'];
 $length = $_GET['length'];
-$search_value = $_GET['search']['value']; // Search value
-$order_column = $_GET['order'][0]['column']; // Which column to order by
-$order_dir = $_GET['order'][0]['dir']; // ASC or DESC
+$search_value = $_GET['search']['value'];
+$order_column = $_GET['order'][0]['column'];
+$order_dir = $_GET['order'][0]['dir'];
 
-// Define columns for sorting
 $columns = ['id', 'name', 'ncrp_no', 'case_type', 'father_name'];
 
 // Build the query for filtering
@@ -65,7 +63,4 @@ $response = [
 
 echo json_encode($response);
 
-// Close the connection
 mysqli_close($conn);
-
-?>

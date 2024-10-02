@@ -57,16 +57,16 @@
                     "data": "id"
                 },
                 {
-                    "data": "name"
+                    "data": "full_name"
                 },
                 {
-                    "data": "ncrp_no"
+                    "data": "email"
                 },
                 {
-                    "data": "case_type"
+                    "data": "phone_number"
                 },
                 {
-                    "data": "father_name"
+                    "data": "district"
                 },
                 {
                     "data": "actions",
@@ -74,29 +74,6 @@
                     "searchable": false
                 }
             ],
-            "dom": 'Bfrtip', // Add 'B' to enable buttons
-            "buttons": [{
-                    extend: 'excelHtml5',
-                    text: 'Export to Excel',
-                    title: 'Data Export'
-                },
-                {
-                    extend: 'pdfHtml5',
-                    text: 'Export to PDF',
-                    title: 'Data Export'
-                },
-                {
-                    extend: 'print',
-                    text: 'Print',
-                    title: 'Print Preview',
-                    customize: function(win) {
-                        $(win.document.body).css('font-size', '10pt')
-                            .prepend(
-                                '<h3>Data Export</h3>'
-                            );
-                    }
-                }
-            ]
         });
     });
     </script>

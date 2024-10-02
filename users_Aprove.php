@@ -173,8 +173,7 @@ endforeach;?>
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive">
-                                        <table class="table table-bordered" id="dataTable2" width="100%"
-                                            cellspacing="0">
+                                        <table class="table table-bordered" id="usertable" width="100%" cellspacing="0">
                                             <thead>
                                                 <tr>
                                                     <th>ID</th>
@@ -186,32 +185,7 @@ endforeach;?>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
-                                            <tbody>
-                                                <?php
-$id = 1;
-foreach ($users as $user): ?>
-                                                <tr>
-                                                    <td><?php echo $id ?></td>
 
-                                                    <td><?php echo $user['full_name']; ?></td>
-                                                    <td><?php echo $user['email']; ?></td>
-                                                    <td><?php echo $user['district']; ?></td>
-
-                                                    <td><?php echo $user['phone_number']; ?></td>
-                                                    <td><?php echo $user['password']; ?></td>
-                                                    <td>
-                                                        <form method="post" style="display:inline;">
-                                                            <input type="hidden" name="user_id"
-                                                                value="<?php echo $user['id']; ?>">
-                                                            <button type="submit" name="delete"
-                                                                class="btn btn-danger btn-sm">Delete</button>
-                                                        </form>
-                                                    </td>
-                                                </tr>
-                                                <?php
-$id++;
-endforeach;?>
-                                            </tbody>
                                         </table>
                                     </div>
                                 </div>
@@ -234,16 +208,6 @@ endforeach;?>
     </a>
 
     <script src="js/custom_scripts/aprove.js"></script>
-    <!-- Bootstrap core JavaScript-->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <!-- Core plugin JavaScript-->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-    <!-- Custom scripts for all pages-->
-    <script src="js/sb-admin-2.min.js"></script>
-    <!-- Page level plugins -->
-    <script src="vendor/datatables/jquery.dataTables.min.js"></script>
-    <script src="vendor/datatables/dataTables.bootstrap4.min.js"></script>
 </body>
 
 </html>
