@@ -23,7 +23,6 @@ include_once 'function.php';
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
 
-
                 </div>
                 <!-- /.container-fluid -->
             </div>

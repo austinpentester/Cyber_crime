@@ -80,7 +80,12 @@ if(isset($_COOKIE['role'])){
         </a>
     </li>
 
-
+    <li class="nav-item">
+        <a class="nav-link" href="RequestingPortal.php">
+            <i class="fas fa-fw fa-paper-plane"></i> <!-- Similar icon -->
+            <span>Requesting Portal</span>
+        </a>
+    </li>
     <!-- admin menus only  -->
     <?php if($role === 'admin'){ ?>
     <li class="nav-item">
