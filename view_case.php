@@ -2078,7 +2078,7 @@ if (isset($_GET['case']) && $_GET['case'] == 'CSR') {
     });
     </script>
 
-
+    <script src="js/custom_scripts/view_case.js"></script>
 </body>
 
 </html>
