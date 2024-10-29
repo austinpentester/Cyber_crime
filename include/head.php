@@ -141,6 +141,48 @@
         cursor: pointer;
     }
 
+    .filter-win {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 100%;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+    }
+
+    .filter-win.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .filter-container {
+        height: auto;
+        width: auto;
+        padding: 20px 40px;
+    }
+
+    .filter-container select {
+        width: 200px;
+        height: 35px;
+        padding: 5px 10px;
+    }
+
+    .btn-option {
+        display: flex;
+        align-items: center;
+        justify-content: right;
+    }
+
+    .btn-option button {
+        border: none;
+    }
+
     /* 100% Image Width on Smaller Screens */
     @media only screen and (max-width: 700px) {
         .modal-content {

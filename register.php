@@ -202,16 +202,6 @@ if (isset($_SESSION['message'])) {
                                             <?php endforeach;?>
                                         </select>
                                     </div>
-                                    <!-- <div class="form-group col-md-6">
-                                        <label for="sub_division">Sub Division <span style="color: red;">*</span></label>
-                                        <select class="form-control" id="sub_division" name="sub_division"></select>
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <label for="stationLimit">Station Limit <span style="color: red;">*</span></label>
-                                        <select class="form-control" id="stationLimit" name="station_Limit" required>
-                                            <option value="">Select Station Limit</option>
-                                        </select>
-                                    </div> -->
                                     <div class="form-group col-md-6">
                                         <label for="password">Password <span style="color: red;">*</span></label>
                                         <input type="password" name="password" class="form-control" id="password"

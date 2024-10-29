@@ -444,3 +444,10 @@ function sa_getCountWhere($table, $to, $from)
         return 0;
     }
 }
+
+function dd($variable) {
+    echo '<pre>';
+    var_dump($variable);
+    echo '</pre>';
+    die();
+}

@@ -147,20 +147,9 @@ if(isset($_COOKIE['role'])){
     <?php }?>
 
     <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapse" aria-expanded="true"
-            aria-controls="collapseTwo">
-            <i class="fas fa-fw fa-user-plus"></i> <!-- New icon -->
-            <span>Report</span>
+        <a class="nav-link" href="Report.php"><i class="fas fa-fw fa-user-plus"></i> <span>Report</span>
         </a>
-        <div id="collapse" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="csrReport.php">CSR</a>
-                <a class="collapse-item" href="firReport.php">FIR</a>
-            </div>
-        </div>
     </li>
-
-
 
     <!-- Divider -->
     <hr class="sidebar-divider d-none d-md-block">
