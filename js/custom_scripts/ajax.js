@@ -72,3 +72,37 @@ $('#victim-button').on('click', function(e) {
     }
     });
 });
+
+$('#victim-bank-details').on('submit', function(e) {
+    e.preventDefault();
+    let formData = $('#victim-bank-details').serialize();
+
+    $.ajax({
+        type: 'POST',
+        url: 'functions/ViewcaseFunction.php',
+        data: {
+            'formData': formData,
+            'request_type': 'victim-bank-details'
+        },
+        success: function(response) {
+           const data = JSON.parse(response);
+            if (data.status === 'success') {
+                $('#alert-message').removeClass('d-none alert-danger').addClass('alert-success').text(data.message);
+                $('#alert-message').fadeIn();
+                setTimeout(function() {
+                    $('#alert-message').fadeOut();
+                }, 3000);
+            } else {
+                $('#alert-message').removeClass('d-none alert-success').addClass('alert-danger').text(data.message);
+                $('#alert-message').fadeIn();
+                setTimeout(function() {
+                    $('#alert-message').fadeOut();
+                }, 3000);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.log(response);
+        }
+    });
+
+});

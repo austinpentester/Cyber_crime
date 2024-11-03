@@ -338,36 +338,31 @@ if (isset($_POST['social_media_action'])) {
 // victim bank data insert
 
 // Handle form submissions
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Check if the form is submitted for adding a account number
-    if (isset($_POST['vbank'])) {
-        // Validate and sanitize input
-        $number = mysqli_real_escape_string($conn, $_POST['Account_number']);
+if ($_SERVER["REQUEST_METHOD"] == "POST"  && isset($_POST['vbank'])) {
 
-        // extra feilds
-        $bank_name = mysqli_real_escape_string($conn, $_POST['bank_name']);
-        $ifsc_code = mysqli_real_escape_string($conn, $_POST['ifsc_code']);
-        $branch_Name = mysqli_real_escape_string($conn, $_POST['branch_Name']);
-        $account_holder = mysqli_real_escape_string($conn, $_POST['account_holder']);
+    $number = mysqli_real_escape_string($conn, $_POST['Account_number']);
+    $bank_name = mysqli_real_escape_string($conn, $_POST['bank_name']);
+    $ifsc_code = mysqli_real_escape_string($conn, $_POST['ifsc_code']);
+    $branch_Name = mysqli_real_escape_string($conn, $_POST['branch_Name']);
+    $account_holder = mysqli_real_escape_string($conn, $_POST['account_holder']);
 
-        $caseId = mysqli_real_escape_string($conn, $_GET['id']);
-        $case = mysqli_real_escape_string($conn, $_GET['case']);
-        $foc = mysqli_real_escape_string($conn, $_GET['FOC_no']);
+    $caseId = mysqli_real_escape_string($conn, $_GET['id']);
+    $case = mysqli_real_escape_string($conn, $_GET['case']);
+    $foc = mysqli_real_escape_string($conn, $_GET['FOC_no']);
 
-        if ($case == "CSR") {
-            $sql = "UPDATE csr SET `v_account_no`='$number', `v_acc_name`='$account_holder', `v_bank`='$bank_name', `v_ifsc_code`='$ifsc_code', `branch`='$branch_Name' WHERE `id`=$caseId";
-        } else {
-            $sql = "UPDATE fir SET `v_account_no`='$number', `v_acc_name`='$account_holder', `v_bank`='$bank_name', `v_ifsc_code`='$ifsc_code', `branch`='$branch_Name' WHERE `id`=$caseId";
-        }
+    if ($case == "CSR") {
+        $sql = "UPDATE csr SET `v_account_no`='$number', `v_acc_name`='$account_holder', `v_bank`='$bank_name', `v_ifsc_code`='$ifsc_code', `branch`='$branch_Name' WHERE `id`=$caseId";
+    } else {
+        $sql = "UPDATE fir SET `v_account_no`='$number', `v_acc_name`='$account_holder', `v_bank`='$bank_name', `v_ifsc_code`='$ifsc_code', `branch`='$branch_Name' WHERE `id`=$caseId";
+    }
 
-        if (mysqli_query($conn, $sql)) {
-            // Success message or redirect to a success page
-            header("Location: " . $_SERVER['HTTP_REFERER']);
-            exit(); // Stop further execution
-        } else {
-            // Handle errors
-            echo "Error: " . mysqli_error($conn);
-        }
+    if (mysqli_query($conn, $sql)) {
+        // Success message or redirect to a success page
+        header("Location: " . $_SERVER['HTTP_REFERER']);
+        exit(); // Stop further execution
+    } else {
+        // Handle errors
+        echo "Error: " . mysqli_error($conn);
     }
 }
 
@@ -420,29 +415,6 @@ if (isset($_POST['status'])) {
     }
 }
 
-//Convert CSR To FIR Code
-
-if (isset($_POST['Convert'])) {
-    $firno = $_POST['fir_no'];
-    $id = mysqli_real_escape_string($conn, $_GET['id']);
-    $sql = "INSERT INTO fir (`fir_no`, `ncrp_no`, `place_of_Occurance`, `date_of_Occurance`, `DIR`, `complint_type`, `case_type`, `money_lost`, `year_of_recod`, `name`, `father_name`, `phone_no`, `village_name`, `pincode`, `sub_div`, `station_limit`, `address`, `case_active`, `case_date`, `remark`, `closed_date`, `gist_of_case`, `action_taken`, `investigator`, `Are_You_Not_Victim`, `Complainant_Name`, `Complainant_Father_Name`, `Complainant_Phone_Number`, `Complainant_Address`, `Complainant_relation`, `age`, `gender`, `Arrested_Date`, `Arrested_Place`, `Accused_Name`, `Accused_Address`, `Accused_Phone`, `Accused_Passport`, `Accused_IMEI`, `Accused_UPI`,`v_account_no`,`v_acc_name`,`v_bank`,`v_ifsc_code`,`branch`,`copy_csr`)
-        SELECT '$firno', `ncrp_no`, `place_of_Occurance`, `date_of_Occurance`, `DIR`, `complint_type`, `case_type`, `money_lost`, `year_of_recod`, `name`, `father_name`, `phone_no`, `village_name`, `pincode`, `sub_div`, `station_limit`, `address`, `case_active`, `case_date`, `remark`, `closed_date`, `gist_of_case`, `action_taken`, `investigator`, `Are_You_Not_Victim`, `Complainant_Name`, `Complainant_Father_Name`, `Complainant_Phone_Number`, `Complainant_Address`, `Complainant_relation`, `age`, `gender`, `Arrested_Date`, `Arrested_Place`, `Accused_Name`, `Accused_Address`, `Accused_Phone`, `Accused_Passport`, `Accused_IMEI`, `Accused_UPI`,`v_account_no`,`v_acc_name`,`v_bank`,`v_ifsc_code`,`branch`,$id
-        FROM csr
-        WHERE id = $id;";
-
-    if ($result = mysqli_query($conn, $sql)) {
-
-        $sql = "UPDATE `csr` SET `copy_csr`=1 Where `id`=$id;";
-        if ($result = mysqli_query($conn, $sql)) {
-
-            $_SESSION['message'] = 'CSR To FIR Converting Successfully';
-            header('Location: case.php');
-            exit;
-        }
-    } else {
-        echo "<script> alert('FIR Conversion Failed')</script>";
-    }
-}
 
 // this is code to handle the accuset arrest data and etc no matching algorithem in here
 
@@ -770,45 +742,40 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                                     <!-- adding account number code start here -->
                                     <div class="row mt-3">
                                         <div class="col-md-12">
-                                            <form method="POST" action="">
+                                            <form id="victim-bank-details">
+                                                <input type="hidden" name="record_id" value="<?php $recordId ?>">
                                                 <div class="mb-3">
                                                     <label for="exampleInputEmail1" class="form-label">Account Number
                                                         <span style="color: red;">*</span></label>
-                                                    <input type="number" class="form-control" name="Account_number"
-                                                        id="exampleInputEmail1" aria-describedby="emailHelp"
-                                                        value="<?php echo $v_account_no ?>" required>
-                                                    <input type="hidden" name="vbank" value="vbank">
+                                                    <input type="number" class="form-control" name="account_no"
+                                                        id="account_no" value="<?php echo $v_account_no ?>" required>
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="exampleInputEmail1" class="form-label">Account Holder
                                                         Name <span style="color: red;">*</span></label>
-                                                    <input type="text" class="form-control" name="account_holder"
-                                                        id="exampleInputEmail1" aria-describedby="emailHelp"
-                                                        value="<?php echo $v_acc_name ?>" required>
+                                                    <input type="text" class="form-control" name="account_name"
+                                                        id="account_name" value="<?php echo $v_acc_name ?>" required>
 
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="exampleInputEmail1" class="form-label">Bank Name <span
                                                             style="color: red;">*</span></label>
                                                     <input type="text" class="form-control" name="bank_name"
-                                                        id="exampleInputEmail1" aria-describedby="emailHelp"
-                                                        value="<?php echo $v_bank ?>" required>
+                                                        id="bank_name" value="<?php echo $v_bank ?>" required>
 
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="exampleInputEmail1" class="form-label">IFSC Code <span
                                                             style="color: red;">*</span></label>
                                                     <input type="text" class="form-control" name="ifsc_code"
-                                                        id="exampleInputEmail1" aria-describedby="emailHelp"
-                                                        value="<?php echo $v_ifsc_code ?>" required>
+                                                        id="ifsc_code" value="<?php echo $v_ifsc_code ?>" required>
 
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="exampleInputEmail1" class="form-label">Branch
                                                         Name <span style="color: red;">*</span></label>
-                                                    <input type="text" class="form-control" name="branch_Name"
-                                                        id="exampleInputEmail1" aria-describedby="emailHelp"
-                                                        value="<?php echo $branch ?>" required>
+                                                    <input type="text" class="form-control" name="branch" id="branch""
+                                                        value=" <?php echo $branch ?>" required>
 
                                                 </div>
 
