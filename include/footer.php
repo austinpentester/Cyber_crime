@@ -69,6 +69,7 @@ setTimeout(function() {
 <!-- Select2 JavaScript -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 <script src="js/custom_scripts/Reports.js"></script>
+<script src="js/custom_scripts/ajax.js"></script>
 
 </body>
 

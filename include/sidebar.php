@@ -40,20 +40,11 @@ if(isset($_COOKIE['role'])){
 
     <?php if($role === 'user'){ ?>
     <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true"
-            aria-controls="collapseTwo">
-            <i class="fas fa-fw fa-user-plus"></i> <!-- New icon -->
-            <span>New Registration</span>
+        <a class="nav-link" href="NewCase.php">
+            <i class="fas fa-fw fa-user-plus"></i>
+            <span>New Case</span>
         </a>
-        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-            <div class="bg-white py-2 collapse-inner rounded">
-
-                <a class="collapse-item" href="CSR.php">CSR</a>
-                <a class="collapse-item" href="FIR.php">FIR</a>
-            </div>
-        </div>
     </li>
-
     <?php }?>
 
 

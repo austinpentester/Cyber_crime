@@ -28,44 +28,11 @@ if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
 $current_user = $_SESSION['user_id'];
 $current_district = $_SESSION['district'];
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $formData = $_POST;
-    $merg = $formData['csr_no'] . "/" . $formData['year_of_recod'];
-    $formData['investigator'] = $current_user;
-    $formData['csr_no'] = $merg;
-    if (insertData('csr', $formData)) {
-        $_SESSION['message'] = ['type' => 'success', 'text' => $merg . ' CSR Created Successfully'];
-        header("Location: " . $_SERVER['PHP_SELF']);
-        exit();
-    } else {
-        $_SESSION['message'] = ['type' => 'danger', 'text' => $stmt->error];
-    }
-    $stmt->close();
-}
+$subCategorys = selectAll('sub_category');
+$complint_types = selectAll('complint_type');
 
-if (isset($_POST['value'])) {
 
-    $value = $_POST['value'];
-    $sql = "SELECT * FROM sub_category WHERE `complint_type` = '$value'";
-    $result = $conn->query($sql);
-    $response = [];
-
-    if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
-            $response[] = $row['sub_Category']; // Fix the correct column name here
-        }
-    }
-
-    echo json_encode($response);
-    $conn->close();
-    exit;
-}
-$sub_types = selectAll('sub_category');
-
-$conn->close();
 ?>
-
-
 
 <?php include 'include/head.php';?>
 
@@ -81,25 +48,27 @@ $conn->close();
                 <?php include 'include/topbar.php';?>
                 <!-- End of Topbar -->
                 <div class="container-fluid">
-                    <h1 class="h3 mb-4 text-gray-800">CSR Details</h1>
+                    <h1 class="h3 mb-4 text-gray-800">New Case</h1>
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary mb-3">CSR Details</h6>
-                            <?php
-if (isset($_SESSION['message'])) {
-    $messageType = $_SESSION['message']['type'];
-    $messageText = $_SESSION['message']['text'];
-    echo '<div class="text-center alert alert-' . $messageType . '" role="alert">' . $messageText . '</div>';
-    unset($_SESSION['message']);
-}
-?>
+                            <h6 class="m-0 font-weight-bold text-primary mb-3">Case Details</h6>
                         </div>
                         <div class="card-body">
-                            <form method="POST" action="">
+                            <div id="alert-message" class="alert d-none text-center" role="alert">
+                            </div>
+                            <form id="caseForm">
+                                <input type="hidden" name="user_id" value="<?=$current_user?>">
                                 <div class="row">
                                     <div class="form-group col-md-6">
-                                        <label for="csr_no">CSR NO <span style="color: red;">*</span></label>
-                                        <input type="number" class="form-control" id="csr_no" name="csr_no"
+                                        <label for="case_type">Case Type <span style="color: red;">*</span></label>
+                                        <select class="form-control" id="case_type" name="case_type" required>
+                                            <option selected value="fir">FIR</option>
+                                            <option value="csr">CSR</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="csr_no">Case NO <span style="color: red;">*</span></label>
+                                        <input type="number" class="form-control" id="case_no" name="case_no"
                                             placeholder="Enter CSR No" required>
                                     </div>
                                     <div class="form-group col-md-6">
@@ -120,8 +89,8 @@ if (isset($_SESSION['message'])) {
                                             name="date_of_Occurance" placeholder="Enter Date Of Occurrence" required>
                                     </div>
                                     <div class="form-group col-md-6">
-                                        <label for="DIR">DIR <span style="color: red;">*</span></label>
-                                        <input type="date" class="form-control" id="DIR" name="DIR"
+                                        <label for="dir">DIR <span style="color: red;">*</span></label>
+                                        <input type="date" class="form-control" id="dir" name="dir"
                                             placeholder="Enter DIR" required>
                                     </div>
                                     <div class="form-group col-md-6">
@@ -136,21 +105,26 @@ if (isset($_SESSION['message'])) {
                                                 style="color: red;">*</span></label>
                                         <select class="form-control" id="complint_type" name="complint_type" required>
                                             <option selected>Select Sub Category</option>
-                                            <option value="Financial">Financial</option>
-                                            <option value="Non Financial">Non Financial</option>
-                                            <option value="Social Media">Social Media</option>
+                                            <?php
+foreach ($complint_types as $complint_type) {
+    ?>
+                                            <option value="<?=$complint_type['id']?>">
+                                                <?=$complint_type['name']?></option>
+                                            <?php
+}?>
+                                            </option>
                                         </select>
                                     </div>
 
                                     <div class="form-group col-md-6">
                                         <label for="sub_category">Sub Category <span
                                                 style="color: red;">*</span></label>
-                                        <select class="form-control" id="case_type" name="case_type" required>
+                                        <select class="form-control" id="case_type" name="sub_type" required>
                                             <option selected>Select Sub Category</option>
                                             <?php
-foreach ($sub_types as $sub_type) {
+foreach ($subCategorys as $sub_type) {
     ?>
-                                            <option value="<?=$sub_type['sub_Category']?>">
+                                            <option value="<?=$sub_type['id']?>">
                                                 <?=$sub_type['sub_Category']?></option>
                                             <?php
 }?>
@@ -165,14 +139,14 @@ foreach ($sub_types as $sub_type) {
 
 
                                 </div>
-                                <button type="submit" class="btn btn-primary">Submit</button>
+                                <button id="submit-case" type="submit" class="btn btn-primary">Submit</button>
                             </form>
                         </div>
                     </div>
                 </div>
             </div>
             <!-- End of Main Content -->
-           
+
             <!-- Footer -->
             <?php include 'include/footer.php';?>
             <!-- End of Footer -->
@@ -184,9 +158,6 @@ foreach ($sub_types as $sub_type) {
     <a class="scroll-to-top rounded" href="#page-top">
         <i class="fas fa-angle-up"></i>
     </a>
-
-
-
     <script src="js/custom_scripts/CSR.js"></script>
 
 </body>
