@@ -151,12 +151,12 @@ $districts = selectAll('districts')
                             <div class="text-center">
                                 <h1 class="h4 text-gray-900 mb-4">Create an Account!</h1>
                                 <?php
-if (isset($_SESSION['message'])) {
-    echo '<div class="alert alert-' . $_SESSION['status'] . '" role="alert">' . $_SESSION['message'] . '</div>';
-    unset($_SESSION['message']);
-    unset($_SESSION['status']);
-}
-?>
+                                if (isset($_SESSION['message'])) {
+                                    echo '<div class="alert alert-' . $_SESSION['status'] . '" role="alert">' . $_SESSION['message'] . '</div>';
+                                    unset($_SESSION['message']);
+                                    unset($_SESSION['status']);
+                                }
+                                ?>
                             </div>
                             <form class="user" action="register.php" method="POST">
                                 <div class="row">
@@ -197,9 +197,9 @@ if (isset($_SESSION['message'])) {
                                         <select class="form-control" id="district1" name="district" required>
                                             <option value="">Select Your District</option>
                                             <?php foreach ($districts as $district): ?>
-                                            <option value="<?php echo $district['district_name']; ?>">
+                                            <option value="<?php echo $district['id']; ?>">
                                                 <?php echo $district['district_name']; ?></option>
-                                            <?php endforeach;?>
+                                            <?php endforeach; ?>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-6">
@@ -231,8 +231,8 @@ if (isset($_SESSION['message'])) {
         </div>
     </div>
     <?php
-include 'include/footer.php';
-?>
+    include 'include/footer.php';
+    ?>
     <script src="js/custom_scripts/register.js"></script>
 </body>
 

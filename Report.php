@@ -4,7 +4,7 @@ include 'conn/conn.php';
 include_once 'fun.php';
 include_once 'function.php';
 
-$limit = 2;
+$limit = 10;
 $page = isset($_GET['page']) ? $_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
 

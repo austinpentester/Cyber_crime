@@ -2,6 +2,55 @@
 
 include 'conn/conn.php';
 
+// select data with where condition
+function selectWhere($table, $conditions = [])
+{
+    global $conn;
+    $sql = "SELECT * FROM $table";
+
+    if (!empty($conditions)) {
+        $whereClauses = [];
+        foreach ($conditions as $column => $value) {
+            $whereClauses[] = "$column = '" . mysqli_real_escape_string($conn, $value) . "'";
+        }
+        $sql .= " WHERE " . implode(" AND ", $whereClauses);
+    }
+
+    $result = mysqli_query($conn, $sql);
+    $data = [];
+
+    if ($result && mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
+    }
+    return $data;
+}
+
+
+// global uppdate function
+function updateData($tableName, $data, $where)
+{
+    global $conn;
+    $setClause = implode(", ", array_map(function ($key, $value) use ($conn) {
+        return "$key = '" . mysqli_real_escape_string($conn, $value) . "'";
+    }, array_keys($data), array_values($data)));
+
+    // Construct the WHERE clause
+    $whereClause = implode(" AND ", array_map(function ($key, $value) use ($conn) {
+        return "$key = '" . mysqli_real_escape_string($conn, $value) . "'";
+    }, array_keys($where), array_values($where)));
+
+    $query = "UPDATE $tableName SET $setClause WHERE $whereClause";
+
+    if (mysqli_query($conn, $query)) {
+        return true;
+    } else {
+        return "Error: " . mysqli_error($conn);
+    }
+}
+
+
 // delete function with where condition
 
 function deleteWhere($delete_id, $table)

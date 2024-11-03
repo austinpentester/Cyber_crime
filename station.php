@@ -151,7 +151,7 @@ if (isset($_SESSION['message'])) {
                                                     <select class="form-control" id="district" name="district" required>
                                                         <option>Select Your District</option>
                                                         <?php foreach ($districts as $district): ?>
-                                                        <option value="<?php echo $district['district_name']; ?>">
+                                                        <option value="<?php echo $district['id']; ?>">
                                                             <?php echo $district['district_name']; ?></option>
                                                         <?php endforeach;?>
                                                     </select>
@@ -305,7 +305,7 @@ if ($result->num_rows > 0) {
         </a>
 
         <script src="js/custom_scripts/station.js">
-        
+
         </script>
 
 

@@ -30,56 +30,27 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'sup
     exit();
 }
 
-//  delete code
 
-// Check if the form is submitted for deleting a phone number
-if (isset($_POST['delete_id']) && isset($_POST['phone'])) {
-    $data = $_POST['delete_id'];
-    $table = 'numbers';
-    delete_data($data, $table);
-}
 
-// Check if the form is submitted for deleting a account number
-if (isset($_POST['delete_id']) && isset($_POST['acc'])) {
-    $data = $_POST['delete_id'];
-    $table1 = 'acc_numbers';
-    delete_data($data, $table1);
-}
+$recordId = 16;
+$district = $_COOKIE['district'];
 
-// Check if the form is submitted for deleting a upi number
-if (isset($_POST['delete_id']) && isset($_POST['upi'])) {
-    $data = $_POST['delete_id'];
-    $table1 = 'upi';
-    delete_data($data, $table1);
-}
+$victimDetails = selectWhere('victim_info', ['record_id' => $recordId]);
+$subDivisions = selectWhere('sub_division', ['district' => $district]);
 
-// Check if the form is submitted for deleting a accused_data
-if (isset($_POST['delete_id']) && isset($_POST['accused_name'])) {
-    $data = $_POST['delete_id'];
-    $table1 = 'accused_data';
-    delete_data($data, $table1);
-}
 
-// Check if the form is submitted for deleting a SMS number
-if (isset($_POST['delete_id']) && isset($_POST['sms'])) {
-    $data = $_POST['delete_id'];
-    $table1 = 'sms';
-    delete_data($data, $table1);
-}
 
-// Check if the form is submitted for deleting a domin name
-if (isset($_POST['delete_id']) && isset($_POST['domin'])) {
-    $data = $_POST['delete_id'];
-    $table1 = 'domin';
-    delete_data($data, $table1);
-}
 
-// Check if the form is submitted for deleting a Email
-if (isset($_POST['delete_id']) && isset($_POST['email'])) {
-    $data = $_POST['delete_id'];
-    $table1 = 'email';
-    delete_data($data, $table1);
-}
+
+
+
+
+
+
+
+
+
+
 
 // Check if the form is submitted for deleting a IMEI Number
 if (isset($_POST['delete_id']) && isset($_POST['imei'])) {
@@ -113,7 +84,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['imei'])) {
         // Handle errors
         echo "Error: " . mysqli_error($conn);
     }
-
 }
 
 // Handle form submissions
@@ -347,7 +317,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['SubmitSocialMedia'])) 
             echo "Error: " . mysqli_error($conn);
         }
     }
-
 }
 
 // Check if the form is submitted for deleting a social media link
@@ -363,64 +332,6 @@ if (isset($_POST['social_media_action'])) {
     } else {
         // Handle errors
         echo "Error: " . mysqli_error($conn);
-    }
-}
-
-// Check if the form is submitted for updating FIR or CSR details
-if (isset($_POST['update'])) {
-    // Sanitize input
-    $id = mysqli_real_escape_string($conn, $_GET['id']);
-    $name = mysqli_real_escape_string($conn, $_POST['name']);
-    $father_name = mysqli_real_escape_string($conn, $_POST['father_name']);
-    $phone_no = mysqli_real_escape_string($conn, $_POST['phone_no']);
-    $village_name = mysqli_real_escape_string($conn, $_POST['village_name']);
-    $pincode = mysqli_real_escape_string($conn, $_POST['pincode']);
-    $sub_div = mysqli_real_escape_string($conn, $_POST['sub_div']);
-    $station_limit = mysqli_real_escape_string($conn, $_POST['station_limit']);
-    $address = mysqli_real_escape_string($conn, $_POST['address']);
-
-    if (isset($_POST['Are_You_Not_Victim']) && $_POST['Are_You_Not_Victim'] == 'on') {
-        $are_You_Not_Victim = 1;
-    } else {
-        $are_You_Not_Victim = 0;
-    }
-    //complainant info
-
-    $complainant_Name = mysqli_real_escape_string($conn, $_POST['Complainant_Name']);
-    $complainant_Father_Name = mysqli_real_escape_string($conn, $_POST['Complainant_Father_Name']);
-    $complainant_Phone_Number = mysqli_real_escape_string($conn, $_POST['Complainant_Phone_Number']);
-    $complainant_Address = mysqli_real_escape_string($conn, $_POST['Complainant_Address']);
-    $Complainant_relation = mysqli_real_escape_string($conn, $_POST['Complainant_relation']);
-
-    $age = mysqli_real_escape_string($conn, $_POST['age']);
-    $gender = mysqli_real_escape_string($conn, $_POST['gender']);
-    $gist = mysqli_real_escape_string($conn, $_POST['gist']);
-
-    // Determine the table based on the case type
-    $table = ($_GET['case'] == 'FIR') ? 'fir' : 'csr';
-
-    // Prepare an update statement
-    $sql = "UPDATE $table SET name=?, father_name=?, phone_no=?, village_name=?, pincode=?, sub_div=?, station_limit=?, address=?, Are_You_Not_Victim=?, Complainant_Name=?, Complainant_Father_Name=?, Complainant_Phone_Number=?,Complainant_Address=?, gist_of_case=?, gender=?, age=?, Complainant_relation=? WHERE id=?";
-
-    if ($stmt = $conn->prepare($sql)) {
-        // Bind variables to the prepared statement as parameters
-        $stmt->bind_param("ssssssssissssssisi", $name, $father_name, $phone_no, $village_name, $pincode, $sub_div, $station_limit, $address, $are_You_Not_Victim, $complainant_Name, $complainant_Father_Name, $complainant_Phone_Number, $complainant_Address, $gist, $gender, $age, $Complainant_relation, $id);
-
-        // Attempt to execute the prepared statement
-        if ($stmt->execute()) {
-            // Success message or redirect to a success page
-            header("Location: " . $_SERVER['HTTP_REFERER']);
-            exit(); // Stop further execution
-        } else {
-            // Handle errors
-            echo "ERROR: Could not execute query: $sql. " . $conn->error;
-        }
-
-        // Close statement
-        $stmt->close();
-    } else {
-        // Handle errors
-        echo "ERROR: Could not prepare query: $sql. " . $conn->error;
     }
 }
 
@@ -447,7 +358,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $sql = "UPDATE csr SET `v_account_no`='$number', `v_acc_name`='$account_holder', `v_bank`='$bank_name', `v_ifsc_code`='$ifsc_code', `branch`='$branch_Name' WHERE `id`=$caseId";
         } else {
             $sql = "UPDATE fir SET `v_account_no`='$number', `v_acc_name`='$account_holder', `v_bank`='$bank_name', `v_ifsc_code`='$ifsc_code', `branch`='$branch_Name' WHERE `id`=$caseId";
-
         }
 
         if (mysqli_query($conn, $sql)) {
@@ -465,84 +375,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 $id = mysqli_real_escape_string($conn, $_GET['id']);
 $case = ($_GET['case'] == 'FIR') ? 'fir' : 'csr';
 
-// Prepare and execute the SQL statement to fetch case details
-$sql = "SELECT * FROM $case WHERE id = ?";
-if ($stmt = $conn->prepare($sql)) {
-    $stmt->bind_param("i", $id);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $row = $result->fetch_assoc();
-
-    // Assign fetched data to variables
-    $name = $row['name'];
-    $father_name = $row['father_name'];
-    $phone_no = $row['phone_no'];
-    $village_name = $row['village_name'];
-    $pincode = $row['pincode'];
-    $sub_div = $row['sub_div'];
-    $station_limit = $row['station_limit'];
-    $address = $row['address'];
-    $action_taken = $row['action_taken'];
-
-    //complainant info
-    $are_You_Not_Victim = $row['Are_You_Not_Victim'];
-    $complainant_Name = $row['Complainant_Name'];
-    $complainant_Father_Name = $row['Complainant_Father_Name'];
-    $complainant_Phone_Number = $row['Complainant_Phone_Number'];
-    $complainant_Address = $row['Complainant_Address'];
-    $Complainant_relation = $row['Complainant_relation'];
-
-    $age = $row['age'];
-    $gender = $row['gender'];
-    $gist = $row['gist_of_case'];
-
-    // this info are if accused arrested
-
-    $arrested_date = $row['Arrested_Date'];
-    $arrested_place = $row['Arrested_Place'];
-    $accused_name = $row['Accused_Name'];
-    $acccused_address = $row['Accused_Address'];
-    $acccused_phone = $row['Accused_Phone'];
-    $acccused_passport = $row['Accused_Passport'];
-    $acccused_IMEI = $row['Accused_IMEI'];
-    $acccused_UPI = $row['Accused_UPI'];
-
-    // thsi is used for coverting CSR to fir
-    $case_no = ($_GET['case'] == 'FIR') ? $row['fir_no'] : $row['csr_no'];
-    $ncrp_no = $row['ncrp_no'];
-    $date_of_occ = $row['date_of_Occurance'];
-    $dir = $row['DIR'];
-    $year_of_recod = $row['year_of_recod'];
-    $place_of_occ = $row['place_of_Occurance'];
-    $complint_type = $row['complint_type'];
-    $case_type = $row['case_type'];
-    $money_lost = $row['money_lost'];
-    $year_of_recod = $row['year_of_recod'];
-    $name = $row['name'];
-    $case_active = $row['case_active'];
-    $case_date = $row['case_date'];
-    $remark = $row['remark'];
-    $closed_date = $row['closed_date'];
-    $investigator = $row['investigator'];
-    $copycaseId = "";
-    if ($_GET['case'] == 'FIR') {
-        $copycaseId = $row['copy_csr'];
-    }
-    $copy_csr = $row['copy_csr'];
-
-    // victim Bank Data
-
-    $v_account_no = $row['v_account_no'];
-    $v_acc_name = $row['v_acc_name'];
-    $v_bank = $row['v_bank'];
-    $v_ifsc_code = $row['v_ifsc_code'];
-    $branch = $row['branch'];
-
-    // Close statement
-    $stmt->close();
-} else {
-    echo "ERROR: Could not prepare query: $sql. " . $conn->error;
-}
 
 // update case status
 // update case status
@@ -607,7 +439,6 @@ if (isset($_POST['Convert'])) {
             header('Location: case.php');
             exit;
         }
-
     } else {
         echo "<script> alert('FIR Conversion Failed')</script>";
     }
@@ -668,7 +499,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
     <!-- Page Wrapper -->
     <div id="wrapper">
         <!-- Sidebar -->
-        <?php include 'include/sidebar.php';?>
+        <?php include 'include/sidebar.php'; ?>
         <!-- End of Sidebar -->
 
         <!-- Content Wrapper -->
@@ -676,7 +507,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
             <!-- Main Content -->
             <div id="content">
                 <!-- Topbar -->
-                <?php include 'include/topbar.php';?>
+                <?php include 'include/topbar.php'; ?>
                 <!-- End of Topbar -->
 
                 <!-- Begin Page Content -->
@@ -684,35 +515,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                     <!-- Page Heading -->
 
                     <?php
-if ($_GET['case'] == 'FIR') {
-    ?>
+                    if ($_GET['case'] == 'FIR') {
+                    ?>
                     <h1 class="h3 mb-4 text-gray-800">FIR Details</h1>
                     <?php
-} else {?>
+                    } else { ?>
                     <h1 class="h3 mb-4 text-gray-800">CSR Details</h1>
                     <?php
-}
-?>
-                    <?php
-if (isset($_SESSION['message'])) {
-    echo '<div class="alert alert-danger text-center" role="alert">' . $_SESSION['message'] . '</div>';
-    unset($_SESSION['message']);
-}
-?>
+                    }
+                    ?>
+                    <div id="alert-message" class="alert d-none text-center" role="alert">
+                    </div>
 
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
                             <?php
-$foc = $_GET['FOC_no'];
-if ($_GET['case'] == 'FIR') {
-    ?>
-                            <h6 class="m-0 font-weight-bold text-primary">FIR NO : <?=$foc?></h6>
+                            $foc = $_GET['FOC_no'];
+                            if ($_GET['case'] == 'FIR') {
+                            ?>
+                            <h6 class="m-0 font-weight-bold text-primary">FIR NO : <?= $foc ?></h6>
                             <?php
-} else {?>
-                            <h6 class="m-0 font-weight-bold text-primary">CSR NO : <?=$foc?></h6>
+                            } else { ?>
+                            <h6 class="m-0 font-weight-bold text-primary">CSR NO : <?= $foc ?></h6>
                             <?php
-}
-?>
+                            }
+                            ?>
 
                         </div>
                         <div class="card-body">
@@ -727,7 +554,6 @@ if ($_GET['case'] == 'FIR') {
                                     <a class="nav-item nav-link" id="outer-nav-profile-tab" data-toggle="tab"
                                         href="#outer-nav-profile" role="tab" aria-controls="outer-nav-profile"
                                         aria-selected="false">Criminal Details</a>
-                                    <!-- <a class="nav-item nav-link" id="outer-nav-contact-tab" data-toggle="tab" href="#outer-nav-contact" role="tab" aria-controls="outer-nav-contact" aria-selected="false">Matching List</a> -->
                                     <a class="nav-item nav-link" id="outer-nav-Additional-tab" data-toggle="tab"
                                         href="#outer-nav-Additional" role="tab" aria-controls="outer-nav-Additional"
                                         aria-selected="false">Additional Options</a>
@@ -737,21 +563,19 @@ if ($_GET['case'] == 'FIR') {
 
                                 <div class="tab-pane fade show active" id="outer-nav-home" role="tabpanel"
                                     aria-labelledby="outer-nav-home-tab">
-                                    <form action="" method="post">
-                                        <input type="hidden" name="id" value="<?php echo $id; ?>">
+                                    <form id="victim-tab">
+                                        <input type="hidden" name="record_id" value="16">
                                         <div class="form-check form-group mt-3">
-                                            <?php if ($are_You_Not_Victim == 1) {?>
-                                            <input class="form-check-input" type="checkbox" name="Are_You_Not_Victim"
-                                                id="Victim" checked>
+                                            <?php if (isset($victimDetails[0]['is_victim']) && $victimDetails[0]['is_victim'] == 1) { ?>
+                                            <input class="form-check-input" type="checkbox" id="is_victim" checked>
 
                                             <?php } else {
-    ?>
-                                            <input class="form-check-input" type="checkbox" name="Are_You_Not_Victim"
-                                                id="Victim">
+                                            ?>
+                                            <input class="form-check-input" type="checkbox" id="is_victim">
 
                                             <?php
-}?>
-                                            <label class="form-check-label" for="Victim">
+                                            } ?>
+                                            <label class="form-check-label" for="is_victim">
                                                 Are You Not Victim
                                             </label>
                                         </div>
@@ -760,35 +584,35 @@ if ($_GET['case'] == 'FIR') {
                                                 <label for="complainant-name">Complainant Name <span
                                                         style="color: red;">*</span></label>
                                                 <input type="text" class="form-control" id="complainant-name"
-                                                    name="Complainant_Name" placeholder="Enter Complainant Name"
-                                                    value="<?php echo $complainant_Name; ?>">
+                                                    name="complainant_name" placeholder="Enter Complainant Name"
+                                                    value="<?php echo $victimDetails[0]['complainant_name']; ?>">
                                             </div>
 
                                             <div class="form-group">
                                                 <label for="complainant-father-name">Complainant Father Name <span
                                                         style="color: red;">*</span></label>
                                                 <input type="text" class="form-control" id="complainant-father-name"
-                                                    name="Complainant_Father_Name"
+                                                    name="complainant_father_name"
                                                     placeholder="Enter Complainant Father Name"
-                                                    value="<?php echo $complainant_Father_Name; ?>">
+                                                    value="<?php echo $victimDetails[0]['complainant_father_name']; ?>">
                                             </div>
 
                                             <div class="form-group">
                                                 <label for="complainant-phone-number">Complainant Phone Number <span
                                                         style="color: red;">*</span></label>
                                                 <input type="tel" class="form-control" id="complainant-phone-number"
-                                                    name="Complainant_Phone_Number"
+                                                    name="complainant_phone_number"
                                                     placeholder="Enter Complainant Phone Number"
-                                                    value="<?php echo $complainant_Phone_Number; ?>">
+                                                    value="<?php echo $victimDetails[0]['complainant_phone_number']; ?>">
                                             </div>
 
                                             <div class="form-group">
                                                 <label for="subDivision">Complainant Relation <span
                                                         style="color: red;">*</span></label>
-                                                <select class="form-control" name="Complainant_relation"
+                                                <select class="form-control" name="complainant_relation"
                                                     id="Complainant_relation">
                                                     <option selected value="<?php echo $Complainant_relation; ?>">
-                                                        <?php echo !empty($Complainant_relation) ? $Complainant_relation : 'Select Relation'; ?>
+                                                        <?php echo !empty($victimDetails) ? $victimDetails[0]['complainant_phone_number'] : 'Select Relation'; ?>
                                                     </option>
 
                                                     <option value="Parent">Parent</option>
@@ -806,8 +630,8 @@ if ($_GET['case'] == 'FIR') {
                                                 <label for="complainant-address">Complainant Address <span
                                                         style="color: red;">*</span></label>
                                                 <textarea class="form-control" id="victim-address"
-                                                    name="Complainant_Address"
-                                                    rows="3"><?php echo $complainant_Address; ?></textarea>
+                                                    name="complainant_address"
+                                                    rows="3"><?php echo $victimDetails ? $victimDetails[0]['complainant_address'] : ''; ?></textarea>
 
                                             </div>
                                             <h5 class="text-center h3">Victim Information</h5>
@@ -816,53 +640,63 @@ if ($_GET['case'] == 'FIR') {
                                             <div class="form-group col-md-6">
                                                 <label for="victim-name">Name <span style="color: red;">*</span></label>
                                                 <input type="text" class="form-control" id="victim-name" name="name"
-                                                    placeholder="Enter Name" value="<?php echo $name; ?>" required>
+                                                    placeholder="Enter Name"
+                                                    value="<?php echo $victimDetails ? $victimDetails[0]['name'] : '';  ?>"
+                                                    required>
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="victim-father-name">Father Name <span
                                                         style="color: red;">*</span></label>
                                                 <input type="text" class="form-control" id="victim-father-name"
                                                     name="father_name" placeholder="Enter Father Name"
-                                                    value="<?php echo $father_name; ?>" required>
+                                                    value="<?php echo $victimDetails ? $victimDetails[0]['father_name'] : '';  ?>"
+                                                    required>
                                             </div>
 
                                             <div class="form-group col-md-6">
                                                 <label for="victim-address">Address <span
                                                         style="color: red;">*</span></label>
                                                 <textarea class="form-control" id="victim-address" name="address"
-                                                    rows="3" required><?php echo $address; ?></textarea>
+                                                    rows="3"
+                                                    required><?php echo $victimDetails ? $victimDetails[0]['address'] : '';  ?></textarea>
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="victim-village-name">Village Name <span
                                                         style="color: red;">*</span></label>
                                                 <input type="text" class="form-control" id="victim-village-name"
                                                     name="village_name" placeholder="Enter Village Name"
-                                                    value="<?php echo $village_name; ?>" required>
+                                                    value="<?php echo $victimDetails ? $victimDetails[0]['village_name'] : ''; ?>"
+                                                    required>
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="victim-pin-code">Pin Code <span
                                                         style="color: red;">*</span></label>
                                                 <input type="number" class="form-control" id="victim-pin-code"
                                                     name="pincode" placeholder="Enter Pin Code"
-                                                    value="<?php echo $pincode; ?>" required>
+                                                    value="<?php echo $victimDetails ? $victimDetails[0]['pincode'] : ''; ?>"
+                                                    required>
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="victim-phone-number">Phone Number <span
                                                         style="color: red;">*</span></label>
                                                 <input type="number" class="form-control" id="victim-phone-number"
                                                     name="phone_no" placeholder="Enter Phone Number"
-                                                    value="<?php echo $phone_no; ?>" required>
+                                                    value="<?php echo $victimDetails ? $victimDetails[0]['phone_no'] : ''; ?>"
+                                                    required>
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="victim-age">Age <span style="color: red;">*</span></label>
                                                 <input type="number" class="form-control" id="victim-age" name="age"
-                                                    placeholder="Age" value="<?php echo $age; ?>" required>
+                                                    placeholder="Age"
+                                                    value="<?php echo $victimDetails ? $victimDetails[0]['age'] : ''; ?>"
+                                                    required>
                                             </div>
 
                                             <div class="form-check form-check-inline mt-3 mb-3">
 
                                                 <input class="form-check-input" type="radio" name="gender" id="male"
-                                                    value="male" <?php echo ($gender == 'male') ? 'checked' : ''; ?>>
+                                                    value="male"
+                                                    <?php echo ($victimDetails[0]['gender'] == 'male') ? 'checked' : ''; ?>>
                                                 <label class="form-check-label" for="male">
                                                     Male
                                                 </label>
@@ -870,7 +704,7 @@ if ($_GET['case'] == 'FIR') {
                                             <div class="form-check form-check-inline">
                                                 <input class="form-check-input" type="radio" name="gender" id="female"
                                                     value="female"
-                                                    <?php echo ($gender == 'female') ? 'checked' : ''; ?>>
+                                                    <?php echo ($victimDetails[0]['gender'] == 'female') ? 'checked' : ''; ?>>
                                                 <label class="form-check-label" for="female">
                                                     Female
                                                 </label>
@@ -878,7 +712,7 @@ if ($_GET['case'] == 'FIR') {
                                             <div class="form-check form-check-inline">
                                                 <input class="form-check-input" type="radio" name="gender"
                                                     id="Transgender" value="Transgender"
-                                                    <?php echo ($gender == 'Transgender') ? 'checked' : ''; ?>>
+                                                    <?php echo ($victimDetails[0]['gender'] == 'Transgender') ? 'checked' : ''; ?>>
                                                 <label class="form-check-label" for="Transgender">
                                                     Transgender
                                                 </label>
@@ -889,19 +723,18 @@ if ($_GET['case'] == 'FIR') {
                                             <div class="form-group col-md-6">
                                                 <label for="subDivision">Sub Division <span
                                                         style="color: red;">*</span></label>
-                                                <select class="form-control" name="sub_div" id="subDivision" required>
-                                                    <option selected value="<?php echo $sub_div; ?>">
-                                                        <?php echo $sub_div; ?></option>
+                                                <select class="form-control" name="sub_division" id="subDivision"
+                                                    required>
+                                                    <option selected
+                                                        value="<?php echo $victimDetails ? $victimDetails[0]['sub_division'] : ''; ?>">
+                                                        <?php echo $victimDetails ? $victimDetails[0]['sub_division'] : ''; ?>
+                                                    </option>
                                                     <?php
-$district = $_COOKIE['district'];
-$sql = "SELECT * FROM sub_division WHERE `district`='$district'";
-$result = mysqli_query($conn, $sql);
-if (mysqli_num_rows($result) > 0) {
-    while ($row = mysqli_fetch_assoc($result)) {
-        echo '<option value="' . $row['Division'] . '">' . $row['Division'] . '</option>';
-    }
-}
-?>
+                                                    foreach ($subDivisions as $subDivision) {
+                                                    ?>
+                                                    <option value="<?php echo $subDivision['id']; ?>">
+                                                        <?php echo $subDivision['Division']; ?></option>
+                                                    <?php } ?>
                                                 </select>
                                             </div>
 
@@ -910,18 +743,21 @@ if (mysqli_num_rows($result) > 0) {
                                                         style="color: red;">*</span></label>
                                                 <select class="form-control" id="stationLimit" name="station_limit"
                                                     required>
-                                                    <option selected value="<?php echo $station_limit; ?>">
-                                                        <?php echo $station_limit; ?></option>
+                                                    <option selected
+                                                        value="<?php echo $victimDetails ? $victimDetails[0]['station_limit'] : ''; ?>">
+                                                        <?php echo $victimDetails ? $victimDetails[0]['station_limit'] : ''; ?>
+                                                    </option>
                                                 </select>
                                             </div>
                                             <div class="form-group  col-md-12">
                                                 <label for="victim-gist">Gist Of Case <span
                                                         style="color: red;">*</span></label>
-                                                <textarea class="form-control" id="victim-gist" name="gist" rows="5"
-                                                    required><?php echo $gist; ?></textarea>
+                                                <textarea class="form-control" id="victim-gist" name="gist_of_case"
+                                                    rows="5"
+                                                    required><?php echo $victimDetails ? $victimDetails[0]['gist_of_case'] : ''; ?></textarea>
                                             </div>
                                         </div>
-                                        <button type="submit" name="update" value="update"
+                                        <button id="victim-button" type="button" name="update" value="update"
                                             class="btn btn-primary">Save</button>
                                     </form>
 
@@ -1055,33 +891,33 @@ if (mysqli_num_rows($result) > 0) {
                                                         </thead>
                                                         <tbody>
                                                             <?php
-// Fetch numbers from the database
-$caseId = $_GET['id'];
-$case = $_GET['case'];
+                                                            // Fetch numbers from the database
+                                                            $caseId = $_GET['id'];
+                                                            $case = $_GET['case'];
 
-// $copycaseId = '1';
-$copycase = 'CSR';
+                                                            // $copycaseId = '1';
+                                                            $copycase = 'CSR';
 
-//$sql = "SELECT * FROM `numbers` WHERE `case_no` = '$caseId' AND `case` = '$case'";
-$sql = "SELECT * FROM `numbers`
+                                                            //$sql = "SELECT * FROM `numbers` WHERE `case_no` = '$caseId' AND `case` = '$case'";
+                                                            $sql = "SELECT * FROM `numbers`
                                                                 WHERE (`case_no` = '$caseId' AND `case` = '$case')
                                                                 OR (`case_no` = '$copycaseId' AND `case` = '$copycase');";
 
-$result = mysqli_query($conn, $sql);
+                                                            $result = mysqli_query($conn, $sql);
 
-// Check if any numbers are fetched
-if (mysqli_num_rows($result) > 0) {
-    // Output data of each row
-    while ($row = mysqli_fetch_assoc($result)) {
-        $id = $row['id'];
-        ?>
+                                                            // Check if any numbers are fetched
+                                                            if (mysqli_num_rows($result) > 0) {
+                                                                // Output data of each row
+                                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                                    $id = $row['id'];
+                                                            ?>
                                                             <tr>
                                                                 <td><?php echo $row["number"] ?></td>
 
                                                                 <td>
                                                                     <form method="post">
                                                                         <input type="hidden" name="delete_id"
-                                                                            value="<?=$id;?>">
+                                                                            value="<?= $id; ?>">
                                                                         <input type="hidden" name="phone"
                                                                             value="delete">
 
@@ -1092,8 +928,8 @@ if (mysqli_num_rows($result) > 0) {
                                                                 </td>
                                                             </tr>
                                                             <?php
-}
-}?>
+                                                                }
+                                                            } ?>
                                                         </tbody>
                                                     </table>
 
@@ -1170,19 +1006,19 @@ if (mysqli_num_rows($result) > 0) {
                                                     </thead>
                                                     <tbody>
                                                         <?php
-// Fetch numbers from the database
-$caseId = $_GET['id'];
-$case = $_GET['case'];
-$sql = "SELECT * FROM `acc_numbers` WHERE (`case_no` = '$caseId' AND `case` = '$case')
+                                                        // Fetch numbers from the database
+                                                        $caseId = $_GET['id'];
+                                                        $case = $_GET['case'];
+                                                        $sql = "SELECT * FROM `acc_numbers` WHERE (`case_no` = '$caseId' AND `case` = '$case')
                                                                 OR (`case_no` = '$copycaseId' AND `case` = '$copycase');";
-$result = mysqli_query($conn, $sql);
+                                                        $result = mysqli_query($conn, $sql);
 
-// Check if any numbers are fetched
-if (mysqli_num_rows($result) > 0) {
-    // Output data of each row
-    while ($row = mysqli_fetch_assoc($result)) {
-        $id = $row['id'];
-        ?>
+                                                        // Check if any numbers are fetched
+                                                        if (mysqli_num_rows($result) > 0) {
+                                                            // Output data of each row
+                                                            while ($row = mysqli_fetch_assoc($result)) {
+                                                                $id = $row['id'];
+                                                        ?>
                                                         <tr>
                                                             <td><?php echo $row["Account_number"] ?></td>
                                                             <td><?php echo $row["account_holder"] ?></td>
@@ -1202,8 +1038,8 @@ if (mysqli_num_rows($result) > 0) {
                                                             </td>
                                                         </tr>
                                                         <?php
-}
-}?>
+                                                            }
+                                                        } ?>
                                                     </tbody>
                                                 </table>
 
@@ -1229,14 +1065,14 @@ if (mysqli_num_rows($result) > 0) {
                                                                 <option selected disabled>Select Application</option>
                                                                 <?php
 
-$socialapps = selectAll('add_application');
-foreach ($socialapps as $socialapp) {
-    ?>
+                                                                $socialapps = selectAll('add_application');
+                                                                foreach ($socialapps as $socialapp) {
+                                                                ?>
                                                                 <option
                                                                     value="<?php echo $socialapp['social_media']; ?>">
                                                                     <?php echo $socialapp['social_media']; ?></option>
                                                                 <?php
-}?>
+                                                                } ?>
                                                             </select>
                                                         </div>
                                                         <div class="mb-3">
@@ -1271,19 +1107,19 @@ foreach ($socialapps as $socialapp) {
                                                         </thead>
                                                         <tbody>
                                                             <?php
-// Fetch social media links from the database
-$caseId = $_GET['id'];
-$case = $_GET['case'];
-$sql = "SELECT * FROM `social_media` WHERE (`case_no` = '$caseId' AND `case` = '$case')
+                                                            // Fetch social media links from the database
+                                                            $caseId = $_GET['id'];
+                                                            $case = $_GET['case'];
+                                                            $sql = "SELECT * FROM `social_media` WHERE (`case_no` = '$caseId' AND `case` = '$case')
                                                                 OR (`case_no` = '$copycaseId' AND `case` = '$copycase');";
-$result = mysqli_query($conn, $sql);
+                                                            $result = mysqli_query($conn, $sql);
 
-// Check if any social media links are fetched
-if (mysqli_num_rows($result) > 0) {
-    // Output data of each row
-    while ($row = mysqli_fetch_assoc($result)) {
-        $id = $row['id'];
-        ?>
+                                                            // Check if any social media links are fetched
+                                                            if (mysqli_num_rows($result) > 0) {
+                                                                // Output data of each row
+                                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                                    $id = $row['id'];
+                                                            ?>
                                                             <tr>
 
                                                                 <td><?php echo htmlspecialchars($row["social_media"]); ?>
@@ -1303,8 +1139,8 @@ if (mysqli_num_rows($result) > 0) {
                                                                 </td>
                                                             </tr>
                                                             <?php
-}
-}?>
+                                                                }
+                                                            } ?>
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -1348,19 +1184,19 @@ if (mysqli_num_rows($result) > 0) {
                                                         </thead>
                                                         <tbody>
                                                             <?php
-// Fetch numbers from the database
-$caseId = $_GET['id'];
-$case = $_GET['case'];
-$sql = "SELECT * FROM `upi` WHERE (`case_no` = '$caseId' AND `case` = '$case')
+                                                            // Fetch numbers from the database
+                                                            $caseId = $_GET['id'];
+                                                            $case = $_GET['case'];
+                                                            $sql = "SELECT * FROM `upi` WHERE (`case_no` = '$caseId' AND `case` = '$case')
                                                                 OR (`case_no` = '$copycaseId' AND `case` = '$copycase');";
-$result = mysqli_query($conn, $sql);
+                                                            $result = mysqli_query($conn, $sql);
 
-// Check if any numbers are fetched
-if (mysqli_num_rows($result) > 0) {
-    // Output data of each row
-    while ($row = mysqli_fetch_assoc($result)) {
-        $id = $row['id'];
-        ?>
+                                                            // Check if any numbers are fetched
+                                                            if (mysqli_num_rows($result) > 0) {
+                                                                // Output data of each row
+                                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                                    $id = $row['id'];
+                                                            ?>
                                                             <tr>
                                                                 <td><?php echo $row["upi"] ?></td>
                                                                 <td>
@@ -1376,8 +1212,8 @@ if (mysqli_num_rows($result) > 0) {
                                                                 </td>
                                                             </tr>
                                                             <?php
-}
-}?>
+                                                                }
+                                                            } ?>
                                                         </tbody>
                                                     </table>
 
@@ -1419,19 +1255,19 @@ if (mysqli_num_rows($result) > 0) {
                                                         </thead>
                                                         <tbody>
                                                             <?php
-// Fetch numbers from the database
-$caseId = $_GET['id'];
-$case = $_GET['case'];
-$sql = "SELECT * FROM `sms` WHERE (`case_no` = '$caseId' AND `case` = '$case')
+                                                            // Fetch numbers from the database
+                                                            $caseId = $_GET['id'];
+                                                            $case = $_GET['case'];
+                                                            $sql = "SELECT * FROM `sms` WHERE (`case_no` = '$caseId' AND `case` = '$case')
                                                                 OR (`case_no` = '$copycaseId' AND `case` = '$copycase');";
-$result = mysqli_query($conn, $sql);
+                                                            $result = mysqli_query($conn, $sql);
 
-// Check if any numbers are fetched
-if (mysqli_num_rows($result) > 0) {
-    // Output data of each row
-    while ($row = mysqli_fetch_assoc($result)) {
-        $id = $row['id'];
-        ?>
+                                                            // Check if any numbers are fetched
+                                                            if (mysqli_num_rows($result) > 0) {
+                                                                // Output data of each row
+                                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                                    $id = $row['id'];
+                                                            ?>
                                                             <tr>
                                                                 <td><?php echo $row["sms"] ?></td>
                                                                 <td>
@@ -1447,8 +1283,8 @@ if (mysqli_num_rows($result) > 0) {
                                                                 </td>
                                                             </tr>
                                                             <?php
-}
-}?>
+                                                                }
+                                                            } ?>
                                                         </tbody>
                                                     </table>
 
@@ -1491,19 +1327,19 @@ if (mysqli_num_rows($result) > 0) {
                                                         </thead>
                                                         <tbody>
                                                             <?php
-// Fetch numbers from the database
-$caseId = $_GET['id'];
-$case = $_GET['case'];
-$sql = "SELECT * FROM `email` WHERE (`case_no` = '$caseId' AND `case` = '$case')
+                                                            // Fetch numbers from the database
+                                                            $caseId = $_GET['id'];
+                                                            $case = $_GET['case'];
+                                                            $sql = "SELECT * FROM `email` WHERE (`case_no` = '$caseId' AND `case` = '$case')
                                                                 OR (`case_no` = '$copycaseId' AND `case` = '$copycase');";
-$result = mysqli_query($conn, $sql);
+                                                            $result = mysqli_query($conn, $sql);
 
-// Check if any numbers are fetched
-if (mysqli_num_rows($result) > 0) {
-    // Output data of each row
-    while ($row = mysqli_fetch_assoc($result)) {
-        $id = $row['id'];
-        ?>
+                                                            // Check if any numbers are fetched
+                                                            if (mysqli_num_rows($result) > 0) {
+                                                                // Output data of each row
+                                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                                    $id = $row['id'];
+                                                            ?>
                                                             <tr>
                                                                 <td><?php echo $row["email"] ?></td>
                                                                 <td>
@@ -1520,8 +1356,8 @@ if (mysqli_num_rows($result) > 0) {
                                                                 </td>
                                                             </tr>
                                                             <?php
-}
-}?>
+                                                                }
+                                                            } ?>
                                                         </tbody>
                                                     </table>
 
@@ -1564,19 +1400,19 @@ if (mysqli_num_rows($result) > 0) {
                                                         </thead>
                                                         <tbody>
                                                             <?php
-// Fetch numbers from the database
-$caseId = $_GET['id'];
-$case = $_GET['case'];
-$sql = "SELECT * FROM `domin` WHERE (`case_no` = '$caseId' AND `case` = '$case')
+                                                            // Fetch numbers from the database
+                                                            $caseId = $_GET['id'];
+                                                            $case = $_GET['case'];
+                                                            $sql = "SELECT * FROM `domin` WHERE (`case_no` = '$caseId' AND `case` = '$case')
                                                                 OR (`case_no` = '$copycaseId' AND `case` = '$copycase');";
-$result = mysqli_query($conn, $sql);
+                                                            $result = mysqli_query($conn, $sql);
 
-// Check if any numbers are fetched
-if (mysqli_num_rows($result) > 0) {
-    // Output data of each row
-    while ($row = mysqli_fetch_assoc($result)) {
-        $id = $row['id'];
-        ?>
+                                                            // Check if any numbers are fetched
+                                                            if (mysqli_num_rows($result) > 0) {
+                                                                // Output data of each row
+                                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                                    $id = $row['id'];
+                                                            ?>
                                                             <tr>
                                                                 <td><?php echo $row["domin"] ?></td>
                                                                 <td>
@@ -1593,8 +1429,8 @@ if (mysqli_num_rows($result) > 0) {
                                                                 </td>
                                                             </tr>
                                                             <?php
-}
-}?>
+                                                                }
+                                                            } ?>
                                                         </tbody>
                                                     </table>
 
@@ -1636,27 +1472,27 @@ if (mysqli_num_rows($result) > 0) {
                                                         </thead>
                                                         <tbody>
                                                             <?php
-// Fetch numbers from the database
-$caseId = $_GET['id'];
-$case = $_GET['case'];
-$sql = "SELECT * FROM `imei` WHERE (`case_no` = '$caseId' AND `case` = '$case')
+                                                            // Fetch numbers from the database
+                                                            $caseId = $_GET['id'];
+                                                            $case = $_GET['case'];
+                                                            $sql = "SELECT * FROM `imei` WHERE (`case_no` = '$caseId' AND `case` = '$case')
                                                                 OR (`case_no` = '$copycaseId' AND `case` = '$copycase');";
 
-$result = mysqli_query($conn, $sql);
+                                                            $result = mysqli_query($conn, $sql);
 
-// Check if any numbers are fetched
-if (mysqli_num_rows($result) > 0) {
-    // Output data of each row
-    while ($row = mysqli_fetch_assoc($result)) {
-        $id = $row['id'];
-        ?>
+                                                            // Check if any numbers are fetched
+                                                            if (mysqli_num_rows($result) > 0) {
+                                                                // Output data of each row
+                                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                                    $id = $row['id'];
+                                                            ?>
                                                             <tr>
 
                                                                 <td><?php echo $row["imei"] ?></td>
                                                                 <td>
                                                                     <form method="post">
                                                                         <input type="hidden" name="delete_id"
-                                                                            value="<?=$id;?>">
+                                                                            value="<?= $id; ?>">
                                                                         <input type="hidden" name="imei" value="delete">
 
 
@@ -1666,8 +1502,8 @@ if (mysqli_num_rows($result) > 0) {
                                                                 </td>
                                                             </tr>
                                                             <?php
-}
-}?>
+                                                                }
+                                                            } ?>
                                                         </tbody>
                                                     </table>
 
@@ -1762,20 +1598,20 @@ accused arrested  code  -->
                                                         </thead>
                                                         <tbody>
                                                             <?php
-// Fetch numbers from the database
-$caseId = $_GET['id'];
-$case = $_GET['case'];
-$sql = "SELECT * FROM `accused_data` WHERE (`case_no` = '$caseId' AND `case` = '$case')
+                                                            // Fetch numbers from the database
+                                                            $caseId = $_GET['id'];
+                                                            $case = $_GET['case'];
+                                                            $sql = "SELECT * FROM `accused_data` WHERE (`case_no` = '$caseId' AND `case` = '$case')
                                                                 OR (`case_no` = '$copycaseId' AND `case` = '$copycase');";
 
-$result = mysqli_query($conn, $sql);
+                                                            $result = mysqli_query($conn, $sql);
 
-// Check if any numbers are fetched
-if (mysqli_num_rows($result) > 0) {
-    // Output data of each row
-    while ($row = mysqli_fetch_assoc($result)) {
-        $id = $row['id'];
-        ?>
+                                                            // Check if any numbers are fetched
+                                                            if (mysqli_num_rows($result) > 0) {
+                                                                // Output data of each row
+                                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                                    $id = $row['id'];
+                                                            ?>
                                                             <tr>
 
                                                                 <td><?php echo $row["accused_name"] ?></td>
@@ -1789,7 +1625,7 @@ if (mysqli_num_rows($result) > 0) {
                                                                 <td>
                                                                     <form method="post">
                                                                         <input type="hidden" name="delete_id"
-                                                                            value="<?=$id;?>">
+                                                                            value="<?= $id; ?>">
                                                                         <input type="hidden" name="accused_name"
                                                                             value="delete">
 
@@ -1800,8 +1636,8 @@ if (mysqli_num_rows($result) > 0) {
                                                                 </td>
                                                             </tr>
                                                             <?php
-}
-}?>
+                                                                }
+                                                            } ?>
                                                         </tbody>
                                                     </table>
 
@@ -1826,8 +1662,8 @@ if (mysqli_num_rows($result) > 0) {
                                                     <label for="status">Status</label>
                                                     <select class="form-select form-control"
                                                         aria-label="Default select example" id="status" name="status">
-                                                        <option value="<?=$action_taken?>" selected>
-                                                            <?=$action_taken?></option>
+                                                        <option value="<?= $action_taken ?>" selected>
+                                                            <?= $action_taken ?></option>
                                                         <option value="Under Investigation">Under Investigation</option>
                                                         <option value="Completed">Completed</option>
                                                         <option value="Yet to be Arrested">Yet to be Arrested</option>
@@ -1854,9 +1690,9 @@ if (mysqli_num_rows($result) > 0) {
 
                                                     <?php
 
-$id = $_GET['id'];
+                                                    $id = $_GET['id'];
 
-?>
+                                                    ?>
 
                                                     <div class="col-md-4">
                                                         <div class="form-group">
@@ -1865,11 +1701,11 @@ $id = $_GET['id'];
                                                         </div>
                                                     </div>
                                                     <?php
-if (isset($_GET['case']) && $_GET['case'] == 'CSR') {
-    // Check if $copy_csr variable is set and holds a value
-    if (isset($copy_csr) && $copy_csr == 1) {
-        // If $copy_csr equals 1, show the 'Already FIR Convented' button
-        ?>
+                                                    if (isset($_GET['case']) && $_GET['case'] == 'CSR') {
+                                                        // Check if $copy_csr variable is set and holds a value
+                                                        if (isset($copy_csr) && $copy_csr == 1) {
+                                                            // If $copy_csr equals 1, show the 'Already FIR Convented' button
+                                                    ?>
                                                     <div class="col-md-4">
                                                         <div class="form-group">
                                                             <button type="button" class="btn btn-success"
@@ -1878,9 +1714,9 @@ if (isset($_GET['case']) && $_GET['case'] == 'CSR') {
                                                         </div>
                                                     </div>
                                                     <?php
-} else {
-        // If $copy_csr is not equal to 1, show the 'Convent FIR' button
-        ?>
+                                                        } else {
+                                                            // If $copy_csr is not equal to 1, show the 'Convent FIR' button
+                                                        ?>
                                                     <div class="col-md-4">
                                                         <div class="form-group">
                                                             <button type="button" class="btn btn-success"
@@ -1889,10 +1725,10 @@ if (isset($_GET['case']) && $_GET['case'] == 'CSR') {
                                                         </div>
                                                     </div>
                                                     <?php
-}
-}
+                                                        }
+                                                    }
 
-?>
+                                                    ?>
                                                 </div>
                                             </div>
 
@@ -1912,7 +1748,7 @@ if (isset($_GET['case']) && $_GET['case'] == 'CSR') {
 
             <?php
 
-?>
+            ?>
 
 
             <!-- The Modal for image view -->
@@ -1940,7 +1776,7 @@ if (isset($_GET['case']) && $_GET['case'] == 'CSR') {
                                     <div class="form-group col-md-6">
                                         <label for="fir_no">FIR NO <span style="color: red;">*</span></label>
                                         <input type="text" class="form-control" id="fir_no" name="fir_no"
-                                            placeholder="Enter FIR No" Value="<?=$case_no?>" required>
+                                            placeholder="Enter FIR No" Value="<?= $case_no ?>" required>
                                     </div>
                                 </div>
                                 <div class="d-flex justify-content-center">
@@ -1955,7 +1791,7 @@ if (isset($_GET['case']) && $_GET['case'] == 'CSR') {
             </div>
 
             <!-- Footer -->
-            <?php include 'include/footer.php';?>
+            <?php include 'include/footer.php'; ?>
             <!-- End of Footer -->
         </div>
         <!-- End of Content Wrapper -->

@@ -25,9 +25,8 @@ if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
     exit();
 }
 
-$current_user = $_SESSION['user_id'];
-$current_district = $_SESSION['district'];
-
+$current_user = isset($_COOKIE['user']) ? $_COOKIE['user'] : null;
+$current_district = isset($_COOKIE['district']) ? $_COOKIE['district'] : null;
 $subCategorys = selectAll('sub_category');
 $complint_types = selectAll('complint_type');
 
@@ -58,6 +57,7 @@ $complint_types = selectAll('complint_type');
                             </div>
                             <form id="caseForm">
                                 <input type="hidden" name="user_id" value="<?=$current_user?>">
+                                <input type="hidden" name="district" value="<?=$current_district?>">
                                 <div class="row">
                                     <div class="form-group col-md-6">
                                         <label for="case_type">Case Type <span style="color: red;">*</span></label>
