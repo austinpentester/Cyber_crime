@@ -2,6 +2,7 @@
 
 include 'conn/conn.php';
 
+
 // select data with where condition
 function selectWhere($table, $conditions = [])
 {
@@ -59,7 +60,6 @@ function deleteWhere($delete_id, $table)
     $sql = "DELETE FROM `$table` WHERE `id` = $delete_id";
     if (mysqli_query($conn, $sql)) {
         return true;
-
     } else {
         return false;
     }
@@ -98,49 +98,34 @@ function insertData($tableName, $data)
     } else {
         return "Error: " . mysqli_error($conn);
     }
-
 }
 
-function delete_data($delete_id, $table)
+function deleteData($table, $delete_id)
 {
     global $conn;
+    $sql = "DELETE FROM `$table` WHERE `id` = $delete_id";
 
-    if (!empty($delete_id) && is_numeric($delete_id)) {
-        $delete_id = mysqli_real_escape_string($conn, $delete_id);
-
-        $sql = "DELETE FROM `$table` WHERE `id` = $delete_id";
-
-        if (mysqli_query($conn, $sql)) {
-            header("Location: " . $_SERVER['HTTP_REFERER']);
-            exit();
-        } else {
-            echo "Error: " . mysqli_error($conn);
-        }
+    if (mysqli_query($conn, $sql)) {
+        return true;
     } else {
-        echo "Error: Invalid or empty delete ID.";
+        return false;
     }
 }
 
 // write a function to check if the inserting number already exists
-function check_exists($table, $field, $data)
+function checkExists($table, $col, $slug, $data)
 {
     global $conn;
-    $checkSql = "SELECT * FROM `$table` WHERE `$field` = '$data'";
+    $checkSql = "SELECT * FROM $table WHERE slug='$slug' AND $col='$data';";
     $result = mysqli_query($conn, $checkSql);
 
-    $matches = array(); // Initialize an empty array to store matches
-
-    if (mysqli_num_rows($result) > 0) {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $matches[] = array(
-                'FOC_no' => $row['FOC_no'], // Store FOC_no
-                'case' => $row['case'], // Store case
-            );
-        }
+    if ($result && mysqli_num_rows($result) > 0) {
+        return true;
+    } else {
+        return false;
     }
-
-    return $matches;
 }
+
 
 // i am write a function for when i delete a fir are csr that time i need ti delete all crime data also that tables
 
@@ -494,7 +479,8 @@ function sa_getCountWhere($table, $to, $from)
     }
 }
 
-function dd($variable) {
+function dd($variable)
+{
     echo '<pre>';
     var_dump($variable);
     echo '</pre>';

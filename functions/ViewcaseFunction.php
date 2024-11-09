@@ -111,3 +111,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_type']) && $_
         'message' => 'Invalid request.',
     ]);
 }
+
+
+
+function getAccountNumber()
+{
+    global $conn;
+    $sql = "SELECT data.*, record.* FROM data JOIN record ON data.record_id = record.id;";
+    $result = mysqli_query($conn, $sql);
+    $data = [];
+
+    if ($result && mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
+    }
+
+    // Free the result set if necessary
+    mysqli_free_result($result);
+
+    return $data;
+}
