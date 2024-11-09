@@ -27,8 +27,6 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'sup
     exit();
 }
 
-
-
 $recordId = isset($_GET['record_id'])  ? $_GET['record_id'] : '';
 $district = $_COOKIE['district'];
 $victimDetails = selectWhere('victim_info', ['record_id' => $recordId]);

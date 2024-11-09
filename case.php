@@ -101,41 +101,41 @@ $ComplaintTypes = selectAll('sub_category');
                                         <th>Action</th>
                                     </tr>
                                     <?php if ($result->num_rows > 0): ?>
-                                    <?php $sno = $offset + 1; ?>
-                                    <?php while ($row = $result->fetch_assoc()): ?>
-                                    <tr>
-                                        <td><?= $sno++; ?></td>
-                                        <td><?= htmlspecialchars($row['id']); ?></td>
-                                        <td><?= htmlspecialchars($row['date_of_Occurance']); ?></td>
-                                        <td><?= htmlspecialchars($row['dir']); ?></td>
-                                        <td><?= htmlspecialchars($row['complint_type']); ?></td>
-                                        <td><?= htmlspecialchars($row['sub_type']); ?></td>
-                                        <td><?= htmlspecialchars($row['money_lost']); ?></td>
-                                        <td>
-                                            <?php if ($row['money_lost'] == 'Closed'): ?>
-                                            <span class="badge badge-success">Active</span>
-                                            <?php else: ?>
-                                            <span class="badge badge-danger">Closed</span>
-                                            <?php endif; ?>
-                                        </td>
-                                        <td>
-                                            <a href="view_case.php?record_id=<?= $row['id']; ?>" class="text-primary"
-                                                title="Open">
-                                                <i class="bi bi-folder"></i>
-                                            </a>
-                                            <a href="delete.php?id=<?= $row['id']; ?>" class="text-danger"
-                                                title="Delete"
-                                                onclick="return confirm('Are you sure you want to delete this item?');">
-                                                <i class="bi bi-trash"></i>
-                                            </a>
-                                        </td>
+                                        <?php $sno = $offset + 1; ?>
+                                        <?php while ($row = $result->fetch_assoc()): ?>
+                                            <tr>
+                                                <td><?= $sno++; ?></td>
+                                                <td><?= htmlspecialchars($row['id']); ?></td>
+                                                <td><?= htmlspecialchars($row['date_of_Occurance']); ?></td>
+                                                <td><?= htmlspecialchars($row['dir']); ?></td>
+                                                <td><?= htmlspecialchars($row['complint_type']); ?></td>
+                                                <td><?= htmlspecialchars($row['sub_type']); ?></td>
+                                                <td><?= htmlspecialchars($row['money_lost']); ?></td>
+                                                <td>
+                                                    <?php if ($row['money_lost'] == 'Closed'): ?>
+                                                        <span class="badge badge-success">Active</span>
+                                                    <?php else: ?>
+                                                        <span class="badge badge-danger">Closed</span>
+                                                    <?php endif; ?>
+                                                </td>
+                                                <td>
+                                                    <a href="view_case.php?record_id=<?= $row['id']; ?>" class="text-primary"
+                                                        title="Open">
+                                                        <i class="bi bi-folder"></i>
+                                                    </a>
+                                                    <a href="./functions/caseFunction.php?delete_case=<?= $row['id'] ?>"
+                                                        class="text-danger" title="Delete"
+                                                        onclick="return confirm('Are you sure you want to delete this item?');">
+                                                        <i class="bi bi-trash"></i>
+                                                    </a>
+                                                </td>
 
-                                    </tr>
-                                    <?php endwhile; ?>
+                                            </tr>
+                                        <?php endwhile; ?>
                                     <?php else: ?>
-                                    <tr>
-                                        <td colspan="7">No records found.</td>
-                                    </tr>
+                                        <tr>
+                                            <td colspan="7">No records found.</td>
+                                        </tr>
                                     <?php endif; ?>
                                 </table>
                                 <nav aria-label="Page navigation example">
@@ -145,10 +145,10 @@ $ComplaintTypes = selectAll('sub_category');
                                                 href="?page=<?= $page - 1 ?>&search=<?= urlencode($search) ?>&case=<?= urlencode($table) ?>&age_from=<?= urlencode($age_from) ?>&age_to=<?= urlencode($age_to) ?>&gender=<?= urlencode($gender) ?>&start_date=<?= urlencode($start_date) ?>&end_date=<?= urlencode($end_date) ?>&complint_type=<?= urlencode($complint_type) ?>&sub_Category=<?= urlencode($sub_category) ?>&actionTaken=<?= urlencode($action_taken) ?>">Previous</a>
                                         </li>
                                         <?php for ($i = 1; $i <= $total_pages; $i++): ?>
-                                        <li class="page-item <?= ($i == $page) ? 'active' : '' ?>">
-                                            <a class="page-link"
-                                                href="?page=<?= $i ?>&search=<?= urlencode($search) ?>&case=<?= urlencode($table) ?>&age_from=<?= urlencode($age_from) ?>&age_to=<?= urlencode($age_to) ?>&gender=<?= urlencode($gender) ?>&start_date=<?= urlencode($start_date) ?>&end_date=<?= urlencode($end_date) ?>&complint_type=<?= urlencode($complint_type) ?>&sub_Category=<?= urlencode($sub_category) ?>&actionTaken=<?= urlencode($action_taken) ?>"><?= $i ?></a>
-                                        </li>
+                                            <li class="page-item <?= ($i == $page) ? 'active' : '' ?>">
+                                                <a class="page-link"
+                                                    href="?page=<?= $i ?>&search=<?= urlencode($search) ?>&case=<?= urlencode($table) ?>&age_from=<?= urlencode($age_from) ?>&age_to=<?= urlencode($age_to) ?>&gender=<?= urlencode($gender) ?>&start_date=<?= urlencode($start_date) ?>&end_date=<?= urlencode($end_date) ?>&complint_type=<?= urlencode($complint_type) ?>&sub_Category=<?= urlencode($sub_category) ?>&actionTaken=<?= urlencode($action_taken) ?>"><?= $i ?></a>
+                                            </li>
                                         <?php endfor; ?>
                                         <li class="page-item <?= ($page >= $total_pages) ? 'disabled' : '' ?>">
                                             <a class="page-link"
@@ -209,9 +209,9 @@ $ComplaintTypes = selectAll('sub_category');
                             <?php echo isset($_GET['complint_type']) ? $_GET['complint_type'] : 'ALL'; ?>
                         </option>
                         <?php foreach ($ComplaintTypes as $ComplaintType) { ?>
-                        <option value="<?= $ComplaintType['complint_type'] ?>">
-                            <?= htmlspecialchars($ComplaintType['complint_type']) ?>
-                        </option>
+                            <option value="<?= $ComplaintType['complint_type'] ?>">
+                                <?= htmlspecialchars($ComplaintType['complint_type']) ?>
+                            </option>
                         <?php } ?>
                     </select>
                 </div>
@@ -224,9 +224,9 @@ $ComplaintTypes = selectAll('sub_category');
                             <?php echo isset($_GET['sub_Category']) ? $_GET['sub_Category'] : 'ALL'; ?>
                         </option>
                         <?php foreach ($ComplaintTypes as $ComplaintType) { ?>
-                        <option value="<? $ComplaintType['sub_Category'] ?>">
-                            <?php echo $ComplaintType['sub_Category'] ?>
-                        </option>
+                            <option value="<? $ComplaintType['sub_Category'] ?>">
+                                <?php echo $ComplaintType['sub_Category'] ?>
+                            </option>
                         <?php } ?>
                     </select>
                 </div>
