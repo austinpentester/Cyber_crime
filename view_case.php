@@ -30,7 +30,7 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'sup
 
 $recordId = isset($_GET['record_id'])  ? $_GET['record_id'] : '';
 $district = $_COOKIE['district'];
-$victimDetails = selectWhere('victim_info', ['record_id' => $recordId]);
+$victimDetails = selectWhere('victim_info', ['record_id' => $recordId]) ?? null;
 $subDivisions = selectWhere('sub_division', ['district' => $district]);
 $Current_user = $_COOKIE['user'];
 $recordDetails = selectWhere('record', ['id' => $recordId]);
@@ -373,31 +373,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
 
     <script>
         // Get the modal
-        // var modal = document.getElementById("myModal");
+        var modal = document.getElementById("myModal");
 
-        // // Get the modal image and caption
-        // var modalImg = document.getElementById("img01");
-        // var captionText = document.getElementById("caption");
+        // Get the modal image and caption
+        var modalImg = document.getElementById("img01");
+        var captionText = document.getElementById("caption");
 
-        // // Get all elements with the class 'myImg'
-        // var images = document.getElementsByClassName("myImg");
+        // Get all elements with the class 'myImg'
+        var images = document.getElementsByClassName("myImg");
 
-        // // Loop through all images and add a click event
-        // for (var i = 0; i < images.length; i++) {
-        //     images[i].onclick = function() {
-        //         modal.style.display = "block";
-        //         modalImg.src = this.src;
-        //         captionText.innerHTML = this.alt;
-        //     }
-        // }
+        // Loop through all images and add a click event
+        for (var i = 0; i < images.length; i++) {
+            images[i].onclick = function() {
+                modal.style.display = "block";
+                modalImg.src = this.src;
+                captionText.innerHTML = this.alt;
+            }
+        }
 
         // // Get the <span> element that closes the modal
-        // var span = document.getElementsByClassName("close")[0];
+        var span = document.getElementsByClassName("close")[0];
 
-        // // When the user clicks on <span> (x), close the modal
-        // span.onclick = function() {
-        //     modal.style.display = "none";
-        // }
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
 
 
 

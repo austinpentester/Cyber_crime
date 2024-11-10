@@ -18,7 +18,6 @@ $complint_type = isset($_GET['complint_type']) ? $_GET['complint_type'] : '';
 $sub_category = isset($_GET['sub_Category']) ? $_GET['sub_Category'] : '';
 $action_taken = isset($_GET['actionTaken']) ? $_GET['actionTaken'] : '';
 
-// Build the search and filter query dynamically
 $search_query = "WHERE 1=1";
 if (!empty($search)) {
     $search_query .= " AND (ncrp_no LIKE '%$search%' OR complint_type LIKE '%$search%' LIKE '%$search%')";
@@ -105,14 +104,16 @@ $ComplaintTypes = selectAll('sub_category');
                                         <?php while ($row = $result->fetch_assoc()): ?>
                                             <tr>
                                                 <td><?= $sno++; ?></td>
-                                                <td><?= htmlspecialchars($row['id']); ?></td>
+                                                <td> <?= $row['case_type'] === 'fir' ? 'FIR/' : 'CSR/' ?>
+                                                    <?= $row['case_no']; ?>
+                                                </td>
                                                 <td><?= htmlspecialchars($row['date_of_Occurance']); ?></td>
                                                 <td><?= htmlspecialchars($row['dir']); ?></td>
                                                 <td><?= htmlspecialchars($row['complint_type']); ?></td>
                                                 <td><?= htmlspecialchars($row['sub_type']); ?></td>
                                                 <td><?= htmlspecialchars($row['money_lost']); ?></td>
                                                 <td>
-                                                    <?php if ($row['money_lost'] == 'Closed'): ?>
+                                                    <?php if ($row['money_lost'] != 'Closed'): ?>
                                                         <span class="badge badge-success">Active</span>
                                                     <?php else: ?>
                                                         <span class="badge badge-danger">Closed</span>

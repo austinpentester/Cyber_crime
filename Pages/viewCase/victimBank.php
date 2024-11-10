@@ -14,14 +14,13 @@
                 <label for="account_name" class="form-label">Account Holder Name <span
                         style="color: red;">*</span></label>
                 <input type="text" class="form-control" name="account_name" id="account_name"
-                    value="<?php echo $victimBank[0]['account_name'] ? $victimBank[0]['account_name'] : ''; ?>"
-                    required>
+                    value="<?php echo $victimBank ? $victimBank[0]['account_name'] : ''; ?>" required>
             </div>
 
             <div class="mb-3 col-md-4">
                 <label for="bank_name" class="form-label">Bank Name <span style="color: red;">*</span></label>
                 <input type="text" class="form-control" name="bank_name" id="bank_name"
-                    value="<?php echo $victimBank[0]['bank_name'] ? $victimBank[0]['bank_name'] : ''; ?>" required>
+                    value="<?php echo $victimBank ? $victimBank[0]['bank_name'] : ''; ?>" required>
             </div>
         </div>
 
@@ -29,13 +28,13 @@
             <div class="mb-3 col-md-4">
                 <label for="ifsc_code" class="form-label">IFSC Code <span style="color: red;">*</span></label>
                 <input type="text" class="form-control" name="ifsc_code" id="ifsc_code"
-                    value="<?php echo $victimBank[0]['ifsc_code'] ? $victimBank[0]['ifsc_code'] : ''; ?>" required>
+                    value="<?php echo $victimBank ? $victimBank[0]['ifsc_code'] : ''; ?>" required>
             </div>
 
             <div class="mb-3 col-md-4">
                 <label for="branch" class="form-label">Branch Name <span style="color: red;">*</span></label>
                 <input type="text" class="form-control" name="branch" id="branch"
-                    value="<?php echo $victimBank[0]['branch'] ? $victimBank[0]['branch'] : ''; ?>" required>
+                    value="<?php echo $victimBank ? $victimBank[0]['branch'] : ''; ?>" required>
             </div>
         </div>
 

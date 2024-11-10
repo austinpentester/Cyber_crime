@@ -15,13 +15,27 @@ function insertDataAndGetId($tableName, $data, $conn)
     }
 }
 
-function joinTableFunction($slug, $conn)
+function joinTableFunction($conn)
 {
-    $sql = "SELECT key_informations.*, acc_numbers.* 
-        FROM key_informations 
-        JOIN acc_numbers ON acc_numbers.key_information_id = key_informations.id 
-        WHERE key_informations.slug = $slug";
+    $sql = "SELECT 
+    ki.record_id, 
+    ki.slug, 
+    ki.key_value,
+    an.bank_name,
+    an.ifsc_code,
+    an.branch_Name
+FROM 
+    key_informations AS ki
+JOIN 
+    acc_numbers AS an 
+ON 
+    an.key_information_id = ki.record_id";
+
+
     $result = mysqli_query($conn, $sql);
+    if (!$result) {
+        die("Query failed: " . mysqli_error($conn));
+    }
     $data = [];
 
     if ($result && mysqli_num_rows($result) > 0) {

@@ -3,26 +3,24 @@
 include_once '../function.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_type']) && $_POST['request_type'] === 'save') {
-    parse_str($_POST['formData'], $caseForm);
 
-    // Check if record_id exists in caseForm
+    $caseForm = $_POST;
     if (isset($caseForm['record_id']) && !empty($caseForm['record_id'])) {
-        // Check if record with this record_id already exists in the database
         $recordId = $caseForm['record_id'];
         $query = "SELECT * FROM victim_info WHERE record_id = '" . mysqli_real_escape_string($conn, $recordId) . "'";
         $result = mysqli_query($conn, $query);
 
         if (mysqli_num_rows($result) > 0) {
             $dataToUpdate = $caseForm;
-            unset($dataToUpdate['record_id']); // Remove record_id from data to avoid updating it
+            unset($dataToUpdate['record_id']);
+            unset($dataToUpdate['request_type']);
             $where = ['record_id' => $recordId];
             $updated = updateData('victim_info', $dataToUpdate, $where);
 
             if ($updated === true) {
-                echo json_encode([
-                    'status' => 'success',
-                    'message' => 'Victim information updated successfully!',
-                ]);
+                $message = $keyType . " Updated Successfully";
+                $_SESSION['message'] = $message;
+                header("Location: " . $_SERVER['HTTP_REFERER']);
             } else {
                 echo json_encode([
                     'status' => 'error',
@@ -30,13 +28,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_type']) && $_
                 ]);
             }
         } else {
+            unset($caseForm['request_type']);
             $inserted = insertData('victim_info', $caseForm);
 
             if ($inserted === true) {
-                echo json_encode([
-                    'status' => 'success',
-                    'message' => 'Victim information saved successfully!',
-                ]);
+                $message = $keyType . "Victim information saved successfully!";
+                $_SESSION['message'] = $message;
+                header("Location: " . $_SERVER['HTTP_REFERER']);
             } else {
                 echo json_encode([
                     'status' => 'error',
