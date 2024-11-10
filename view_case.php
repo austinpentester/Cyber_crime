@@ -35,8 +35,10 @@ $subDivisions = selectWhere('sub_division', ['district' => $district]);
 $Current_user = $_COOKIE['user'];
 $recordDetails = selectWhere('record', ['id' => $recordId]);
 $victimBank = selectWhere('victim_bank', ['record_id' => $recordId]);
+$socialapps = selectAll('add_application');
 
 if (isset($_POST['key_info'])) {
+
     $keyType = $_POST['key_type'];
     $keyValue = mysqli_real_escape_string($conn, $_POST['key_value']);
 
@@ -44,32 +46,43 @@ if (isset($_POST['key_info'])) {
         $message = "This " . $keyType . " already exists with some cases";
         $_SESSION['message'] = $message;
     }
-    $data = [
-        'record_id' => $recordId,
-        'slug' => $keyType,
-        'key_value' => $keyValue
-    ];
+
 
     if ($_POST['key_type'] == 'account_number') {
-        $insertedId = insertDataAndGetId('key_informations', $data, $conn);
-        $bankData = [
-            'key_information_id' => $insertedId,
-            'bank_name' => $_POST['bank_name'],
-            'ifsc_code' => $_POST['ifsc_code'],
-            'branch_Name' => $_POST['branch_Name'],
-            'account_holder' => $_POST['account_holder'],
+        $bankData = $_POST;
+        $bankData['record_id'] = $recordId;
+        unset($bankData['key_type']);
+        unset($bankData['key_info']);
+        if (insertData('acc_numbers', $bankData)) {
+            $message = $keyType . " Stored Successfully";
+            $_SESSION['message'] = $message;
+            header("Location: " . $_SERVER['HTTP_REFERER']);
+            exit();
+        } else {
+            echo "Error: " . mysqli_error($conn);
+        }
+    } elseif ($_POST['key_type'] == 'social_media') {
+        $data = [
+            'record_id' => $recordId,
+            'slug' => $_POST['slug'],
+            'add_application_id' => $_POST['add_application_id'],
+            'link' => $_POST['link'],
+            'profile_name' => $_POST['profile_name']
         ];
-        if ($insertedId) {
-            if (insertData('acc_numbers', $bankData)) {
-                $message = $keyType . " Stored Successfully";
-                $_SESSION['message'] = $message;
-                header("Location: " . $_SERVER['HTTP_REFERER']);
-                exit();
-            } else {
-                echo "Error: " . mysqli_error($conn);
-            }
+        if (insertData('social_media', $data)) {
+            $message = $keyType . " Stored Successfully";
+            $_SESSION['message'] = $message;
+            header("Location: " . $_SERVER['HTTP_REFERER']);
+            exit();
+        } else {
+            echo "Error: " . mysqli_error($conn);
         }
     } else {
+        $data = [
+            'record_id' => $recordId,
+            'slug' => $keyType,
+            'key_value' => $keyValue
+        ];
         if (insertData('key_informations', $data)) {
             $message = $keyType . " Stored Successfully";
             $_SESSION['message'] = $message;
@@ -88,7 +101,9 @@ $smsHeaders = selectWhere('key_informations', ['record_id' => $recordId, 'slug' 
 $domains = selectWhere('key_informations', ['record_id' => $recordId, 'slug' =>  'domain']) ?? null;
 $imeis = selectWhere('key_informations', ['record_id' => $recordId, 'slug' =>  'imei']) ?? null;
 $emails = selectWhere('key_informations', ['record_id' => $recordId, 'slug' =>  'email']) ?? null;
-
+$accuesed = selectWhere('accused_data', ['record_id' => $recordId]) ?? null;
+$bankNumbers = selectWhere('acc_numbers', ['record_id' => $recordId]);
+$socialMedia = selectWhere('social_media', ['record_id' => $recordId]);
 
 // Delete Code Section in here
 
@@ -102,6 +117,34 @@ if (isset($_POST['key_delete'])) {
     }
 }
 
+if (isset($_POST['accused_delete'])) {
+    if (deleteData('accused_data', $_POST['accused_delete'])) {
+        $_SESSION['message'] = 'Deleted Sucessfully';
+        header("Location: " . $_SERVER['HTTP_REFERER']);
+        exit();
+    } else {
+        echo "Error: " . mysqli_error($conn);
+    }
+}
+
+if (isset($_POST['acc_delete'])) {
+    if (deleteData('acc_numbers', $_POST['acc_delete'])) {
+        $_SESSION['message'] = 'Deleted Sucessfully';
+        header("Location: " . $_SERVER['HTTP_REFERER']);
+        exit();
+    } else {
+        echo "Error: " . mysqli_error($conn);
+    }
+}
+if (isset($_POST['delete_social_media'])) {
+    if (deleteData('social_media', $_POST['delete_social_media'])) {
+        $_SESSION['message'] = 'Deleted Sucessfully';
+        header("Location: " . $_SERVER['HTTP_REFERER']);
+        exit();
+    } else {
+        echo "Error: " . mysqli_error($conn);
+    }
+}
 
 if (isset($_POST['action_taken'])) {
     $data = [
@@ -117,13 +160,7 @@ if (isset($_POST['action_taken'])) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
-    $accused_name = mysqli_real_escape_string($conn, $_POST['accused_name']);
-    $arrested_Date = mysqli_real_escape_string($conn, $_POST['arrested_Date']);
-    $address = mysqli_real_escape_string($conn, $_POST['address']);
-    $arrested_place = mysqli_real_escape_string($conn, $_POST['arrested_place']);
-    $passport = mysqli_real_escape_string($conn, $_POST['passport']);
 
-    // Image upload handling
     $uploadDir = 'uploads/';
     $uploadFile = $uploadDir . basename($_FILES['image']['name']);
     $fileType = strtolower(pathinfo($uploadFile, PATHINFO_EXTENSION));
@@ -140,25 +177,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
         echo "Error: Only JPG, JPEG, PNG, and GIF files are allowed.";
         exit();
     }
+    $data = [
+        'record_id' => $recordId,
+        'accused_name' => mysqli_real_escape_string($conn, $_POST['accused_name']),
+        'arrested_place' => mysqli_real_escape_string($conn, $_POST['arrested_place']),
+        'arrested_Date' => mysqli_real_escape_string($conn, $_POST['arrested_Date']),
+        'address' => mysqli_real_escape_string($conn, $_POST['address']),
+        'image' => $imagePath,
+        'passport' => mysqli_real_escape_string($conn, $_POST['passport']),
+    ];
 
-    // Sanitize GET parameters
-    $caseId = mysqli_real_escape_string($conn, $_GET['id']);
-    $case = mysqli_real_escape_string($conn, $_GET['case']);
-    $foc = mysqli_real_escape_string($conn, $_GET['FOC_no']);
-
-    // Insert data into database
-    $sql = "INSERT INTO `accused_data` ( `accused_name`, `arrested_Date`, `address`, `arrested_place`, `passport`, `image`,`case`, `case_no`, `FOC_no`)
-            VALUES ('$accused_name', '$arrested_Date', '$address', '$arrested_place', '$passport', '$imagePath', '$case', '$caseId', '$foc')";
-
-    if (mysqli_query($conn, $sql)) {
+    if (insertData('accused_data', $data)) {
+        $message = $keyType . " Stored Successfully";
+        $_SESSION['message'] = $message;
         header("Location: " . $_SERVER['HTTP_REFERER']);
-        exit(); // Stop further execution
+        exit();
     } else {
-        // Handle errors
         echo "Error: " . mysqli_error($conn);
     }
 }
-
 
 
 ?>
@@ -291,6 +328,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                                         </div>
                                         <div class="tab-pane fade" id="inner-nav-contact" role="tabpanel"
                                             aria-labelledby="inner-nav-contact-tab">
+                                            <?php include_once './Pages/viewCase/SocialMedia.php' ?>
                                         </div>
 
                                         <div class="tab-pane fade" id="inner-nav-upi" role="tabpanel"
@@ -321,8 +359,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
 
                                         <div class="tab-pane fade" id="inner-nav-accused" role="tabpanel"
                                             aria-labelledby="inner-nav-accused-tab">
-
-
+                                            <?php include_once './Pages/viewCase/Accused.php' ?>
                                         </div>
                                     </div>
                                 </div>
@@ -451,27 +488,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
 
 
 
-        });
-        $(document).ready(function() {
-            $('#victim-station-limit').select2();
-        });
-
-        $(document).ready(function() {
-            // Check initial state of checkbox
-            if ($('#Victim').is(':checked')) {
-                $('.complainant').css('display', 'block');
-            } else {
-                $('.complainant').css('display', 'none');
-            }
-
-            // Toggle visibility on checkbox click
-            $('#Victim').on('click', function() {
-                if ($(this).is(':checked')) {
-                    $('.complainant').css('display', 'block');
-                } else {
-                    $('.complainant').css('display', 'none');
-                }
-            });
         });
     </script>
 
