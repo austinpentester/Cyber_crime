@@ -42,13 +42,10 @@ if (isset($_POST['key_info'])) {
     $keyType = $_POST['key_type'];
     $keyValue = mysqli_real_escape_string($conn, $_POST['key_value']);
 
-    if (checkExists('key_informations', 'key_value', $keyType, $keyValue)) {
-        $message = "This " . $keyType . " already exists with some cases";
-        $_SESSION['message'] = $message;
-    }
 
 
     if ($_POST['key_type'] == 'account_number') {
+        dd('inide acc number');
         $bankData = $_POST;
         $bankData['record_id'] = $recordId;
         unset($bankData['key_type']);
@@ -83,9 +80,15 @@ if (isset($_POST['key_info'])) {
             'slug' => $keyType,
             'key_value' => $keyValue
         ];
-        if (insertData('key_informations', $data)) {
+        if (checkExists('key_informations', 'key_value', $keyType, $keyValue)) {
+            $message = "This " . $keyType . " already exists with some cases";
+            $_SESSION['message'] = $message;
+            $_SESSION['type'] = 'danger';
+        } else {
             $message = $keyType . " Stored Successfully";
             $_SESSION['message'] = $message;
+        }
+        if (insertData('key_informations', $data)) {
             header("Location: " . $_SERVER['HTTP_REFERER']);
             exit();
         } else {
@@ -230,12 +233,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
 
                     <?php
                     if (isset($_SESSION['message'])) {
+                        $type = isset($_SESSION['type']) ? $_SESSION['type'] : 'success';
                     ?>
-                        <div class="alert alert-success text-center" role="alert">
+                        <div class="alert alert-<?= $type ?> text-center" role="alert">
                             <?php echo $_SESSION['message']; ?>
                         </div>
                     <?php
                         unset($_SESSION['message']);
+                        unset($_SESSION['type']);
                     }
                     ?>
                     <div class="card shadow mb-4">

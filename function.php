@@ -117,7 +117,6 @@ function checkExists($table, $col, $slug, $data)
     global $conn;
     $checkSql = "SELECT * FROM $table WHERE slug='$slug' AND $col='$data';";
     $result = mysqli_query($conn, $checkSql);
-
     if ($result && mysqli_num_rows($result) > 0) {
         return true;
     } else {
