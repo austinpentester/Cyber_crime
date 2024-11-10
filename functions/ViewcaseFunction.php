@@ -50,85 +50,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_type']) && $_
             'message' => 'Invalid request.',
         ]);
     }
-} else {
-    echo json_encode([
-        'status' => 'error',
-        'message' => 'Invalid request.',
-    ]);
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_type']) && $_POST['request_type'] === 'victim-bank-details') {
-    parse_str($_POST['formData'], $caseForm);
+if (isset($_POST['request_type']) && $_POST['request_type'] == 'victim_bank') {
+    $recordId = $_POST['record_id'];
+    $query = "SELECT * FROM victim_bank WHERE record_id = '" . mysqli_real_escape_string($conn, $recordId) . "'";
+    $result = mysqli_query($conn, $query);
 
-    // Check if record_id exists in caseForm
-    if (isset($caseForm['record_id']) && !empty($caseForm['record_id'])) {
-        // Check if record with this record_id already exists in the database
-        $recordId = $caseForm['record_id'];
-        $query = "SELECT * FROM victim_bank WHERE record_id = '" . mysqli_real_escape_string($conn, $recordId) . "'";
-        $result = mysqli_query($conn, $query);
+    if (mysqli_num_rows($result) > 0) {
+        $dataToUpdate = $_POST;
+        unset($dataToUpdate['record_id']);
+        unset($dataToUpdate['request_type']);
+        $where = ['record_id' => $recordId];
+        $updated = updateData('victim_bank', $dataToUpdate, $where);
 
-        if (mysqli_num_rows($result) > 0) {
-            $dataToUpdate = $caseForm;
-            unset($dataToUpdate['record_id']); // Remove record_id from data to avoid updating it
-            $where = ['record_id' => $recordId];
-            $updated = updateData('victim_bank', $dataToUpdate, $where);
-
-            if ($updated === true) {
-                echo json_encode([
-                    'status' => 'success',
-                    'message' => 'Victim information updated successfully!',
-                ]);
-            } else {
-                echo json_encode([
-                    'status' => 'error',
-                    'message' => 'Error updating victim information.',
-                ]);
-            }
+        if ($updated === true) {
+            $message = $keyType . " Updated Successfully";
+            $_SESSION['message'] = $message;
+            header("Location: " . $_SERVER['HTTP_REFERER']);
         } else {
-            $inserted = insertData('victim_bank', $caseForm);
-
-            if ($inserted === true) {
-                echo json_encode([
-                    'status' => 'success',
-                    'message' => 'Victim information saved successfully!',
-                ]);
-            } else {
-                echo json_encode([
-                    'status' => 'error',
-                    'message' => 'Error saving victim information.',
-                ]);
-            }
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Error updating victim information.',
+            ]);
         }
     } else {
-        echo json_encode([
-            'status' => 'error',
-            'message' => 'Invalid request.',
-        ]);
-    }
-} else {
-    echo json_encode([
-        'status' => 'error',
-        'message' => 'Invalid request.',
-    ]);
-}
+        $dataToInsert = $_POST;
+        unset($dataToInsert['request_type']);
+        $inserted = insertData('victim_bank', $dataToInsert);
 
-
-
-function getAccountNumber()
-{
-    global $conn;
-    $sql = "SELECT data.*, record.* FROM data JOIN record ON data.record_id = record.id;";
-    $result = mysqli_query($conn, $sql);
-    $data = [];
-
-    if ($result && mysqli_num_rows($result) > 0) {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $data[] = $row;
+        if ($inserted === true) {
+            $message = $keyType . " Saved Successfully";
+            $_SESSION['message'] = $message;
+            header("Location: " . $_SERVER['HTTP_REFERER']);
+        } else {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Error saving victim information.',
+            ]);
         }
     }
-
-    // Free the result set if necessary
-    mysqli_free_result($result);
-
-    return $data;
 }

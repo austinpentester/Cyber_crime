@@ -1,39 +1,32 @@
  <div class="row mt-3">
      <div class="col-md-12">
          <form method="POST" action="">
+             <input type="hidden" name="key_type" value="account_number">
              <div class="mb-3">
-                 <label for="exampleInputEmail1" class="form-label">Account
-                     Number <span style="color: red;">*</span></label>
-                 <input type="number" class="form-control" name="Account_number" id="accnumber" required>
-
+                 <label for="account_number" class="form-label">Account Number <span
+                         style="color: red;">*</span></label>
+                 <input type="number" class="form-control" name="key_value" id="account_number" required>
              </div>
              <div class="mb-3">
-                 <label for="exampleInputEmail1" class="form-label">Account Holder Name</label>
-                 <input type="text" class="form-control" name="account_holder" aria-describedby="emailHelp">
+                 <label for="acc_holder_name" class="form-label">Account Holder Name</label>
+                 <input type="text" id="acc_holder_name" class="form-control" name="account_holder">
              </div>
              <div class="mb-3">
-                 <label for="exampleInputEmail1" class="form-label">Bank
+                 <label for="bank_name" class="form-label">Bank
                      Name</label>
-                 <input type="text" class="form-control" name="bank_name" id="exampleInputEmail1"
-                     aria-describedby="emailHelp">
+                 <input type="text" class="form-control" name="bank_name" id="bank_name">
 
              </div>
              <div class="mb-3">
-                 <label for="exampleInputEmail1" class="form-label">IFSC
-                     Code</label>
-                 <input type="text" class="form-control" name="ifsc_code" id="exampleInputEmail1"
-                     aria-describedby="emailHelp">
-
+                 <label for="ifsc_code" class="form-label">IFSC Code</label>
+                 <input type="text" class="form-control" name="ifsc_code" id="ifsc_code" aria-describedby="emailHelp">
              </div>
              <div class="mb-3">
-                 <label for="exampleInputEmail1" class="form-label">Branch
+                 <label for="branch_name" class="form-label">Branch
                      Name</label>
-                 <input type="text" class="form-control" name="branch_Name" id="exampleInputEmail1"
-                     aria-describedby="emailHelp">
-
+                 <input type="text" class="form-control" name="branch_Name" id="branch_name">
              </div>
-
-             <button type="submit" name="Submitacc" class="btn btn-primary">Add</button>
+             <button type="submit" name="key_info" class="btn btn-primary">Add</button>
          </form>
      </div>
  </div>
@@ -64,13 +57,11 @@
                          <input type="hidden" name="acc" value="delete">
                          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                      </form>
-
-
                  </td>
              </tr>
              <?php
-                    }
-                } ?>
+
+                ?>
          </tbody>
      </table>
 

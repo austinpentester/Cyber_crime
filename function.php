@@ -43,7 +43,6 @@ function updateData($tableName, $data, $where)
     }, array_keys($where), array_values($where)));
 
     $query = "UPDATE $tableName SET $setClause WHERE $whereClause";
-
     if (mysqli_query($conn, $query)) {
         return true;
     } else {

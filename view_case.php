@@ -4,6 +4,7 @@ ini_set('display_errors', 1);
 
 include 'function.php';
 include 'fun.php';
+include_once './helperFunction/Helper.php';
 session_start();
 
 // Verifying session
@@ -32,7 +33,8 @@ $district = $_COOKIE['district'];
 $victimDetails = selectWhere('victim_info', ['record_id' => $recordId]);
 $subDivisions = selectWhere('sub_division', ['district' => $district]);
 $Current_user = $_COOKIE['user'];
-
+$recordDetails = selectWhere('record', ['id' => $recordId]);
+$victimBank = selectWhere('victim_bank', ['record_id' => $recordId]);
 
 if (isset($_POST['key_info'])) {
     $keyType = $_POST['key_type'];
@@ -48,13 +50,34 @@ if (isset($_POST['key_info'])) {
         'key_value' => $keyValue
     ];
 
-    if (insertData('key_informations', $data)) {
-        $message = $keyType . " Stored Successfully";
-        $_SESSION['message'] = $message;
-        header("Location: " . $_SERVER['HTTP_REFERER']);
-        exit();
+    if ($_POST['key_type'] == 'account_number') {
+        $insertedId = insertDataAndGetId('key_informations', $data, $conn);
+        $bankData = [
+            'key_information_id' => $insertedId,
+            'bank_name' => $_POST['bank_name'],
+            'ifsc_code' => $_POST['ifsc_code'],
+            'branch_Name' => $_POST['branch_Name'],
+            'account_holder' => $_POST['account_holder'],
+        ];
+        if ($insertedId) {
+            if (insertData('acc_numbers', $bankData)) {
+                $message = $keyType . " Stored Successfully";
+                $_SESSION['message'] = $message;
+                header("Location: " . $_SERVER['HTTP_REFERER']);
+                exit();
+            } else {
+                echo "Error: " . mysqli_error($conn);
+            }
+        }
     } else {
-        echo "Error: " . mysqli_error($conn);
+        if (insertData('key_informations', $data)) {
+            $message = $keyType . " Stored Successfully";
+            $_SESSION['message'] = $message;
+            header("Location: " . $_SERVER['HTTP_REFERER']);
+            exit();
+        } else {
+            echo "Error: " . mysqli_error($conn);
+        }
     }
 }
 
@@ -80,81 +103,18 @@ if (isset($_POST['key_delete'])) {
 }
 
 
-if ($_SERVER["REQUEST_METHOD"] == "POST"  && isset($_POST['vbank'])) {
-
-    $number = mysqli_real_escape_string($conn, $_POST['Account_number']);
-    $bank_name = mysqli_real_escape_string($conn, $_POST['bank_name']);
-    $ifsc_code = mysqli_real_escape_string($conn, $_POST['ifsc_code']);
-    $branch_Name = mysqli_real_escape_string($conn, $_POST['branch_Name']);
-    $account_holder = mysqli_real_escape_string($conn, $_POST['account_holder']);
-
-    $caseId = mysqli_real_escape_string($conn, $_GET['id']);
-    $case = mysqli_real_escape_string($conn, $_GET['case']);
-    $foc = mysqli_real_escape_string($conn, $_GET['FOC_no']);
-
-    if ($case == "CSR") {
-        $sql = "UPDATE csr SET `v_account_no`='$number', `v_acc_name`='$account_holder', `v_bank`='$bank_name', `v_ifsc_code`='$ifsc_code', `branch`='$branch_Name' WHERE `id`=$caseId";
-    } else {
-        $sql = "UPDATE fir SET `v_account_no`='$number', `v_acc_name`='$account_holder', `v_bank`='$bank_name', `v_ifsc_code`='$ifsc_code', `branch`='$branch_Name' WHERE `id`=$caseId";
-    }
-
-    if (mysqli_query($conn, $sql)) {
-        // Success message or redirect to a success page
-        header("Location: " . $_SERVER['HTTP_REFERER']);
-        exit(); // Stop further execution
-    } else {
-        // Handle errors
-        echo "Error: " . mysqli_error($conn);
-    }
-}
-
-
-
-
-
-if (isset($_POST['status'])) {
-    $id = $_GET['id'];
-    $value = $_POST['status'];
-
-    // this info are if accused arrested
-    $arrested_date = $_POST['Arrested-Date'];
-    $arrested_place = $_POST['Arrested-place'];
-    $accused_name = $_POST['Accused-name'];
-    $accused_address = $_POST['Accused_address'];
-    $accused_phone = $_POST['Accused-Phone'];
-    $accused_passport = $_POST['Accused-Passport'];
-    $accused_IMEI = $_POST['Accused-IMEI'];
-    $accused_UPI = $_POST['Accused-UPI'];
-
-    // Handle empty arrested_date
-    if (empty($arrested_date)) {
-        $arrested_date = 'NULL';
-    } else {
-        $arrested_date = "'" . mysqli_real_escape_string($conn, $arrested_date) . "'";
-    }
-
-    $table = ($_GET['case'] == 'FIR') ? 'fir' : 'csr';
-    $sql = "UPDATE `$table` SET
-                `action_taken`='$value',
-                `Accused_UPI`='$accused_UPI',
-                `Accused_IMEI`='$accused_IMEI',
-                `Accused_Passport`='$accused_passport',
-                `Accused_Phone`='$accused_phone',
-                `Accused_Address`='$accused_address',
-                `Accused_Name`='$accused_name',
-                `Arrested_Place`='$arrested_place',
-                `Arrested_Date`=$arrested_date
-            WHERE `id`='$id';";
-
-    if (mysqli_query($conn, $sql)) {
+if (isset($_POST['action_taken'])) {
+    $data = [
+        'action_taken' => $_POST['action_taken'],
+    ];
+    if (updateData('record', $data, ['id' => $recordId])) {
+        $_SESSION['message'] = 'Status Updated Sucessfully';
         header("Location: " . $_SERVER['HTTP_REFERER']);
         exit();
     } else {
         echo "Error: " . mysqli_error($conn);
     }
 }
-
-
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
     $accused_name = mysqli_real_escape_string($conn, $_POST['accused_name']);
@@ -199,6 +159,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
     }
 }
 
+
+
 ?>
 
 <?php include 'include/head.php';
@@ -223,10 +185,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
                     <!-- Page Heading -->
-
-
-                    <h1 class="h3 mb-4 text-gray-800">FIR Details</h1>
-
+                    <h1 class="h3 mb-4 text-gray-800">
+                        <?php echo $recordDetails[0]['case_type'] == 'fir' ? 'FIR ' : 'CSR '  ?>Details
+                    </h1>
                     <div id="alert-message" class="alert d-none text-center" role="alert">
                     </div>
 
@@ -243,13 +204,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
                             <?php
-                            $foc = $_GET['FOC_no'];
-                            if ($_GET['case'] == 'FIR') {
+                            if ($recordDetails[0]['case_type'] == 'fir') {
                             ?>
-                                <h6 class="m-0 font-weight-bold text-primary">FIR NO : <?= $foc ?></h6>
+                                <h6 class="m-0 font-weight-bold text-primary">FIR NO : <?= $recordDetails[0]['case_no'] ?>
+                                </h6>
                             <?php
                             } else { ?>
-                                <h6 class="m-0 font-weight-bold text-primary">CSR NO : <?= $foc ?></h6>
+                                <h6 class="m-0 font-weight-bold text-primary">CSR NO : <?= $recordDetails[0]['case_no'] ?>
+                                </h6>
                             <?php
                             }
                             ?>
@@ -281,54 +243,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                                 <!-- victime bank account number -->
                                 <div class="tab-pane fade" id="outer-nav-vbank" role="tabpanel"
                                     aria-labelledby="outer-nav-vbank-tab">
-
-                                    <!-- adding account number code start here -->
-                                    <div class="row mt-3">
-                                        <div class="col-md-12">
-                                            <form id="victim-bank-details">
-                                                <input type="hidden" name="record_id" value="<?php $recordId ?>">
-                                                <div class="mb-3">
-                                                    <label for="exampleInputEmail1" class="form-label">Account Number
-                                                        <span style="color: red;">*</span></label>
-                                                    <input type="number" class="form-control" name="account_no"
-                                                        id="account_no" value="<?php echo $v_account_no ?>" required>
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label for="exampleInputEmail1" class="form-label">Account Holder
-                                                        Name <span style="color: red;">*</span></label>
-                                                    <input type="text" class="form-control" name="account_name"
-                                                        id="account_name" value="<?php echo $v_acc_name ?>" required>
-
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label for="exampleInputEmail1" class="form-label">Bank Name <span
-                                                            style="color: red;">*</span></label>
-                                                    <input type="text" class="form-control" name="bank_name"
-                                                        id="bank_name" value="<?php echo $v_bank ?>" required>
-
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label for="exampleInputEmail1" class="form-label">IFSC Code <span
-                                                            style="color: red;">*</span></label>
-                                                    <input type="text" class="form-control" name="ifsc_code"
-                                                        id="ifsc_code" value="<?php echo $v_ifsc_code ?>" required>
-
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label for="exampleInputEmail1" class="form-label">Branch
-                                                        Name <span style="color: red;">*</span></label>
-                                                    <input type="text" class="form-control" name="branch" id="branch""
-                                                        value=" <?php echo $branch ?>" required>
-
-                                                </div>
-
-                                                <button type="submit" name="vbank" class="btn btn-primary">Save</button>
-                                            </form>
-                                        </div>
-                                    </div>
-
-
-
+                                    <?php include_once './Pages/viewCase/victimBank.php' ?>
                                 </div>
 
                                 <div class="tab-pane fade" id="outer-nav-profile" role="tabpanel"
@@ -372,10 +287,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                                         </div>
                                         <div class="tab-pane fade" id="inner-nav-profile" role="tabpanel"
                                             aria-labelledby="inner-nav-profile-tab">
-
-
-
-
+                                            <?php include_once './Pages/viewCase/accountNumber.php' ?>
                                         </div>
                                         <div class="tab-pane fade" id="inner-nav-contact" role="tabpanel"
                                             aria-labelledby="inner-nav-contact-tab">
@@ -417,7 +329,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
 
                                 <div class="tab-pane fade" id="outer-nav-Additional" role="tabpanel"
                                     aria-labelledby="outer-nav-Additional-tab">
-
+                                    <?php include_once './Pages/viewCase/AdditionalTab.php' ?>
                                 </div>
                             </div>
                         </div>
