@@ -1,7 +1,5 @@
 <?php
 
-include_once '../function.php';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_type']) && $_POST['request_type'] === 'save') {
 
     $caseForm = $_POST;
@@ -87,5 +85,23 @@ if (isset($_POST['request_type']) && $_POST['request_type'] == 'victim_bank') {
                 'message' => 'Error saving victim information.',
             ]);
         }
+    }
+}
+
+function checkExists($table, $col, $slug, $data, $recordId)
+{
+    global $conn;
+    $checkSql = "SELECT * FROM $table WHERE slug='$slug' AND $col='$data' AND record_id != $recordId;";
+    $result = mysqli_query($conn, $checkSql);
+    if ($result && mysqli_num_rows($result) > 0) {
+        $data = [
+            'record_id' => $recordId,
+            'slug' => $slug,
+            'key_value' => $data,
+        ];
+        insertData('matching_list', $data);
+        return true;
+    } else {
+        return false;
     }
 }

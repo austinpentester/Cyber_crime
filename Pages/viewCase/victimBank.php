@@ -1,5 +1,5 @@
 <div class="mt-3">
-    <form method="post" action="functions/ViewcaseFunction.php">
+    <form method="post" action="">
         <input type="hidden" name="record_id" value="<?php echo $recordId; ?>">
         <input type="hidden" name="request_type" value="victim_bank">
 

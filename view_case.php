@@ -5,9 +5,9 @@ ini_set('display_errors', 1);
 include 'function.php';
 include 'fun.php';
 include_once './helperFunction/Helper.php';
+include_once './functions/ViewcaseFunction.php';
 session_start();
 
-// Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'super_admin'])) {
     if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
         $user = htmlspecialchars($_COOKIE['user']);
@@ -38,21 +38,22 @@ $victimBank = selectWhere('victim_bank', ['record_id' => $recordId]);
 $socialapps = selectAll('add_application');
 
 if (isset($_POST['key_info'])) {
-
     $keyType = $_POST['key_type'];
     $keyValue = mysqli_real_escape_string($conn, $_POST['key_value']);
-
-
-
     if ($_POST['key_type'] == 'account_number') {
-        dd('inide acc number');
         $bankData = $_POST;
         $bankData['record_id'] = $recordId;
         unset($bankData['key_type']);
         unset($bankData['key_info']);
-        if (insertData('acc_numbers', $bankData)) {
+        if (checkExists('acc_numbers', 'acc_number', $keyType, $_POST['acc_number'], $recordId)) {
+            $message = "This " . $keyType . " already exists with some cases";
+            $_SESSION['message'] = $message;
+            $_SESSION['type'] = 'danger';
+        } else {
             $message = $keyType . " Stored Successfully";
             $_SESSION['message'] = $message;
+        }
+        if (insertData('acc_numbers', $bankData)) {
             header("Location: " . $_SERVER['HTTP_REFERER']);
             exit();
         } else {
@@ -66,9 +67,15 @@ if (isset($_POST['key_info'])) {
             'link' => $_POST['link'],
             'profile_name' => $_POST['profile_name']
         ];
-        if (insertData('social_media', $data)) {
+        if (checkExists('social_media', 'link', $keyType, $_POST['link'], $recordId)) {
+            $message = "This " . $keyType . " already exists with some cases";
+            $_SESSION['message'] = $message;
+            $_SESSION['type'] = 'danger';
+        } else {
             $message = $keyType . " Stored Successfully";
             $_SESSION['message'] = $message;
+        }
+        if (insertData('social_media', $data)) {
             header("Location: " . $_SERVER['HTTP_REFERER']);
             exit();
         } else {
@@ -80,7 +87,7 @@ if (isset($_POST['key_info'])) {
             'slug' => $keyType,
             'key_value' => $keyValue
         ];
-        if (checkExists('key_informations', 'key_value', $keyType, $keyValue)) {
+        if (checkExists('key_informations', 'key_value', $keyType, $keyValue, $recordId)) {
             $message = "This " . $keyType . " already exists with some cases";
             $_SESSION['message'] = $message;
             $_SESSION['type'] = 'danger';
@@ -235,9 +242,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                     if (isset($_SESSION['message'])) {
                         $type = isset($_SESSION['type']) ? $_SESSION['type'] : 'success';
                     ?>
-                        <div class="alert alert-<?= $type ?> text-center" role="alert">
-                            <?php echo $_SESSION['message']; ?>
-                        </div>
+                    <div class="alert alert-<?= $type ?> text-center" role="alert">
+                        <?php echo $_SESSION['message']; ?>
+                    </div>
                     <?php
                         unset($_SESSION['message']);
                         unset($_SESSION['type']);
@@ -248,12 +255,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                             <?php
                             if ($recordDetails[0]['case_type'] == 'fir') {
                             ?>
-                                <h6 class="m-0 font-weight-bold text-primary">FIR NO : <?= $recordDetails[0]['case_no'] ?>
-                                </h6>
+                            <h6 class="m-0 font-weight-bold text-primary">FIR NO : <?= $recordDetails[0]['case_no'] ?>
+                            </h6>
                             <?php
                             } else { ?>
-                                <h6 class="m-0 font-weight-bold text-primary">CSR NO : <?= $recordDetails[0]['case_no'] ?>
-                                </h6>
+                            <h6 class="m-0 font-weight-bold text-primary">CSR NO : <?= $recordDetails[0]['case_no'] ?>
+                            </h6>
                             <?php
                             }
                             ?>
@@ -414,86 +421,86 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
 
 
     <script>
-        // Get the modal
-        var modal = document.getElementById("myModal");
+    // Get the modal
+    var modal = document.getElementById("myModal");
 
-        // Get the modal image and caption
-        var modalImg = document.getElementById("img01");
-        var captionText = document.getElementById("caption");
+    // Get the modal image and caption
+    var modalImg = document.getElementById("img01");
+    var captionText = document.getElementById("caption");
 
-        // Get all elements with the class 'myImg'
-        var images = document.getElementsByClassName("myImg");
+    // Get all elements with the class 'myImg'
+    var images = document.getElementsByClassName("myImg");
 
-        // Loop through all images and add a click event
-        for (var i = 0; i < images.length; i++) {
-            images[i].onclick = function() {
-                modal.style.display = "block";
-                modalImg.src = this.src;
-                captionText.innerHTML = this.alt;
-            }
+    // Loop through all images and add a click event
+    for (var i = 0; i < images.length; i++) {
+        images[i].onclick = function() {
+            modal.style.display = "block";
+            modalImg.src = this.src;
+            captionText.innerHTML = this.alt;
         }
+    }
 
-        // // Get the <span> element that closes the modal
-        var span = document.getElementsByClassName("close")[0];
+    // // Get the <span> element that closes the modal
+    var span = document.getElementsByClassName("close")[0];
 
-        // When the user clicks on <span> (x), close the modal
-        span.onclick = function() {
-            modal.style.display = "none";
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+
+
+
+    // this function is use to grap a cooki from browswer
+    function getCookie(name) {
+        let value = `; ${document.cookie}`;
+        let parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+
+
+    $(document).ready(function() {
+        // this function is use to check user role
+        let role = getCookie('role');
+        console.log(role);
+        if (role == 'admin' || role == 'super_admin') {
+            $(':input').prop('disabled', true);
         }
+    });
 
 
-
-        // this function is use to grap a cooki from browswer
-        function getCookie(name) {
-            let value = `; ${document.cookie}`;
-            let parts = value.split(`; ${name}=`);
-            if (parts.length === 2) return parts.pop().split(';').shift();
-        }
-
-
-        $(document).ready(function() {
-            // this function is use to check user role
-            let role = getCookie('role');
-            console.log(role);
-            if (role == 'admin' || role == 'super_admin') {
-                $(':input').prop('disabled', true);
-            }
-        });
-
-
-        $(document).ready(function() {
-            $('#subDivision').change(function() {
-                var selectedValue = $(this).val();
-                console.log(selectedValue);
-                $.ajax({
-                    url: 'register.php',
-                    type: 'POST',
-                    data: {
-                        value: selectedValue
-                    },
-                    success: function(response) {
-                        try {
-                            var data = JSON.parse(response);
-                            var options = '<option value="">Select Station Limit</option>';
-                            for (var i = 0; i < data.length; i++) {
-                                options += '<option value="' + data[i] + '">' + data[i] +
-                                    '</option>';
-                            }
-                            $('#stationLimit').html(options);
-                        } catch (e) {
-                            console.error('Parsing error:', e);
-                            console.error('Response:', response);
+    $(document).ready(function() {
+        $('#subDivision').change(function() {
+            var selectedValue = $(this).val();
+            console.log(selectedValue);
+            $.ajax({
+                url: 'register.php',
+                type: 'POST',
+                data: {
+                    value: selectedValue
+                },
+                success: function(response) {
+                    try {
+                        var data = JSON.parse(response);
+                        var options = '<option value="">Select Station Limit</option>';
+                        for (var i = 0; i < data.length; i++) {
+                            options += '<option value="' + data[i] + '">' + data[i] +
+                                '</option>';
                         }
-                    },
-                    error: function(xhr, status, error) {
-                        console.log('Error:', error);
+                        $('#stationLimit').html(options);
+                    } catch (e) {
+                        console.error('Parsing error:', e);
+                        console.error('Response:', response);
                     }
-                });
+                },
+                error: function(xhr, status, error) {
+                    console.log('Error:', error);
+                }
             });
-
-
-
         });
+
+
+
+    });
     </script>
 
     <script src="js/custom_scripts/view_case.js"></script>

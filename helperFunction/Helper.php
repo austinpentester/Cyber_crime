@@ -49,3 +49,35 @@ ON
 
     return $data;
 }
+
+
+function idTOValue($conn, $returnColumn, $table, $idColumn, $id)
+{
+    $id = (int)$id;
+    $query = "SELECT `$returnColumn` FROM `$table` WHERE `$idColumn` = $id";
+    $result = mysqli_query($conn, $query);
+
+    if ($result && mysqli_num_rows($result) > 0) {
+        $row = mysqli_fetch_assoc($result);
+        return $row[$returnColumn] ?? null;
+    } else {
+        return "Error: " . mysqli_error($conn);
+    }
+}
+
+
+function findMatchesBySlug($slug, $conn)
+{
+    $matchedRecords = array();
+    $query = "SELECT record_id, keyvalue FROM keinformation WHERE slug = '$slug'";
+    $result = mysqli_query($conn, $query);
+
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $matchedRecords[] = array("record_id" => $row["record_id"], "keyvalue" => $row["keyvalue"]);
+        }
+        mysqli_free_result($result);
+    }
+
+    return $matchedRecords;
+}

@@ -111,109 +111,9 @@ function deleteData($table, $delete_id)
     }
 }
 
-// write a function to check if the inserting number already exists
-function checkExists($table, $col, $slug, $data)
-{
-    global $conn;
-    $checkSql = "SELECT * FROM $table WHERE slug='$slug' AND $col='$data';";
-    $result = mysqli_query($conn, $checkSql);
-    if ($result && mysqli_num_rows($result) > 0) {
-        return true;
-    } else {
-        return false;
-    }
-}
 
 
-// i am write a function for when i delete a fir are csr that time i need ti delete all crime data also that tables
 
-function delete_crimeData($table, $case, $where)
-{
-    global $conn;
-    $sql = "DELETE FROM `$table` WHERE case_no = '$where' and `case`='$case';";
-    $result = mysqli_query($conn, $sql);
-    if ($result) {
-        return true;
-    } else {
-        return false;
-    }
-}
-
-function fetch_data($table, $caseId, $case)
-{
-    global $conn;
-
-    $table = mysqli_real_escape_string($conn, $table);
-    $caseId = mysqli_real_escape_string($conn, $caseId);
-    $case = mysqli_real_escape_string($conn, $case);
-
-    $sql = "SELECT * FROM `$table` WHERE `case_no` = '$caseId' AND `case` = '$case'";
-    $result = mysqli_query($conn, $sql);
-
-    $data = []; // Initialize as an empty array
-
-    if (mysqli_num_rows($result) > 0) {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $data[] = $row;
-        }
-    }
-
-    return $data;
-}
-
-function fetchAndMatch($table, $feild)
-{
-    global $conn;
-
-    // Step 1: Find numbers that are repeated
-    $sql = "
-        SELECT `$feild`
-        FROM `$table`
-        GROUP BY `$feild`
-        HAVING COUNT(*) > 1;
-    ";
-    $result = mysqli_query($conn, $sql);
-
-    if (!$result) {
-        // Handle query error
-        echo "Error: " . mysqli_error($conn);
-        return [];
-    }
-
-    // Initialize an array to hold the repeated numbers
-    $repeatedNumbers = [];
-    while ($row = mysqli_fetch_assoc($result)) {
-        $repeatedNumbers[] = $row[$feild];
-    }
-
-    // Free the result set of the first query
-    mysqli_free_result($result);
-
-    // Check if there are any repeated numbers
-    if (empty($repeatedNumbers)) {
-
-        return [];
-    }
-
-    // Step 2: Fetch all rows corresponding to the repeated numbers
-    $rows = [];
-    $numbersList = implode("','", $repeatedNumbers);
-    $sql = "
-        SELECT *
-        FROM `$table`
-        WHERE `$feild` IN ('$numbersList');
-    ";
-    $result = mysqli_query($conn, $sql);
-
-    while ($row = mysqli_fetch_assoc($result)) {
-        $rows[] = $row;
-    }
-
-    // Free the result set of the second query
-    mysqli_free_result($result);
-
-    return $rows;
-}
 
 // writ a code for tracking a action for users
 
@@ -334,9 +234,6 @@ function fetchUser_track($data, $from, $to, $col2)
 
     return $users;
 }
-// this is function is used to filter the report
-
-// filtter without date
 
 function getCount($table)
 {
