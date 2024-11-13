@@ -33,18 +33,18 @@ $complint_types = selectAll('complint_type');
 
 ?>
 
-<?php include 'include/head.php';?>
+<?php include 'include/head.php'; ?>
 
 <body id="page-top">
     <div id="wrapper">
         <!-- Sidebar -->
-        <?php include 'include/sidebar.php';?>
+        <?php include 'include/sidebar.php'; ?>
         <!-- End of Sidebar -->
         <div id="content-wrapper" class="d-flex flex-column">
             <!-- Main Content -->
             <div id="content">
                 <!-- Topbar -->
-                <?php include 'include/topbar.php';?>
+                <?php include 'include/topbar.php'; ?>
                 <!-- End of Topbar -->
                 <div class="container-fluid">
                     <h1 class="h3 mb-4 text-gray-800">New Case</h1>
@@ -56,8 +56,8 @@ $complint_types = selectAll('complint_type');
                             <div id="alert-message" class="alert d-none text-center" role="alert">
                             </div>
                             <form id="caseForm">
-                                <input type="hidden" name="user_id" value="<?=$current_user?>">
-                                <input type="hidden" name="district" value="<?=$current_district?>">
+                                <input type="hidden" name="user_id" value="<?= $current_user ?>">
+                                <input type="hidden" name="district" value="<?= $current_district ?>">
                                 <div class="row">
                                     <div class="form-group col-md-6">
                                         <label for="case_type">Case Type <span style="color: red;">*</span></label>
@@ -106,12 +106,12 @@ $complint_types = selectAll('complint_type');
                                         <select class="form-control" id="complint_type" name="complint_type" required>
                                             <option selected>Select Sub Category</option>
                                             <?php
-foreach ($complint_types as $complint_type) {
-    ?>
-                                            <option value="<?=$complint_type['id']?>">
-                                                <?=$complint_type['name']?></option>
+                                            foreach ($complint_types as $complint_type) {
+                                            ?>
+                                                <option value="<?= $complint_type['id'] ?>">
+                                                    <?= $complint_type['name'] ?></option>
                                             <?php
-}?>
+                                            } ?>
                                             </option>
                                         </select>
                                     </div>
@@ -122,12 +122,12 @@ foreach ($complint_types as $complint_type) {
                                         <select class="form-control" id="case_type" name="sub_type" required>
                                             <option selected>Select Sub Category</option>
                                             <?php
-foreach ($subCategorys as $sub_type) {
-    ?>
-                                            <option value="<?=$sub_type['id']?>">
-                                                <?=$sub_type['sub_Category']?></option>
+                                            foreach ($subCategorys as $sub_type) {
+                                            ?>
+                                                <option value="<?= $sub_type['id'] ?>">
+                                                    <?= $sub_type['sub_Category'] ?></option>
                                             <?php
-}?>
+                                            } ?>
                                         </select>
                                     </div>
 
@@ -148,7 +148,7 @@ foreach ($subCategorys as $sub_type) {
             <!-- End of Main Content -->
 
             <!-- Footer -->
-            <?php include 'include/footer.php';?>
+            <?php include 'include/footer.php'; ?>
             <!-- End of Footer -->
         </div>
         <!-- End of Content Wrapper -->

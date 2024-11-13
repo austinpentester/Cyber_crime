@@ -251,35 +251,7 @@ function getCount($table)
 }
 
 $investigator = $_COOKIE['user'];
-function getCountWhere_status($table, $where)
-{
-    global $conn;
-    global $investigator;
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `action_taken`= '$where' AND `investigator`='$investigator';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
 
-// filtter with date
-function getCountWhere($table, $to, $from)
-{
-    global $conn;
-    global $investigator;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `DIR` BETWEEN '$to' AND '$from' AND `investigator`='$investigator';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
 
 // this functions is customise for admin #############################################################################
 

@@ -3,13 +3,22 @@
 include 'conn/conn.php';
 include_once 'fun.php';
 include_once 'function.php';
-
+include_once './helperFunction/Helper.php';
 $limit = 10;
 $page = isset($_GET['page']) ? $_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
 
 $search = isset($_GET['search']) ? $_GET['search'] : '';
 $search = rtrim($search);
+$district = isset($_COOKIE['district']) ? $_COOKIE['district'] : null;
+
+if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
+    $condition = "user_id =" . $_COOKIE['user'];
+} else if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'admin') {
+    $condition = "district =" . $_COOKIE['district'];
+} else {
+    $condition = "1=1";
+}
 
 // Capture filter values
 $case = (isset($_GET['case']) && $_GET['case'] == 'csr') ? 'csr' : 'fir';
@@ -23,10 +32,11 @@ $sub_category = isset($_GET['sub_Category']) ? $_GET['sub_Category'] : '';
 $action_taken = isset($_GET['actionTaken']) ? $_GET['actionTaken'] : '';
 
 // Build the search and filter query dynamically
-$search_query = "WHERE 1=1";
+$search_query = "WHERE $condition AND is_active=1 ";
 if (!empty($search)) {
     $search_query .= " AND (ncrp_no LIKE '%$search%' OR complint_type LIKE '%$search%' OR gist_of_case LIKE '%$search%')";
 }
+
 
 if (!empty($age_from)) {
     $search_query .= " AND age >= $age_from";
@@ -41,7 +51,7 @@ if (!empty($start_date)) {
     $search_query .= " AND DIR >= '$start_date'";
 }
 if (!empty($end_date)) {
-    $search_query .= " AND DIR <= '$end_date'";
+    $search_query .= " AND dir <= '$end_date'";
 }
 if (!empty($complint_type)) {
     $search_query .= " AND complint_type = '$complint_type'";
@@ -54,26 +64,26 @@ if (!empty($action_taken)) {
 }
 
 // Get the total count for pagination
-$count_query = "SELECT COUNT(*) AS total FROM $case $search_query";
+$count_query = "SELECT COUNT(*) AS total FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query";
 $count_result = $conn->query($count_query);
 $total_records = $count_result->fetch_assoc()['total'];
 $total_pages = ceil($total_records / $limit);
 
 // Fetch the filtered results
-$query = "SELECT * FROM $case $search_query LIMIT $limit OFFSET $offset";
+$query = "SELECT * FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query LIMIT $limit OFFSET $offset";
 $result = $conn->query($query);
 
-$ComplaintTypes = selectAll('sub_category');
+$complaintTypes = selectAll('sub_category');
 
 ?>
-<?php include 'include/head.php';?>
+<?php include 'include/head.php'; ?>
 
 <body id="page-top">
     <div id="wrapper">
-        <?php include 'include/sidebar.php';?>
+        <?php include 'include/sidebar.php'; ?>
         <div id="content-wrapper" class="d-flex flex-column">
             <div id="content">
-                <?php include 'include/topbar.php';?>
+                <?php include 'include/topbar.php'; ?>
                 <div class="container-fluid">
                     <h4 class="pb-5">Case Report</h4>
 
@@ -102,32 +112,42 @@ $ComplaintTypes = selectAll('sub_category');
                                 <table class="table table-striped table-light">
                                     <tr>
                                         <th>S.No</th>
+                                        <th>Case Type</th>
+                                        <th>Case No</th>
                                         <th>NCRP NO</th>
                                         <th>Money Lost</th>
                                         <th>Complaint Type</th>
+                                        <th>Sub Category</th>
                                         <th>Date Of Occurance</th>
                                         <th>DIR</th>
                                         <th>Gist Of Case</th>
 
                                     </tr>
                                     <?php if ($result->num_rows > 0): ?>
-                                    <?php $sno = $offset + 1; ?>
-                                    <?php while ($row = $result->fetch_assoc()): ?>
-                                    <tr>
-                                        <td><?= $sno++; ?></td>
-                                        <td><?= htmlspecialchars($row['ncrp_no']); ?></td>
-                                        <td><?= htmlspecialchars($row['money_lost']); ?></td>
-                                        <td><?= htmlspecialchars($row['complint_type']); ?></td>
-                                        <td><?= htmlspecialchars($row['date_of_Occurance']); ?></td>
-                                        <td><?= htmlspecialchars($row['DIR']); ?></td>
-                                        <td>
-                                            <?= htmlspecialchars($row['gist_of_case']); ?></td>
-                                    </tr>
-                                    <?php endwhile; ?>
+                                        <?php $sno = $offset + 1; ?>
+                                        <?php while ($row = $result->fetch_assoc()): ?>
+                                            <tr>
+                                                <td><?= $sno++; ?></td>
+                                                <td><?= strtoupper(htmlspecialchars($row['case_type'])); ?></td>
+                                                <td><a target="_blank"
+                                                        href="view.php?recordId=<?= $row['record_id'] ?>"><?= htmlspecialchars($row['case_no']); ?></a>
+                                                </td>
+                                                <td><?= htmlspecialchars($row['ncrp_no']); ?></td>
+                                                <td><?= htmlspecialchars($row['money_lost']); ?></td>
+                                                <td><?= idTOValue($conn, 'name', 'complint_type', 'id', $row['complint_type']) ?>
+                                                </td>
+                                                <td><?= idTOValue($conn, 'sub_Category', 'sub_category', 'id', $row['sub_type']) ?>
+                                                </td>
+                                                <td><?= htmlspecialchars($row['date_of_Occurance']); ?></td>
+                                                <td><?= htmlspecialchars($row['dir']); ?></td>
+                                                <td>
+                                                    <?= htmlspecialchars($row['gist_of_case']); ?></td>
+                                            </tr>
+                                        <?php endwhile; ?>
                                     <?php else: ?>
-                                    <tr>
-                                        <td colspan="7">No records found.</td>
-                                    </tr>
+                                        <tr>
+                                            <td colspan="7">No records found.</td>
+                                        </tr>
                                     <?php endif; ?>
                                 </table>
                                 <nav aria-label="Page navigation example">
@@ -137,10 +157,10 @@ $ComplaintTypes = selectAll('sub_category');
                                                 href="?page=<?= $page - 1 ?>&search=<?= urlencode($search) ?>&case=<?= urlencode($case) ?>&age_from=<?= urlencode($age_from) ?>&age_to=<?= urlencode($age_to) ?>&gender=<?= urlencode($gender) ?>&start_date=<?= urlencode($start_date) ?>&end_date=<?= urlencode($end_date) ?>&complint_type=<?= urlencode($complint_type) ?>&sub_Category=<?= urlencode($sub_category) ?>&actionTaken=<?= urlencode($action_taken) ?>">Previous</a>
                                         </li>
                                         <?php for ($i = 1; $i <= $total_pages; $i++): ?>
-                                        <li class="page-item <?= ($i == $page) ? 'active' : '' ?>">
-                                            <a class="page-link"
-                                                href="?page=<?= $i ?>&search=<?= urlencode($search) ?>&case=<?= urlencode($case) ?>&age_from=<?= urlencode($age_from) ?>&age_to=<?= urlencode($age_to) ?>&gender=<?= urlencode($gender) ?>&start_date=<?= urlencode($start_date) ?>&end_date=<?= urlencode($end_date) ?>&complint_type=<?= urlencode($complint_type) ?>&sub_Category=<?= urlencode($sub_category) ?>&actionTaken=<?= urlencode($action_taken) ?>"><?= $i ?></a>
-                                        </li>
+                                            <li class="page-item <?= ($i == $page) ? 'active' : '' ?>">
+                                                <a class="page-link"
+                                                    href="?page=<?= $i ?>&search=<?= urlencode($search) ?>&case=<?= urlencode($case) ?>&age_from=<?= urlencode($age_from) ?>&age_to=<?= urlencode($age_to) ?>&gender=<?= urlencode($gender) ?>&start_date=<?= urlencode($start_date) ?>&end_date=<?= urlencode($end_date) ?>&complint_type=<?= urlencode($complint_type) ?>&sub_Category=<?= urlencode($sub_category) ?>&actionTaken=<?= urlencode($action_taken) ?>"><?= $i ?></a>
+                                            </li>
                                         <?php endfor; ?>
                                         <li class="page-item <?= ($page >= $total_pages) ? 'disabled' : '' ?>">
                                             <a class="page-link"
@@ -155,7 +175,7 @@ $ComplaintTypes = selectAll('sub_category');
 
                 </div>
             </div>
-            <?php include 'include/footer.php';?>
+            <?php include 'include/footer.php'; ?>
         </div>
     </div>
     <a class="scroll-to-top rounded" href="#page-top">
@@ -181,14 +201,14 @@ $ComplaintTypes = selectAll('sub_category');
                 <div class="col-4">
                     <label for="" class="form-label">Age Form</label>
                     <br>
-                    <input value="<?php echo isset($_GET['age_from']) ?  $_GET['age_from'] : ''?>" type="number"
+                    <input value="<?php echo isset($_GET['age_from']) ?  $_GET['age_from'] : '' ?>" type="number"
                         name="age_from" class="form-control">
                 </div>
 
                 <div class="col-4">
                     <label for="" class="form-label">Age To</label>
                     <br>
-                    <input value="<?php echo isset($_GET['age_to']) ?  $_GET['age_to'] : ''?>" name="age_to"
+                    <input value="<?php echo isset($_GET['age_to']) ?  $_GET['age_to'] : '' ?>" name="age_to"
                         type="number" class="form-control">
                 </div>
             </div>
@@ -209,14 +229,14 @@ $ComplaintTypes = selectAll('sub_category');
                 <div class="col-4">
                     <label for="" class="form-label">Start Date</label>
                     <br>
-                    <input value="<?php echo isset($_GET['start_date']) ?  $_GET['start_date'] : ''?>" type="date"
+                    <input value="<?php echo isset($_GET['start_date']) ?  $_GET['start_date'] : '' ?>" type="date"
                         name="start_date" id="" class="form-date">
                 </div>
 
                 <div class="col-4">
                     <label for="" class="form-label">End Date</label>
                     <br>
-                    <input value="<?php echo isset($_GET['end_date']) ?  $_GET['end_date'] : ''?>" type="date"
+                    <input value="<?php echo isset($_GET['end_date']) ?  $_GET['end_date'] : '' ?>" type="date"
                         name="end_date" id="" class="form-date">
                 </div>
             </div>
@@ -228,10 +248,10 @@ $ComplaintTypes = selectAll('sub_category');
                         <option value="<?php echo isset($_GET['complint_type']) ? $_GET['complint_type'] : ''; ?>">
                             <?php echo isset($_GET['complint_type']) ? $_GET['complint_type'] : 'ALL'; ?>
                         </option>
-                        <?php foreach($ComplaintTypes as $ComplaintType){ ?>
-                        <option value="<?= $ComplaintType['complint_type'] ?>">
-                            <?= htmlspecialchars($ComplaintType['complint_type']) ?>
-                        </option>
+                        <?php foreach ($complaintTypes as $complaintType) { ?>
+                            <option value="<?= $complaintType['complint_type'] ?>">
+                                <?= htmlspecialchars($complaintType['complint_type']) ?>
+                            </option>
                         <?php } ?>
                     </select>
                 </div>
@@ -243,10 +263,10 @@ $ComplaintTypes = selectAll('sub_category');
                         <option value="<?php echo isset($_GET['sub_Category']) ? $_GET['sub_Category'] : ''; ?>">
                             <?php echo isset($_GET['sub_Category']) ? $_GET['sub_Category'] : 'ALL'; ?>
                         </option>
-                        <?php foreach($ComplaintTypes as $ComplaintType){ ?>
-                        <option value="<?$ComplaintType['sub_Category']?>">
-                            <?php echo $ComplaintType['sub_Category']?>
-                        </option>
+                        <?php foreach ($ComplaintTypes as $ComplaintType) { ?>
+                            <option value="<? $ComplaintType['id'] ?>">
+                                <?php echo $ComplaintType['sub_Category'] ?>
+                            </option>
                         <?php } ?>
                     </select>
                 </div>
@@ -254,17 +274,31 @@ $ComplaintTypes = selectAll('sub_category');
                     <label for="" class="form-label">Action Taken</label>
                     <br>
                     <select name="actionTaken" id="" class="form-select">
-                        <option value="<?php echo isset($_GET['actionTaken']) ? $_GET['actionTaken'] : ''; ?>">
-                            <?php echo isset($_GET['actionTaken']) ? $_GET['actionTaken'] : 'ALL'; ?>
-                        </option>
-                        <option value="Under Investigation">Under Investigation</option>
-                        <option value="Completed">Completed</option>
-                        <option value="Yet to be Arrested">Yet to be Arrested</option>
-                        <option value="Action in Process">Action in Process</option>
-                        <option value="Mistake of Fact">Mistake of Fact</option>
-                        <option value="Accused Arrested">Accused Arrested</option>
-                        <option value="Unidentified">Unidentified</option>
-                        <option value="Closed">Closed</option>
+                        <option value=""> All </option>
+                        <option value="under_investigation"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'under_investigation') ? 'selected' : ''; ?>>
+                            Under Investigation</option>
+                        <option value="completed"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'completed') ? 'selected' : ''; ?>>
+                            Completed</option>
+                        <option value="yet_to_be_arrested"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'yet_to_be_arrested') ? 'selected' : ''; ?>>
+                            Yet to be Arrested</option>
+                        <option value="action_in_process"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'action_in_process') ? 'selected' : ''; ?>>
+                            Action in Process</option>
+                        <option value="mistake_of_fact"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'mistake_of_fact') ? 'selected' : ''; ?>>
+                            Mistake of Fact</option>
+                        <option value="accused_arrested"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'accused_arrested') ? 'selected' : ''; ?>>
+                            Accused Arrested</option>
+                        <option value="unidentified"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'unidentified') ? 'selected' : ''; ?>>
+                            Unidentified</option>
+                        <option value="closed"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'closed') ? 'selected' : ''; ?>>
+                            Closed</option>
                     </select>
                 </div>
 
