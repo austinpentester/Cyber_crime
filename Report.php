@@ -4,7 +4,7 @@ include 'conn/conn.php';
 include_once 'fun.php';
 include_once 'function.php';
 include_once './helperFunction/Helper.php';
-$limit = 10;
+$limit = 5;
 $page = isset($_GET['page']) ? $_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
 
@@ -21,7 +21,7 @@ if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
 }
 
 // Capture filter values
-$case = (isset($_GET['case']) && $_GET['case'] == 'csr') ? 'csr' : 'fir';
+$case = (isset($_GET['case']) ? $_GET['case'] : '');
 $age_from = isset($_GET['age_from']) ? $_GET['age_from'] : '';
 $age_to = isset($_GET['age_to']) ? $_GET['age_to'] : '';
 $gender = isset($_GET['gender']) ? $_GET['gender'] : '';
@@ -34,10 +34,12 @@ $action_taken = isset($_GET['actionTaken']) ? $_GET['actionTaken'] : '';
 // Build the search and filter query dynamically
 $search_query = "WHERE $condition AND is_active=1 ";
 if (!empty($search)) {
-    $search_query .= " AND (ncrp_no LIKE '%$search%' OR complint_type LIKE '%$search%' OR gist_of_case LIKE '%$search%')";
+    $search_query .= " AND (case_no LIKE '%$search%' OR ncrp_no LIKE '%$search%' OR complint_type LIKE '%$search%' OR gist_of_case LIKE '%$search%')";
 }
 
-
+if (!empty($case)) {
+    $search_query .= " AND case_type = '$case'";
+}
 if (!empty($age_from)) {
     $search_query .= " AND age >= $age_from";
 }
@@ -57,7 +59,7 @@ if (!empty($complint_type)) {
     $search_query .= " AND complint_type = '$complint_type'";
 }
 if (!empty($sub_category)) {
-    $search_query .= " AND case_type = '$sub_category'";
+    $search_query .= " AND sub_type = '$sub_category'";
 }
 if (!empty($action_taken)) {
     $search_query .= " AND action_taken = '$action_taken'";
@@ -73,8 +75,8 @@ $total_pages = ceil($total_records / $limit);
 $query = "SELECT * FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query LIMIT $limit OFFSET $offset";
 $result = $conn->query($query);
 
-$complaintTypes = selectAll('sub_category');
-
+$subCategorys = selectAll('sub_category');
+$complintTypes = selectAll('complint_type');
 ?>
 <?php include 'include/head.php'; ?>
 
@@ -190,10 +192,13 @@ $complaintTypes = selectAll('sub_category');
                     <label for="" class="form-label">Case Type</label>
                     <br>
                     <select name="case" id="" class="form-select">
-                        <option value="<?php echo isset($_GET['case']) ? $_GET['case'] : 'fir'; ?>">
-                            <?php echo isset($_GET['case']) ? $_GET['case'] : 'FIR'; ?>
+                        <option selected value="">All</option>
+                        <option value="fir"
+                            <?php echo (isset($_GET['case']) && $_GET['case'] == 'fir') ? 'selected' : ''; ?>>FIR
                         </option>
-                        <option value="csr">CSR</option>
+                        <option value="csr"
+                            <?php echo (isset($_GET['case']) && $_GET['case'] == 'csr') ? 'selected' : ''; ?>>CSR
+                        </option>
                     </select>
                 </div>
 
@@ -217,8 +222,9 @@ $complaintTypes = selectAll('sub_category');
                     <label for="" class="form-label">Gender</label>
                     <br>
                     <select name="gender" id="" class="form-select">
-                        <option value="<?php echo isset($_GET['gender']) ? $_GET['gender'] : ''; ?>">
-                            <?php echo isset($_GET['gender']) ? $_GET['gender'] : 'ALL'; ?>
+                        <option
+                            value="<?php echo isset($_GET['gender']) && !empty($_GET['gender']) ? $_GET['gender'] : ''; ?>">
+                            <?php echo isset($_GET['gender']) && !empty($_GET['gender']) ? $_GET['gender'] : 'ALL'; ?>
                         </option>
                         <option value="male">Male</option>
                         <option value="female">Female</option>
@@ -246,11 +252,11 @@ $complaintTypes = selectAll('sub_category');
                     <br>
                     <select name="complint_type" id="" class="form-select">
                         <option value="<?php echo isset($_GET['complint_type']) ? $_GET['complint_type'] : ''; ?>">
-                            <?php echo isset($_GET['complint_type']) ? $_GET['complint_type'] : 'ALL'; ?>
+                            <?php echo isset($_GET['complint_type']) && !empty($_GET['complint_type']) ? idTOValue($conn, 'name', 'complint_type', 'id', $_GET['complint_type']) : 'ALL'; ?>
                         </option>
-                        <?php foreach ($complaintTypes as $complaintType) { ?>
-                            <option value="<?= $complaintType['complint_type'] ?>">
-                                <?= htmlspecialchars($complaintType['complint_type']) ?>
+                        <?php foreach ($complintTypes as $complintType) { ?>
+                            <option value="<?= $complintType['id'] ?>">
+                                <?= htmlspecialchars($complintType['name']) ?>
                             </option>
                         <?php } ?>
                     </select>
@@ -260,15 +266,29 @@ $complaintTypes = selectAll('sub_category');
                     <label for="" class="form-label">Sub Catagory</label>
                     <br>
                     <select name="sub_Category" id="" class="form-select">
-                        <option value="<?php echo isset($_GET['sub_Category']) ? $_GET['sub_Category'] : ''; ?>">
-                            <?php echo isset($_GET['sub_Category']) ? $_GET['sub_Category'] : 'ALL'; ?>
+                        <option
+                            value="<?php echo isset($_GET['sub_Category']) && !empty($_GET['sub_Category']) ? $_GET['sub_Category'] : ''; ?>">
+                            <?php
+                            echo isset($_GET['sub_Category']) && !empty($_GET['sub_Category'])
+                                ? idTOValue($conn, 'sub_category', 'sub_category', 'id', $_GET['sub_Category'])
+                                : 'ALL';
+                            ?>
                         </option>
-                        <?php foreach ($ComplaintTypes as $ComplaintType) { ?>
-                            <option value="<? $ComplaintType['id'] ?>">
-                                <?php echo $ComplaintType['sub_Category'] ?>
-                            </option>
-                        <?php } ?>
+                        <?php
+                        if (!empty($subCategorys)) {
+                            foreach ($subCategorys as $subCategory) {
+                        ?>
+                                <option value="<?php echo $subCategory['id'] ?>">
+                                    <?php echo $subCategory['sub_Category'] ?>
+                                </option>
+                        <?php
+                            }
+                        } else {
+                            echo "<option disabled>No subcategories available</option>";
+                        }
+                        ?>
                     </select>
+
                 </div>
                 <div class="col-4">
                     <label for="" class="form-label">Action Taken</label>
