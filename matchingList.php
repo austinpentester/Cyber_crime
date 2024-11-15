@@ -1,7 +1,6 @@
 <?php
 
 include_once 'fun.php';
-// Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'super_admin'])) {
     if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
         $user = htmlspecialchars($_COOKIE['user']);
@@ -23,6 +22,39 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'sup
 }
 include 'conn/conn.php';
 include 'function.php';
+
+
+function matchingList($conn, $slug, $table, $keyValue)
+{
+    $sql = "SELECT record_id, $keyValue FROM $table WHERE slug='$slug'";
+    $result = mysqli_query($conn, $sql);
+
+    $groupedByValue = [];
+
+    while ($row = mysqli_fetch_assoc($result)) {
+        if (!isset($groupedByValue[$row[$keyValue]])) {
+            $groupedByValue[$row[$keyValue]] = [];
+        }
+        $groupedByValue[$row[$keyValue]][] = $row['record_id'];
+    }
+
+    $matches = [];
+    foreach ($groupedByValue as $keyValue => $recordIds) {
+        if (count($recordIds) > 1) {
+            $matches[$keyValue] = $recordIds;
+        }
+    }
+    return $matches;
+}
+
+$numbers = matchingList($conn, 'number', 'key_informations', 'key_value');
+$smsHeader = matchingList($conn, 'sms_header', 'key_informations', 'key_value');
+$upiIds = matchingList($conn, 'upi', 'key_informations', 'key_value');
+$emailIds = matchingList($conn, 'email', 'key_informations', 'key_value');
+$domainIds = matchingList($conn, 'domain', 'key_informations', 'key_value');
+$imeiIds = matchingList($conn, 'imei', 'key_informations', 'key_value');
+$accountNumbers = matchingList($conn, 'account_number', 'acc_numbers', 'acc_number');
+$socialMedia = matchingList($conn, 'social_media', 'social_media', 'link');
 
 
 
@@ -62,7 +94,7 @@ include 'function.php';
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" id="domin-tab" data-toggle="tab" href="#domin" role="tab"
-                                aria-controls="domin" aria-selected="false">Domin</a>
+                                aria-controls="domin" aria-selected="false">Domain</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" id="social-tab" data-toggle="tab" href="#social" role="tab"
@@ -75,58 +107,31 @@ include 'function.php';
                     </ul>
                     <div class="tab-content" id="myTabContent">
                         <div class="tab-pane fade show active" id="fir" role="tabpanel" aria-labelledby="fir-tab">
-                            <div class="card shadow mb-4">
-                                <div class="card-header py-3">
-                                    <h6 class="m-0 font-weight-bold text-primary">Mobile Number</h6>
-                                </div>
-                                <div class="card-body">
-                                    <table class="table table-bordered" id="dataTable1" width="100%" cellspacing="0">
-                                        <thead>
-                                            <tr>
-                                                <th>S.NO</th>
-                                                <th>Matching Cases</th>
-                                                <th>Number</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>test</td>
-                                                <td>
-                                                    test
-                                                </td>
-                                                <td>test</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-
-
-                                </div>
-                            </div>
+                            <?php include_once './Pages/matchingList/numbersTab.php' ?>
                         </div>
                         <div class="tab-pane fade" id="csr" role="tabpanel" aria-labelledby="csr-tab">
-
+                            <?php include_once './Pages/matchingList/accountNumberTab.php' ?>
                         </div>
                         <div class="tab-pane fade" id="sms" role="tabpanel" aria-labelledby="sms-tab">
-
+                            <?php include_once './Pages/matchingList/smsTab.php' ?>
                         </div>
                         <div class="tab-pane fade" id="upi" role="tabpanel" aria-labelledby="upi-tab">
-
+                            <?php include_once './Pages/matchingList/upiIds.php' ?>
                         </div>
 
                         <div class="tab-pane fade" id="email" role="tabpanel" aria-labelledby="email-tab">
-
+                            <?php include_once './Pages/matchingList/emailIds.php' ?>
                         </div>
                         <div class="tab-pane fade" id="domin" role="tabpanel" aria-labelledby="domin-tab">
-
+                            <?php include_once './Pages/matchingList/domainTab.php' ?>
                         </div>
 
-
                         <div class="tab-pane fade" id="social" role="tabpanel" aria-labelledby="social-tab">
-
+                            <?php include_once './Pages/matchingList/socialMediaTab.php' ?>
                         </div>
 
                         <div class="tab-pane fade" id="imei" role="tabpanel" aria-labelledby="imei-tab">
-
+                            <?php include_once './Pages/matchingList/imeiTab.php' ?>
                         </div>
                     </div>
                 </div>

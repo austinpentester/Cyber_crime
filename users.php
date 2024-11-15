@@ -6,6 +6,7 @@ ini_set('display_errors', 1);
 include 'conn/conn.php';
 include_once 'fun.php';
 include_once 'function.php';
+include_once './helperFunction/Helper.php';
 
 // Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
@@ -56,7 +57,6 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['Register'])) {
         }
         header("Location: " . $_SERVER['PHP_SELF']);
         exit;
-
     }
 }
 
@@ -93,31 +93,31 @@ if ($result) {
 $districts = selectAll('districts')
 ?>
 
-<?php include 'include/head.php';?>
+<?php include 'include/head.php'; ?>
 
 <body id="page-top">
     <!-- Page Wrapper -->
     <div id="wrapper">
         <!-- Sidebar -->
-        <?php include 'include/sidebar.php';?>
+        <?php include 'include/sidebar.php'; ?>
         <!-- End of Sidebar -->
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
             <!-- Main Content -->
             <div id="content">
                 <!-- Topbar -->
-                <?php include 'include/topbar.php';?>
+                <?php include 'include/topbar.php'; ?>
                 <!-- End of Topbar -->
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
                     <!-- Page Heading -->
                     <h1 class="h3 mb-2 text-gray-800 mb-3">Admin's</h1>
                     <?php
-if (isset($_SESSION['message'])) {
-    echo '<div class="alert alert-success  text-center" role="alert">' . $_SESSION['message'] . '</div>';
-    unset($_SESSION['message']);
-}
-?>
+                    if (isset($_SESSION['message'])) {
+                        echo '<div class="alert alert-success  text-center" role="alert">' . $_SESSION['message'] . '</div>';
+                        unset($_SESSION['message']);
+                    }
+                    ?>
                     <!-- Tabs -->
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item">
@@ -154,9 +154,9 @@ if (isset($_SESSION['message'])) {
                                                 <select class="form-control" id="district1" name="district" required>
                                                     <option value="">Select Your District</option>
                                                     <?php foreach ($districts as $district): ?>
-                                                    <option value="<?php echo $district['district_name']; ?>">
-                                                        <?php echo $district['district_name']; ?></option>
-                                                    <?php endforeach;?>
+                                                        <option value="<?php echo $district['id']; ?>">
+                                                            <?php echo $district['district_name']; ?></option>
+                                                    <?php endforeach; ?>
                                                 </select>
                                             </div>
                                             <div class="form-group col-md-6">
@@ -193,25 +193,25 @@ if (isset($_SESSION['message'])) {
                                             </thead>
                                             <tbody>
                                                 <?php
-$id = 1;
-foreach ($new_users as $user): ?>
-                                                <tr>
-                                                    <td><?php echo $id ?></td>
-                                                    <td><?php echo $user['username']; ?></td>
-                                                    <td><?php echo $user['district']; ?></td>
-                                                    <td><?php echo $user['password']; ?></td>
-                                                    <td>
-                                                        <form method="post" style="display:inline;">
-                                                            <input type="hidden" name="user_id"
-                                                                value="<?php echo $user['id']; ?>">
-                                                            <button type="submit" name="delete"
-                                                                class="btn btn-danger btn-sm">Delete</button>
-                                                        </form>
-                                                    </td>
-                                                </tr>
+                                                $id = 1;
+                                                foreach ($new_users as $user): ?>
+                                                    <tr>
+                                                        <td><?php echo $id ?></td>
+                                                        <td><?php echo $user['username']; ?></td>
+                                                        <td><?php echo idTOValue($conn, 'district_name', 'districts', 'id', $user['district']) ?>
+                                                        <td><?php echo $user['password']; ?></td>
+                                                        <td>
+                                                            <form method="post" style="display:inline;">
+                                                                <input type="hidden" name="user_id"
+                                                                    value="<?php echo $user['id']; ?>">
+                                                                <button type="submit" name="delete"
+                                                                    class="btn btn-danger btn-sm">Delete</button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
                                                 <?php
-$id++;
-endforeach;?>
+                                                    $id++;
+                                                endforeach; ?>
                                             </tbody>
                                         </table>
                                     </div>
@@ -223,7 +223,7 @@ endforeach;?>
                 <!-- /.container-fluid -->
             </div>
             <!-- End of Main Content -->
-            <?php include 'include/footer.php';?>
+            <?php include 'include/footer.php'; ?>
             <!-- End of Footer -->
         </div>
         <!-- End of Content Wrapper -->
@@ -235,16 +235,16 @@ endforeach;?>
     </a>
 
     <script>
-    $(document).ready(function() {
-        $('#dataTable').DataTable();
-        $('#dataTable2').DataTable();
-        // JavaScript to hide the alert after 3 seconds
-        setTimeout(function() {
-            $(".alert-success").fadeOut("slow", function() {
-                $(this).remove();
-            });
-        }, 2000); // Time in milliseconds (2000 ms = 2 seconds)
-    });
+        $(document).ready(function() {
+            $('#dataTable').DataTable();
+            $('#dataTable2').DataTable();
+            // JavaScript to hide the alert after 3 seconds
+            setTimeout(function() {
+                $(".alert-success").fadeOut("slow", function() {
+                    $(this).remove();
+                });
+            }, 2000); // Time in milliseconds (2000 ms = 2 seconds)
+        });
     </script>
 
     <script src="js/custom_scripts/users.js"></script>
