@@ -3,7 +3,7 @@
         <h6 class="m-0 font-weight-bold text-primary">Mobile Number</h6>
     </div>
     <div class="card-body">
-        <table class="table table-bordered" id="dataTable1" width="100%" cellspacing="0">
+        <table class="table table-bordered" id="dataTable8" width="100%" cellspacing="0">
             <thead>
                 <tr>
                     <th>S.NO</th>
@@ -16,17 +16,17 @@
                 $sno = 1;
                 foreach ($accountNumbers as $key => $acc) {
                 ?>
-                <tr>
-                    <td><?= $sno++ ?></td>
-                    <td><?= $key ?></td>
-                    <td>
-                        <?php
+                    <tr>
+                        <td><?= $sno++ ?></td>
+                        <td><?= $key ?></td>
+                        <td>
+                            <?php
                             foreach ($acc as $id) {
                                 echo '<a target="_blank" href="view.php?recordId=' . $id . '">' . $id . '</a> ';
                             }
                             ?>
-                    </td>
-                </tr>
+                        </td>
+                    </tr>
                 <?php
                 }
                 ?>

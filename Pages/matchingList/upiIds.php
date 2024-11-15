@@ -3,7 +3,7 @@
         <h6 class="m-0 font-weight-bold text-primary">Mobile Number</h6>
     </div>
     <div class="card-body">
-        <table class="table table-bordered" id="dataTable1" width="100%" cellspacing="0">
+        <table class="table table-bordered" id="dataTable4" width="100%" cellspacing="0">
             <thead>
                 <tr>
                     <th>S.NO</th>
