@@ -39,11 +39,11 @@
 </div>
 
 <script>
-setTimeout(function() {
-    $(".alert-success").fadeOut("slow", function() {
-        $(this).remove();
-    });
-}, 2000); // Time in milliseconds (2000 ms = 2 seconds)
+    setTimeout(function() {
+        $(".alert-success").fadeOut("slow", function() {
+            $(this).remove();
+        });
+    }, 2000); // Time in milliseconds (2000 ms = 2 seconds)
 </script>
 
 <!-- Bootstrap core JavaScript-->
@@ -70,6 +70,8 @@ setTimeout(function() {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 <script src="js/custom_scripts/Reports.js"></script>
 <script src="js/custom_scripts/ajax.js"></script>
+<script src="js/custom_scripts/script.js"></script>
+
 
 </body>
 

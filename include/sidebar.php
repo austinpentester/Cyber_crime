@@ -1,7 +1,7 @@
 <?php
 
 
-if(isset($_COOKIE['role'])){
+if (isset($_COOKIE['role'])) {
     $role = $_COOKIE['role'];
 }
 ?>
@@ -26,7 +26,7 @@ if(isset($_COOKIE['role'])){
     <li class="nav-item active">
         <a class="nav-link" href="index.php">
             <i class="fas fa-fw fa-tachometer-alt"></i>
-            <span><?=ucwords($role)?> Dashboard</span>
+            <span><?= ucwords($role) ?> Dashboard</span>
         </a>
     </li>
 
@@ -38,14 +38,14 @@ if(isset($_COOKIE['role'])){
 
     <!-- Nav Item - Pages Collapse Menu -->
 
-    <?php if($role === 'user'){ ?>
+    <?php if ($role === 'user') { ?>
     <li class="nav-item">
         <a class="nav-link" href="NewCase.php">
             <i class="fas fa-fw fa-user-plus"></i>
             <span>New Case</span>
         </a>
     </li>
-    <?php }?>
+    <?php } ?>
 
 
     <!-- Nav Item - Tables -->
@@ -78,16 +78,16 @@ if(isset($_COOKIE['role'])){
         </a>
     </li>
     <!-- admin menus only  -->
-    <?php if($role === 'admin'){ ?>
+    <?php if ($role === 'admin') { ?>
     <li class="nav-item">
         <a class="nav-link" href="users_Aprove.php">
             <i class="fas fa-fw fa-briefcase"></i> <!-- Similar icon -->
             <span>User Aprove</span>
         </a>
     </li>
-    <?php }?>
+    <?php } ?>
 
-    <?php if($role === 'super_admin'){ ?>
+    <?php if ($role === 'super_admin') { ?>
 
     <li class="nav-item">
         <a class="nav-link" href="users.php">
@@ -95,8 +95,8 @@ if(isset($_COOKIE['role'])){
             <span>District Admin</span>
         </a>
     </li>
-    <?php }?>
-    <?php if($role === 'super_admin'){ ?>
+    <?php } ?>
+    <?php if ($role === 'super_admin') { ?>
 
     <!-- Nav Item - Matching List -->
     <li class="nav-item">
@@ -107,8 +107,8 @@ if(isset($_COOKIE['role'])){
     </li>
 
 
-    <?php }?>
-    <?php if($role === 'super_admin'){ ?>
+    <?php } ?>
+    <?php if ($role === 'super_admin') { ?>
     <!-- Nav Item - Report -->
     <li class="nav-item">
         <a class="nav-link" href="social_media.php">
@@ -116,9 +116,9 @@ if(isset($_COOKIE['role'])){
             <span>Add Social Media</span>
         </a>
     </li>
-    <?php }?>
+    <?php } ?>
 
-    <?php if($role === 'super_admin'){ ?>
+    <?php if ($role === 'super_admin') { ?>
 
     <li class="nav-item">
         <a class="nav-link" href="sub_category.php">
@@ -126,21 +126,7 @@ if(isset($_COOKIE['role'])){
             <span>Sub category</span>
         </a>
     </li>
-    <?php }?>
-
-
-    <?php if($role === 'admin' || $role === 'super_admin'){ ?>
-
-    <!-- Nav Item - Report admin and / super admin -->
-    <li class="nav-item">
-        <a class="nav-link"
-            href="<?php echo (isset($_COOKIE['role']) && $_COOKIE['role'] === 'super_admin') ?  'admin_tracking.php' :   'tracking.php' ?>">
-            <i class="fas fa-fw fa-file-alt"></i> <!-- Similar icon -->
-            <span>Action Tracking</span>
-        </a>
-    </li>
-
-    <?php }?>
+    <?php } ?>
 
     <li class="nav-item">
         <a class="nav-link" href="Report.php"><i class="fas fa-fw fa-user-plus"></i> <span>Report</span>

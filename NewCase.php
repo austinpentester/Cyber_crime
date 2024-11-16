@@ -104,7 +104,7 @@ $complint_types = selectAll('complint_type');
                                         <label for="complint_type">Complaint Type <span
                                                 style="color: red;">*</span></label>
                                         <select class="form-control" id="complint_type" name="complint_type" required>
-                                            <option selected>Select Sub Category</option>
+                                            <option selected>Select Complaint Type</option>
                                             <?php
                                             foreach ($complint_types as $complint_type) {
                                             ?>
@@ -158,8 +158,6 @@ $complint_types = selectAll('complint_type');
     <a class="scroll-to-top rounded" href="#page-top">
         <i class="fas fa-angle-up"></i>
     </a>
-    <script src="js/custom_scripts/CSR.js"></script>
-
 </body>
 
 </html>

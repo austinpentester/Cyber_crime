@@ -1,6 +1,7 @@
 <?php
 include 'conn/conn.php';
 include 'fun.php';
+include_once './helperFunction/Helper.php';
 include_once 'function.php';
 // Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['admin'])) {
@@ -78,25 +79,25 @@ if ($result) {
     <!-- Page Wrapper -->
     <div id="wrapper">
         <!-- Sidebar -->
-        <?php include 'include/sidebar.php';?>
+        <?php include 'include/sidebar.php'; ?>
         <!-- End of Sidebar -->
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
             <!-- Main Content -->
             <div id="content">
                 <!-- Topbar -->
-                <?php include 'include/topbar.php';?>
+                <?php include 'include/topbar.php'; ?>
                 <!-- End of Topbar -->
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
                     <!-- Page Heading -->
                     <h1 class="h3 mb-2 text-gray-800 mb-3">Users</h1>
                     <?php
-if (isset($_SESSION['message'])) {
-    echo '<div class="alert alert-success text-center" role="alert">' . $_SESSION['message'] . '</div>';
-    unset($_SESSION['message']);
-}
-?>
+                    if (isset($_SESSION['message'])) {
+                        echo '<div class="alert alert-success text-center" role="alert">' . $_SESSION['message'] . '</div>';
+                        unset($_SESSION['message']);
+                    }
+                    ?>
                     <!-- Tabs -->
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item">
@@ -131,34 +132,34 @@ if (isset($_SESSION['message'])) {
                                             </thead>
                                             <tbody>
                                                 <?php
-$id = 1;
-foreach ($new_users as $user): ?>
-                                                <tr>
-                                                    <td><?php echo $id ?></td>
-                                                    <td><?php echo $user['full_name']; ?></td>
-                                                    <td><?php echo $user['email']; ?></td>
-                                                    <td><?php echo $user['district']; ?></td>
+                                                $id = 1;
+                                                foreach ($new_users as $user): ?>
+                                                    <tr>
+                                                        <td><?php echo $id ?></td>
+                                                        <td><?php echo $user['full_name']; ?></td>
+                                                        <td><?php echo $user['email']; ?></td>
+                                                        <td><?php echo $user['district']; ?></td>
 
-                                                    <td><?php echo $user['phone_number']; ?></td>
-                                                    <td><?php echo $user['password']; ?></td>
-                                                    <td>
-                                                        <form method="post" style="display:inline;">
-                                                            <input type="hidden" name="user_id"
-                                                                value="<?php echo $user['id']; ?>">
-                                                            <button type="submit" name="approve"
-                                                                class="btn btn-success btn-sm">Approve</button>
-                                                        </form>
-                                                        <form method="post" style="display:inline;">
-                                                            <input type="hidden" name="user_id"
-                                                                value="<?php echo $user['id']; ?>">
-                                                            <button type="submit" name="delete"
-                                                                class="btn btn-danger btn-sm">Delete</button>
-                                                        </form>
-                                                    </td>
-                                                </tr>
+                                                        <td><?php echo $user['phone_number']; ?></td>
+                                                        <td><?php echo $user['password']; ?></td>
+                                                        <td>
+                                                            <form method="post" style="display:inline;">
+                                                                <input type="hidden" name="user_id"
+                                                                    value="<?php echo $user['id']; ?>">
+                                                                <button type="submit" name="approve"
+                                                                    class="btn btn-success btn-sm">Approve</button>
+                                                            </form>
+                                                            <form method="post" style="display:inline;">
+                                                                <input type="hidden" name="user_id"
+                                                                    value="<?php echo $user['id']; ?>">
+                                                                <button type="submit" name="delete"
+                                                                    class="btn btn-danger btn-sm">Delete</button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
                                                 <?php
-$id++;
-endforeach;?>
+                                                    $id++;
+                                                endforeach; ?>
                                             </tbody>
                                         </table>
                                     </div>
@@ -196,7 +197,7 @@ endforeach;?>
                 <!-- /.container-fluid -->
             </div>
             <!-- End of Main Content -->
-            <?php include 'include/footer.php';?>
+            <?php include 'include/footer.php'; ?>
             <!-- End of Footer -->
         </div>
         <!-- End of Content Wrapper -->
