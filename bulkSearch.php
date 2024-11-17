@@ -4,12 +4,12 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require 'vendor/autoload.php'; // Ensure PhpSpreadsheet is autoloaded via Composer
+include_once './helperFunction/Helper.php';
+require 'vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 
 include 'conn/conn.php';
-
 include_once 'fun.php';
 session_start();
 
@@ -36,32 +36,25 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'sup
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    // code for get value
     $database = $_POST['table'];
     $phoneNumberColumnIndex = $_POST['index'] - 1;
     $uploadFile = $_FILES['excel_file']['tmp_name'];
 
-    if ($database == 'numbers') {
-        $tableName = "numbers";
-        $field = "number";
+    $slug = '';
+    if ($database == 'number') {
+        $slug = "number";
     } elseif ($database == 'sms') {
-        $tableName = "sms";
-        $field = "sms";
+        $slug = "sms";
     } elseif ($database == 'upi') {
-        $tableName = "upi";
-        $field = "upi";
+        $slug = "upi";
     } elseif ($database == 'email') {
-        $tableName = "email";
-        $field = "email";
+        $slug = "email";
     } elseif ($database == 'domin') {
-        $tableName = "domin";
-        $field = "domin";
+        $slug = "domin";
     } elseif ($database == 'acc_numbers') {
-        $tableName = "acc_numbers";
-        $field = "Account_number";
+        $slug = "Account_number";
     } elseif ($database == 'social_media') {
-        $tableName = "social_media";
-        $field = "social_media";
+        $slug = "social_media";
     }
 
     // Load the Excel file
@@ -85,9 +78,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (isset($currentRow[$phoneNumberColumnIndex])) {
             $phoneNumber = $currentRow[$phoneNumberColumnIndex];
 
-            // Prepare an SQL statement
-            $sql = "SELECT * FROM $tableName WHERE `$field` = '$phoneNumber'";
-            $result = $conn->query($sql);
+            // Prepare an SQL statement to search for the phone number in the key_informations table
+            $stmt = $conn->prepare("SELECT * FROM key_informations WHERE slug = ? AND key_value = ?");
+            $stmt->bind_param("ss", $slug, $phoneNumber);
+            $stmt->execute();
+            $result = $stmt->get_result();
 
             // Fetch and store the row if found
             if ($result->num_rows > 0) {
@@ -95,55 +90,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $matches[] = $row;
                 }
             }
+            $stmt->close();
         }
     }
 
-    // Close connection
     $conn->close();
-
-}
-
-if (isset($matches)) {
-
-    foreach ($matches as $match) {
-        if (isset($match['number'])) {
-            $value = $match['number'];
-        } elseif (isset($match['sms'])) {
-            $value = $match['sms'];
-        } elseif (isset($match['upi'])) {
-            $value = $match['upi'];
-        } elseif (isset($match['social_media'])) {
-            $value = $match['social_media'];
-        } elseif (isset($match['email'])) {
-            $value = $match['email'];
-        } elseif (isset($match['domin'])) {
-            $value = $match['domin'];
-        } elseif (isset($match['Account_number'])) {
-            $value = $match['Account_number'];
-        }
-    }
 }
 
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
-
-
-<?php include 'include/head.php';?>
+<?php include 'include/head.php'; ?>
 
 <body id="page-top">
     <!-- Page Wrapper -->
     <div id="wrapper">
         <!-- Sidebar -->
-        <?php include 'include/sidebar.php';?>
+        <?php include 'include/sidebar.php'; ?>
         <!-- End of Sidebar -->
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
             <!-- Main Content -->
             <div id="content">
                 <!-- Topbar -->
-                <?php include 'include/topbar.php';?>
+                <?php include 'include/topbar.php'; ?>
                 <!-- End of Topbar -->
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
@@ -157,11 +128,10 @@ if (isset($matches)) {
                             <form method="post" enctype="multipart/form-data">
                                 <div class="row">
                                     <div class="col-md-4 mt-4">
-
                                         <select class="form-select form-control" aria-label="Default select example"
                                             name="table" required>
                                             <option selected>Select Database </option>
-                                            <option value="numbers">Number</option>
+                                            <option value="number">Number</option>
                                             <option value="acc_numbers">Account Number</option>
                                             <option value="sms">SMS</option>
                                             <option value="upi">UPI</option>
@@ -211,18 +181,18 @@ if (isset($matches)) {
                                 </thead>
                                 <tbody>
                                     <?php if (isset($matches)) {
-    $index = 1;
-    foreach ($matches as $match) {?>
-                                    <tr>
-                                        <th scope="row"><?php echo $index++; ?></th>
-                                        <td><a
-                                                href="view.php?id=<?php echo $match['case_no']; ?>&case=<?php echo $match['case']; ?>">
-                                                <?php echo $match['case'] . ' ' . $match['FOC_no']; ?>
-                                            </a></td>
-                                        <td><?php echo $value; ?></td>
-                                    </tr>
+                                        $index = 1;
+                                        foreach ($matches as $match) { ?>
+                                            <tr>
+                                                <th scope="row"><?php echo $index++; ?></th>
+                                                <td><a target="_blank"
+                                                        href="view.php?recordId=<?php echo $match['record_id']; ?>">
+                                                        <?php echo $match['record_id'] ?>
+                                                    </a></td>
+                                                <td><?php echo $match['key_value']; ?></td>
+                                            </tr>
                                     <?php }
-}?>
+                                    } ?>
                                 </tbody>
                             </table>
                         </div>
@@ -232,7 +202,7 @@ if (isset($matches)) {
             </div>
             <!-- End of Main Content -->
             <!-- Footer -->
-            <?php include 'include/footer.php';?>
+            <?php include 'include/footer.php'; ?>
             <!-- End of Footer -->
         </div>
         <!-- End of Content Wrapper -->
@@ -243,16 +213,20 @@ if (isset($matches)) {
     <!-- DataTables -->
     <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
 
-    <!-- Buttons extension -->
     <script src="https://cdn.datatables.net/buttons/2.2.3/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.flash.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.html5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.print.min.js"></script>
-    <script src="js/custom_scripts/bulksearch.js"></script>
-    <!-- End of Page Wrapper -->
+
+    <script>
+        $(document).ready(function() {
+            $('#dataTable').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'excelHtml5'
+                ]
+            });
+        });
+    </script>
 </body>
 
 </html>

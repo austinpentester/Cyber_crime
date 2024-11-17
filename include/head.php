@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -11,9 +10,9 @@
 
     <title>TN - Cyber Crime Police</title>
     <link rel="icon" href="logo.png" type="image/x-icon">
+
     <!-- Custom fonts for this template -->
     <link href="css/caseview.css" rel="stylesheet">
-
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
@@ -34,12 +33,11 @@
 
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
-
-    <!-- DataTables JS -->
-    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css">
 
     <style>
+    /* Your custom styles */
     img {
         border-radius: 5px;
         cursor: pointer;
@@ -53,28 +51,18 @@
     /* The Modal (background) */
     .c_modal {
         display: none;
-        /* Hidden by default */
         position: fixed;
-        /* Stay in place */
         z-index: 1;
-        /* Sit on top */
         padding-top: 100px;
-        /* Location of the box */
         left: 0;
         top: 0;
         width: 100%;
-        /* Full width */
         height: 100%;
-        /* Full height */
         overflow: auto;
-        /* Enable scroll if needed */
         background-color: rgb(0, 0, 0);
-        /* Fallback color */
         background-color: rgba(0, 0, 0, 0.9);
-        /* Black w/ opacity */
     }
 
-    /* Modal Content (image) */
     .modal-content {
         margin: auto;
         display: block;
@@ -139,6 +127,48 @@
         color: #bbb;
         text-decoration: none;
         cursor: pointer;
+    }
+
+    .filter-win {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 100%;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+    }
+
+    .filter-win.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .filter-container {
+        height: auto;
+        width: auto;
+        padding: 20px 40px;
+    }
+
+    .filter-container select {
+        width: 200px;
+        height: 35px;
+        padding: 5px 10px;
+    }
+
+    .btn-option {
+        display: flex;
+        align-items: center;
+        justify-content: right;
+    }
+
+    .btn-option button {
+        border: none;
     }
 
     /* 100% Image Width on Smaller Screens */

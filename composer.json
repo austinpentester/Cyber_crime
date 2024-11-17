@@ -4,6 +4,6 @@
     "type": "project",
     "minimum-stability": "stable",
     "require": {
-        "phpoffice/phpspreadsheet": "^2.1"
+        "phpoffice/phpspreadsheet": "^3.4"
     }
 }
