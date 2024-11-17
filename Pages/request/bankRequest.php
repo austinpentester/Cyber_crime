@@ -2,6 +2,7 @@
     <div class="col-md-12 mb-4">
         <form method="POST" action="">
             <div class="row">
+                <input type="hidden" name="record_id" value="<?= $recordId ?>">
                 <div class="col-md-4 mb-3">
                     <label for="mode_of_transfer" class="form-label">Mode of Transfer</label>
                     <select class="form-select form-control" name="mode_of_transfer" id="mode_of_transfer" required>
@@ -41,11 +42,13 @@
 
             </div>
             <button type="submit" name="beneficiaryRequest" class="btn btn-primary">Add</button>
-            <a href="#" class="btn btn-dark">Print</a>
+            <a target="_blank"
+                href="./Pages/Export/beneficiaryRequest.php?record_id=<?= isset($_GET['record_id']) && !empty($_GET['record_id']) ? $_GET['record_id'] : '' ?>"
+                class="btn btn-dark">Print</a>
         </form>
     </div>
     <div class="col-md-12">
-        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+        <table class="table table-bordered dataTable" width="100%" cellspacing="0">
             <thead>
                 <tr>
                     <th>S.No</th>
