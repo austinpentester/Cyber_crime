@@ -108,8 +108,10 @@ if (isset($_POST['export'])) {
     foreach (range('A', 'J') as $columnID) {
         $sheet->getColumnDimension($columnID)->setAutoSize(true);
     }
+    $reportName = 'Report';
+    $currentDate = date('Y-m-d');
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    header('Content-Disposition: attachment;filename="custom_report.xlsx"');
+    header('Content-Disposition: attachment; filename="' . $reportName . '_' . $currentDate . '.xlsx"');
     header('Cache-Control: max-age=0');
     $writer = new Xlsx($spreadsheet);
     $writer->save('php://output');
@@ -142,12 +144,14 @@ $complintTypes = selectAll('complint_type');
                     <div class="bg-light">
                         <div class="content-head"
                             style="display:flex; align-items:center; justify-content:space-between;">
-                            <div class="btn-container">
-                                <button class="btn-sm btn-primary" style="border:none;" id="filter"><i
-                                        class="fa-solid fa-arrow-up-wide-short"></i> Filters</button>
+                            <div class="btn-container" style="display: flex; gap: 10px;">
+                                <button class="btn-sm btn-primary" style="border:none;" id="filter">
+                                    <i class="fa-solid fa-arrow-up-wide-short"></i> Filters
+                                </button>
                                 <form method="post" action="">
-                                    <button name="export" type="submit" class="btn-sm btn-info" style="border:none;"><i
-                                            class="fa-solid fa-file-export"></i> Export</button>
+                                    <button name="export" type="submit" class="btn-sm btn-info" style="border:none;">
+                                        <i class="fa-solid fa-file-export"></i> Export
+                                    </button>
                                 </form>
                             </div>
                             <form method="GET">
