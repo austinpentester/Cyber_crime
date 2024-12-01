@@ -1,9 +1,14 @@
 <?php
+require 'vendor/autoload.php';
+
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 include 'conn/conn.php';
 include_once 'fun.php';
 include_once 'function.php';
 include_once './helperFunction/Helper.php';
+
 $limit = 5;
 $page = isset($_GET['page']) ? $_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
@@ -65,6 +70,51 @@ if (!empty($action_taken)) {
     $search_query .= " AND action_taken = '$action_taken'";
 }
 
+if (isset($_POST['export'])) {
+    $query = "SELECT * FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query";
+    $result = $conn->query($query);
+    $rows = $result->fetch_all(MYSQLI_ASSOC);
+    $data = [];
+    $sno = 0;
+    foreach ($rows as $key => $value) {
+        $data[] = [
+            's.No' => $sno + 1,
+            'case_type' => $value['case_type'],
+            'case_no' =>   $value['case_no'],
+            'ncrp_no' => $value['ncrp_no'],
+            'money_lost' => $value['money_lost'],
+            'complint_type' => $value['complint_type'],
+            'sub_type' => $value['sub_type'],
+            'date_of_Occurance' => $value['date_of_Occurance'],
+            'dir' => $value['dir'],
+            'gist_of_case' => $value['gist_of_case'],
+        ];
+        $sno++;
+    }
+
+    $spreadsheet = new Spreadsheet();
+    $sheet = $spreadsheet->getActiveSheet();
+
+    $sheet->setTitle('Report');
+    $header = ['S.NO', 'Case Type', 'Case No', 'NCRP NO', 'Money Lost', 'Complaint Type', 'Sub Category', 'Date Of Occurrence', 'DIR', 'Gist Of Case'];
+    $sheet->fromArray($header, NULL, 'A1');
+    $headerStyle = [
+        'font' => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']],
+        'fill' => ['fillType' => 'solid', 'startColor' => ['rgb' => '4CAF50']],
+        'alignment' => ['horizontal' => 'center']
+    ];
+    $sheet->getStyle('A1:J1')->applyFromArray($headerStyle);
+    $sheet->fromArray($data, NULL, 'A2');
+    foreach (range('A', 'J') as $columnID) {
+        $sheet->getColumnDimension($columnID)->setAutoSize(true);
+    }
+    header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    header('Content-Disposition: attachment;filename="custom_report.xlsx"');
+    header('Cache-Control: max-age=0');
+    $writer = new Xlsx($spreadsheet);
+    $writer->save('php://output');
+    exit;
+}
 // Get the total count for pagination
 $count_query = "SELECT COUNT(*) AS total FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query";
 $count_result = $conn->query($count_query);
@@ -95,8 +145,10 @@ $complintTypes = selectAll('complint_type');
                             <div class="btn-container">
                                 <button class="btn-sm btn-primary" style="border:none;" id="filter"><i
                                         class="fa-solid fa-arrow-up-wide-short"></i> Filters</button>
-                                <button class="btn-sm btn-info" style="border:none;"><i
-                                        class="fa-solid fa-file-export"></i> Export</button>
+                                <form method="post" action="">
+                                    <button name="export" type="submit" class="btn-sm btn-info" style="border:none;"><i
+                                            class="fa-solid fa-file-export"></i> Export</button>
+                                </form>
                             </div>
                             <form method="GET">
                                 <div class="search-box d-flex">

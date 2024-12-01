@@ -68,9 +68,11 @@
 
 <!-- Select2 JavaScript -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+<script src="js/functions.js"></script>
 <script src="js/custom_scripts/Reports.js"></script>
 <script src="js/custom_scripts/ajax.js"></script>
-<script src="js/custom_scripts/script.js"></script>
+<script src="js/script.js"></script>
 
 
 </body>

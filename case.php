@@ -131,7 +131,7 @@ $complintTypes = selectAll('complint_type');
                                                         <i class="bi bi-folder"></i>
                                                     </a>
                                                     <a href="./functions/caseFunction.php?delete_case=<?= $row['id'] ?>"
-                                                        class="text-danger" title="Delete"
+                                                        class="text-danger case-delete-button" title="Delete"
                                                         onclick="return confirm('Are you sure you want to delete this item?');">
                                                         <i class="bi bi-trash"></i>
                                                     </a>
