@@ -1,27 +1,23 @@
 $(document).ready(function() {
-
     let tab = sessionStorage.getItem('tab')
-    console.log('on page load' , tab)
     let element = document.getElementById(`${tab}`)
     element.click()
-
-
-    $('#dataTable').DataTable();
-    $('#dataTable2').DataTable();
-    // JavaScript to hide the alert after 3 seconds
     setTimeout(function() {
         $(".alert-success").fadeOut("slow", function() {
             $(this).remove();
         });
-    }, 2000); // Time in milliseconds (2000 ms = 2 seconds)
+    }, 2000);
 });
+
+$('#dataTable').DataTable();
+$('#dataTable2').DataTable();
+$('#dataTable3').DataTable();
 
 $(document).ready(function() {
     $('#district1').change(function() {
-        var selectedValue = $(this).val();
-        console.log(selectedValue);
+        let selectedValue = $(this).val();
         $.ajax({
-            url: window.location.href, // Update URL to the current script
+            url: window.location.href,
             type: 'POST',
             data: {
                 value: selectedValue
@@ -29,7 +25,6 @@ $(document).ready(function() {
             success: function(response) {
                 try {
                     var data = JSON.parse(response);
-                    console.log(data);
                     var options = '<option value="">Select Sub division</option>';
                     for (var i = 0; i < data.length; i++) {
                         options += '<option value="' + data[i] + '">' + data[i] +
@@ -48,20 +43,12 @@ $(document).ready(function() {
     });
 });
 
-console.log('hello from station.jss') 
-
-
-
 function tabSelector(arr){
-    console.log('function call')
     for(let i=0;i<arr.length;i++){
-        console.log(arr[i])
         $(`#${arr[i]}`).click(function(e){
-            console.log('current tab key : ' , sessionStorage.getItem('tab'))
             sessionStorage.setItem('tab', e.target.id);
         })
     }
-    
 }
     
 array = ['fir-tab' , 'Station-tab']

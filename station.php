@@ -5,6 +5,22 @@ include_once 'fun.php';
 include_once './helperFunction/Helper.php';
 session_start();
 
+if (isset($_POST['value'])) {
+    $value = $_POST['value'];
+    $sql = "SELECT * FROM sub_division WHERE `district` = '$value'";
+    $result = $conn->query($sql);
+    $response = [];
+
+    if ($result->num_rows > 0) {
+        while ($row = $result->fetch_assoc()) {
+            $response[] = $row['Division']; // Fix the correct column name here
+        }
+    }
+    echo json_encode($response);
+    $conn->close();
+    exit;
+}
+
 // Verifying session
 if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
     if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
@@ -78,22 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_station'])) {
 $sub_divisions = selectAll('sub_division');
 $districts = selectAll('districts');
 
-if (isset($_POST['value'])) {
-    // Handle AJAX request
-    $value = $_POST['value'];
-    $sql = "SELECT * FROM sub_division WHERE `district` = '$value'";
-    $result = $conn->query($sql);
-    $response = [];
 
-    if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
-            $response[] = $row['Division']; // Fix the correct column name here
-        }
-    }
-    echo json_encode($response);
-    $conn->close();
-    exit;
-}
 
 ?>
 
@@ -168,7 +169,7 @@ if (isset($_POST['value'])) {
                                             </form>
                                         </div>
                                         <div class="col-md-6">
-                                            <table class="table table-bordered">
+                                            <table id="dataTable3" class="table table-bordered">
                                                 <thead>
                                                     <tr>
                                                         <th scope="col">#</th>
@@ -221,7 +222,7 @@ if (isset($_POST['value'])) {
                                                 <select class="form-control" id="district1" name="district" required>
                                                     <option>Select Your District</option>
                                                     <?php foreach ($districts as $district): ?>
-                                                        <option value="<?php echo $district['district_name']; ?>">
+                                                        <option value="<?php echo $district['id']; ?>">
                                                             <?php echo $district['district_name']; ?></option>
                                                     <?php endforeach; ?>
                                                 </select>

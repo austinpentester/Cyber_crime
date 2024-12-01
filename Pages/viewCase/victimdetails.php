@@ -3,11 +3,11 @@
     <input type="hidden" name="request_type" value="save">
     <div class="form-check form-group mt-3">
         <?php if (isset($victimDetails[0]['is_victim']) && $victimDetails[0]['is_victim'] == 1) { ?>
-        <input class="form-check-input" type="checkbox" id="is_victim" checked>
+            <input class="form-check-input" type="checkbox" id="is_victim" checked>
 
         <?php } else {
         ?>
-        <input class="form-check-input" type="checkbox" id="is_victim">
+            <input class="form-check-input" type="checkbox" id="is_victim">
 
         <?php
         } ?>
@@ -133,13 +133,13 @@
             <label for="subDivision">Sub Division <span style="color: red;">*</span></label>
             <select class="form-control" name="sub_division" id="subDivision" required>
                 <option selected value="<?php echo $victimDetails ? $victimDetails[0]['sub_division'] : ''; ?>">
-                    <?php echo $victimDetails ? $victimDetails[0]['sub_division'] : ''; ?>
+                    <?php echo $victimDetails ? idTOValue($conn, 'Division', 'sub_division', 'id', $victimDetails[0]['sub_division']) : ''; ?>
                 </option>
                 <?php
                 foreach ($subDivisions as $subDivision) {
                 ?>
-                <option value="<?php echo $subDivision['id']; ?>">
-                    <?php echo $subDivision['Division']; ?></option>
+                    <option value="<?php echo $subDivision['id']; ?>">
+                        <?php echo idTOValue($conn, 'Division', 'sub_division', 'id', $subDivision['id']) ?></option>
                 <?php } ?>
             </select>
         </div>

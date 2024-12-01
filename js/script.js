@@ -1,11 +1,12 @@
 
 let userRole= $.cookie('role');
 
+console.log('this is under script page');
 
 
 
 
-
+$('#sub-category-table').DataTable();
 
 
 setTimeout(function () {
@@ -35,3 +36,4 @@ $(document).ready(function () {
 if(userRole != 'user'){
     $('.case-delete-button').addClass('disabled-link');
 }
+
