@@ -1,13 +1,8 @@
 <?php
-
-
 if (isset($_COOKIE['role'])) {
     $role = $_COOKIE['role'];
 }
 ?>
-
-
-
 <!-- Sidebar -->
 <ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar" style="background-color: #2a099e;">
 
@@ -39,12 +34,12 @@ if (isset($_COOKIE['role'])) {
     <!-- Nav Item - Pages Collapse Menu -->
 
     <?php if ($role === 'user') { ?>
-    <li class="nav-item">
-        <a class="nav-link" href="NewCase.php">
-            <i class="fas fa-fw fa-user-plus"></i>
-            <span>New Case</span>
-        </a>
-    </li>
+        <li class="nav-item">
+            <a class="nav-link" href="NewCase.php">
+                <i class="fas fa-fw fa-user-plus"></i>
+                <span>New Case</span>
+            </a>
+        </li>
     <?php } ?>
 
 
@@ -79,53 +74,53 @@ if (isset($_COOKIE['role'])) {
     </li>
     <!-- admin menus only  -->
     <?php if ($role === 'admin') { ?>
-    <li class="nav-item">
-        <a class="nav-link" href="users_Aprove.php">
-            <i class="fas fa-fw fa-briefcase"></i> <!-- Similar icon -->
-            <span>User Aprove</span>
-        </a>
-    </li>
+        <li class="nav-item">
+            <a class="nav-link" href="users_Aprove.php">
+                <i class="fas fa-fw fa-briefcase"></i> <!-- Similar icon -->
+                <span>User Aprove</span>
+            </a>
+        </li>
     <?php } ?>
 
     <?php if ($role === 'super_admin') { ?>
 
-    <li class="nav-item">
-        <a class="nav-link" href="users.php">
-            <i class="fas fa-fw fa-briefcase"></i> <!-- Similar icon -->
-            <span>District Admin</span>
-        </a>
-    </li>
+        <li class="nav-item">
+            <a class="nav-link" href="users.php">
+                <i class="fas fa-fw fa-briefcase"></i> <!-- Similar icon -->
+                <span>District Admin</span>
+            </a>
+        </li>
     <?php } ?>
     <?php if ($role === 'super_admin') { ?>
 
-    <!-- Nav Item - Matching List -->
-    <li class="nav-item">
-        <a class="nav-link" href="station.php">
-            <i class="fas fa-fw fa-list"></i> <!-- Similar icon -->
-            <span>Add Station</span>
-        </a>
-    </li>
+        <!-- Nav Item - Matching List -->
+        <li class="nav-item">
+            <a class="nav-link" href="station.php">
+                <i class="fas fa-fw fa-list"></i> <!-- Similar icon -->
+                <span>Add Station</span>
+            </a>
+        </li>
 
 
     <?php } ?>
     <?php if ($role === 'super_admin') { ?>
-    <!-- Nav Item - Report -->
-    <li class="nav-item">
-        <a class="nav-link" href="social_media.php">
-            <i class="fas fa-fw fa-file-alt"></i> <!-- Similar icon -->
-            <span>Add Social Media</span>
-        </a>
-    </li>
+        <!-- Nav Item - Report -->
+        <li class="nav-item">
+            <a class="nav-link" href="SuperAdmin.php?page=AddSocialMedia">
+                <i class="fas fa-fw fa-file-alt"></i> <!-- Similar icon -->
+                <span>Add Social Media</span>
+            </a>
+        </li>
     <?php } ?>
 
     <?php if ($role === 'super_admin') { ?>
 
-    <li class="nav-item">
-        <a class="nav-link" href="sub_category.php">
-            <i class="fas fa-fw fa-file-alt"></i> <!-- Similar icon -->
-            <span>Sub category</span>
-        </a>
-    </li>
+        <li class="nav-item">
+            <a class="nav-link" href="SuperAdmin.php?page=AddSubCategory">
+                <i class="fas fa-fw fa-file-alt"></i> <!-- Similar icon -->
+                <span>Sub category</span>
+            </a>
+        </li>
     <?php } ?>
 
     <li class="nav-item">

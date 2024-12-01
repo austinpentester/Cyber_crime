@@ -122,6 +122,10 @@ $complintTypes = selectAll('complint_type');
                                                     <?php endif; ?>
                                                 </td>
                                                 <td>
+                                                    <a href="view_case.php?page=request&record_id=<?= $row['id']; ?>"
+                                                        class="text-primary" title="Open">
+                                                        <i class="bi  bi-envelope"></i>
+                                                    </a>
                                                     <a href="view_case.php?record_id=<?= $row['id']; ?>" class="text-primary"
                                                         title="Open">
                                                         <i class="bi bi-folder"></i>
