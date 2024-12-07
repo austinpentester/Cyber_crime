@@ -3,30 +3,11 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 include 'conn/conn.php';
-include_once 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 
 session_start();
 
-/// verfing session
-if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
-
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
+userAccess();
 
 $current_user = $_SESSION['user_id'];
 
@@ -85,14 +66,14 @@ if (isset($_POST['value'])) {
 ?>
 
 
-<?php include 'include/head.php';?>
+<?php include 'include/head.php'; ?>
 
 <body id="page-top">
 
     <!-- Page Wrapper -->
     <div id="wrapper">
         <!-- Sidebar -->
-        <?php include 'include/sidebar.php';?>
+        <?php include 'include/sidebar.php'; ?>
         <!-- End of Sidebar -->
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
@@ -101,7 +82,7 @@ if (isset($_POST['value'])) {
             <div id="content">
 
                 <!-- Topbar -->
-                <?php include 'include/topbar.php';?>
+                <?php include 'include/topbar.php'; ?>
                 <!-- End of Topbar -->
 
                 <!-- Begin Page Content -->
@@ -112,13 +93,13 @@ if (isset($_POST['value'])) {
                         <div class="card-header py-3">
                             <h6 class="m-0 font-weight-bold text-primary mb-3">Your Profile</h6>
                             <?php
-if (isset($_SESSION['message'])) {
-    $messageType = $_SESSION['message']['type']; // e.g., 'success', 'danger', 'warning', 'info'
-    $messageText = $_SESSION['message']['text'];
-    echo '<div class="alert alert-' . $messageType . '" role="alert">' . $messageText . '</div>';
-    unset($_SESSION['message']); // Clear the message after displaying it
-}
-?>
+                            if (isset($_SESSION['message'])) {
+                                $messageType = $_SESSION['message']['type']; // e.g., 'success', 'danger', 'warning', 'info'
+                                $messageText = $_SESSION['message']['text'];
+                                echo '<div class="alert alert-' . $messageType . '" role="alert">' . $messageText . '</div>';
+                                unset($_SESSION['message']); // Clear the message after displaying it
+                            }
+                            ?>
                         </div>
                         <div class="card-body">
                             <form method="POST" action="">
@@ -128,13 +109,13 @@ if (isset($_SESSION['message'])) {
                                     <div class="col-md-6">
                                         <label class="small mb-1" for="inputFirstName">First name</label>
                                         <input class="form-control" id="inputFirstName" name="full_name" type="text"
-                                            value="<?=$fullName?>">
+                                            value="<?= $fullName ?>">
                                     </div>
 
                                     <div class="col-md-6">
                                         <label class="small mb-1" for="inputLastName">Phone Number</label>
                                         <input class="form-control" id="inputLastName" name="phone_number" type="number"
-                                            value="<?=$phoneNumber?>">
+                                            value="<?= $phoneNumber ?>">
                                     </div>
                                 </div>
 
@@ -142,7 +123,7 @@ if (isset($_SESSION['message'])) {
                                 <div class="mb-3">
                                     <label class="small mb-1" for="inputEmailAddress">Email address</label>
                                     <input class="form-control" id="inputEmailAddress" name="email" type="email"
-                                        value="<?=$email?>">
+                                        value="<?= $email ?>">
                                 </div>
 
 
@@ -150,17 +131,17 @@ if (isset($_SESSION['message'])) {
                                 <div class="col">
                                     <div class="form-check form-check-inline mt-3 mb-3">
                                         <input class="form-check-input" type="radio" name="gender" id="male"
-                                            value="male" <?=($gender == 'male') ? 'checked' : '';?>>
+                                            value="male" <?= ($gender == 'male') ? 'checked' : ''; ?>>
                                         <label class="form-check-label" for="male">Male</label>
                                     </div>
                                     <div class="form-check form-check-inline">
                                         <input class="form-check-input" type="radio" name="gender" id="female"
-                                            value="female" <?=($gender == 'female') ? 'checked' : '';?>>
+                                            value="female" <?= ($gender == 'female') ? 'checked' : ''; ?>>
                                         <label class="form-check-label" for="female">Female</label>
                                     </div>
                                     <div class="form-check form-check-inline">
                                         <input class="form-check-input" type="radio" name="gender" id="Transgender"
-                                            value="Transgender" <?=($gender == 'Transgender') ? 'checked' : '';?>>
+                                            value="Transgender" <?= ($gender == 'Transgender') ? 'checked' : ''; ?>>
                                         <label class="form-check-label" for="Transgender">Transgender</label>
                                     </div>
                                 </div>
@@ -179,7 +160,7 @@ if (isset($_SESSION['message'])) {
             <!-- End of Main Content -->
 
             <!-- Footer -->
-            <?php include 'include/footer.php';?>
+            <?php include 'include/footer.php'; ?>
             <!-- End of Footer -->
 
             <script src='js/custom_scripts/profile.js'></script>
@@ -187,7 +168,7 @@ if (isset($_SESSION['message'])) {
     </div>
     <?php
 
-?>
+    ?>
 </body>
 
 </html>

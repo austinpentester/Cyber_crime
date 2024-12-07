@@ -4,32 +4,12 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 include 'conn/conn.php';
-include_once 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 include_once 'function.php';
 include_once './helperFunction/Helper.php';
 
-// Verifying session
-if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
+superAdminAccess();
 
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
-
-// Start session
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['Register'])) {

@@ -1,30 +1,10 @@
 <?php
 include 'function.php';
-include 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 include_once './helperFunction/Helper.php';
 include 'conn/conn.php';
 session_start();
-
-// Verifying session
-if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'super_admin'])) {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
-
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
+authAccess(['user', 'admin', 'super_admin']);
 ?>
 
 <?php include 'include/head.php'; ?>
@@ -42,10 +22,6 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'sup
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
                     </div>
-
-
-                    <!-- Content Row -->
-
 
                 </div>
                 <!-- /.container-fluid -->

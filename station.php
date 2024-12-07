@@ -1,9 +1,10 @@
 <?php
 include_once 'function.php';
 include 'conn/conn.php';
-include_once 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 include_once './helperFunction/Helper.php';
 session_start();
+superAdminAccess();
 
 if (isset($_POST['value'])) {
     $value = $_POST['value'];
@@ -21,26 +22,7 @@ if (isset($_POST['value'])) {
     exit;
 }
 
-// Verifying session
-if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
 
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add'])) {
     $data = [
