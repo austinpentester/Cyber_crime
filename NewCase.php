@@ -2,28 +2,11 @@
 
 include 'conn/conn.php';
 include_once 'function.php';
-include_once 'fun.php';
+include_once './helperFunction/SessionHelper.php';
+
+userAccess();
 
 session_start();
-if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
-
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
 
 $current_user = isset($_COOKIE['user']) ? $_COOKIE['user'] : null;
 $current_district = isset($_COOKIE['district']) ? $_COOKIE['district'] : null;

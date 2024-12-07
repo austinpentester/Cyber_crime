@@ -1,6 +1,6 @@
 <?php
 include 'function.php';
-include 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 include_once './helperFunction/Helper.php';
 include 'conn/conn.php';
 session_start();

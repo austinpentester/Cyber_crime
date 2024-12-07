@@ -16,17 +16,17 @@
                 $sno = 1;
                 foreach ($accountNumbers as $key => $acc) {
                 ?>
-                    <tr>
-                        <td><?= $sno++ ?></td>
-                        <td><?= $key ?></td>
-                        <td>
-                            <?php
+                <tr>
+                    <td><?= $sno++ ?></td>
+                    <td><?= $key ?></td>
+                    <td>
+                        <?php
                             foreach ($acc as $id) {
-                                echo '<a target="_blank" href="view.php?recordId=' . $id . '">' . $id . '</a> ';
+                                echo '<a target="_blank" href="./Pages/Export/view.php?recordId=' . $id . '">' . $id . '</a> ';
                             }
                             ?>
-                        </td>
-                    </tr>
+                    </td>
+                </tr>
                 <?php
                 }
                 ?>

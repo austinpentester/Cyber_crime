@@ -22,7 +22,7 @@
                         <td>
                             <?php
                             foreach ($sms as $id) {
-                                echo '<a target="_blank" href="view.php?recordId=' . $id . '">' . $id . '</a> ';
+                                echo '<a target="_blank" href="./Pages/Export/view.php?recordId=' . $id . '">' . $id . '</a> ';
                             }
                             ?>
                         </td>

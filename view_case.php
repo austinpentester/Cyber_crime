@@ -3,7 +3,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 include 'function.php';
-include 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 include_once './helperFunction/Helper.php';
 include_once './functions/ViewcaseFunction.php';
 include_once './functions/Request.php';

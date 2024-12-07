@@ -1,5 +1,6 @@
 <?php
-include_once 'function.php';
+include_once '../../function.php';
+
 $recordId = isset($_GET['recordId']) ? $_GET['recordId'] : null;
 
 $recordDetails = selectWhere('record', ['id' => $recordId]);
