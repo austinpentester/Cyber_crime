@@ -65,13 +65,6 @@ if (isset($_COOKIE['role'])) {
             <span>Bulk Search</span>
         </a>
     </li>
-
-    <li class="nav-item">
-        <a class="nav-link" href="RequestingPortal.php">
-            <i class="fas fa-fw fa-paper-plane"></i> <!-- Similar icon -->
-            <span>Requesting Portal</span>
-        </a>
-    </li>
     <!-- admin menus only  -->
     <?php if ($role === 'admin') { ?>
         <li class="nav-item">
@@ -123,10 +116,6 @@ if (isset($_COOKIE['role'])) {
         </li>
     <?php } ?>
 
-    <li class="nav-item">
-        <a class="nav-link" href="Report.php"><i class="fas fa-fw fa-user-plus"></i> <span>Report</span>
-        </a>
-    </li>
 
     <!-- Divider -->
     <hr class="sidebar-divider d-none d-md-block">

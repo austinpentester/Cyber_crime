@@ -60,8 +60,6 @@ if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
     <a class="scroll-to-top rounded" href="#page-top">
         <i class="fas fa-angle-up"></i>
     </a>
-
-    <script src="js/custom_scripts/aprove.js"></script>
 </body>
 
 </html>

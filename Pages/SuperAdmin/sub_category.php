@@ -29,7 +29,7 @@
             </form>
         </div>
         <div class="col-md-6">
-            <table class="table table-bordered">
+            <table id="sub-category-table" class="table table-bordered">
                 <thead>
                     <tr>
                         <th scope="col">#</th>

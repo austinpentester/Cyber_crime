@@ -81,3 +81,5 @@ function findMatchesBySlug($slug, $conn)
 
     return $matchedRecords;
 }
+
+function restrictAccess() {}
