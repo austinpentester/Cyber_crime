@@ -9,25 +9,7 @@ include_once './functions/ViewcaseFunction.php';
 include_once './functions/Request.php';
 session_start();
 
-if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'super_admin'])) {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
-
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
+authAccess(['user', 'admin', 'super_admin']);
 
 $recordId = isset($_GET['record_id'])  ? $_GET['record_id'] : '';
 $district = $_COOKIE['district'];

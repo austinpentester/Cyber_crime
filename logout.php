@@ -1,14 +1,10 @@
 <?php
 
 include_once './helperFunction/SessionHelper.php';
-// it's used to delte all session value
 session_start();
 $_SESSION = array();
 session_destroy();
 
-
-
-// Clear user cookies
 if (isset($_COOKIE)) {
     $user = $_COOKIE['user'];
     $token = $_COOKIE['token'];
@@ -30,6 +26,10 @@ if (isset($_COOKIE)) {
             header('Location: Super_Admin_login.php');
             exit();
         }
+    }
+    foreach ($_COOKIE as $key => $value) {
+        setcookie($key, '', time() - 3600, '/');
+        unset($_COOKIE[$key]);
     }
     header('Location: login.php');
     exit();

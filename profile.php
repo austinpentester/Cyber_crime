@@ -7,26 +7,7 @@ include_once './helperFunction/SessionHelper.php';
 
 session_start();
 
-/// verfing session
-if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
-
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
+userAccess();
 
 $current_user = $_SESSION['user_id'];
 

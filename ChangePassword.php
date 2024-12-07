@@ -1,29 +1,10 @@
 <?php
 session_start();
-include 'conn/conn.php'; // Include your database connection file
+include 'conn/conn.php';
 include_once './helperFunction/Helper.php';
 include_once './helperFunction/SessionHelper.php';
-// Verifying session
-if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin'])) {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
 
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
-
+authAccess(['user', 'admin']);
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Get form inputs
     $current_user = $_COOKIE['user'];
