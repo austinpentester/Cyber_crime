@@ -7,18 +7,28 @@ include_once './helperFunction/SessionHelper.php';
 include_once './helperFunction/Helper.php';
 include_once './functions/ViewcaseFunction.php';
 include_once './functions/Request.php';
+include_once './const/AppConst.php';
 session_start();
 
-authAccess(['user', 'admin', 'super_admin']);
+if (!isset($_GET['public_key'])) {
+    authAccess(['user', 'admin', 'super_admin']);
+}
+if (isset($_GET['public_key'])) {
+    $recordId = isset($_GET['record_id'])  ? base64_decode($_GET['record_id']) : '';
+} else {
+    $recordId = isset($_GET['record_id'])  ? $_GET['record_id'] : '';
+}
 
-$recordId = isset($_GET['record_id'])  ? $_GET['record_id'] : '';
+
 $district = $_COOKIE['district'];
 $victimDetails = selectWhere('victim_info', ['record_id' => $recordId]) ?? null;
 $subDivisions = selectWhere('sub_division', ['district' => $district]);
-$Current_user = $_COOKIE['user'];
+$Current_user = isset($_COOKIE['user']) ? $_COOKIE['user'] : '';
 $recordDetails = selectWhere('record', ['id' => $recordId]);
 $victimBank = selectWhere('victim_bank', ['record_id' => $recordId]);
 $socialapps = selectAll('add_application');
+$publicKey = selectWhere('public_access', ['record_id' => $recordId, 'status' => 0]);
+$publicLink = $publicKey ? Base_URL . "view_case.php?record_id=" . base64_encode($recordId) . '&public_key=' . $publicKey[0]['token']  : "";
 
 if (isset($_POST['key_info'])) {
     $keyType = $_POST['key_type'];
@@ -239,7 +249,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                         <div class="card shadow mb-4">
                             <div class="card-header py-3">
                                 <?php
-                                if ($recordDetails[0]['case_type'] == 'fir') {
+                                if (isset($recordDetails) && $recordDetails[0]['case_type'] == 'fir') {
                                 ?>
                                     <h6 class="m-0 font-weight-bold text-primary">FIR NO : <?= $recordDetails[0]['case_no'] ?>
                                     </h6>
@@ -405,92 +415,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
         <i class="fas fa-angle-up"></i>
     </a>
 
-
-
-    <script>
-        // Get the modal
-        var modal = document.getElementById("myModal");
-
-        // Get the modal image and caption
-        var modalImg = document.getElementById("img01");
-        var captionText = document.getElementById("caption");
-
-        // Get all elements with the class 'myImg'
-        var images = document.getElementsByClassName("myImg");
-
-        // Loop through all images and add a click event
-        for (var i = 0; i < images.length; i++) {
-            images[i].onclick = function() {
-                modal.style.display = "block";
-                modalImg.src = this.src;
-                captionText.innerHTML = this.alt;
-            }
-        }
-
-        // // Get the <span> element that closes the modal
-        var span = document.getElementsByClassName("close")[0];
-
-        // When the user clicks on <span> (x), close the modal
-        span.onclick = function() {
-            modal.style.display = "none";
-        }
-
-
-
-        // this function is use to grap a cooki from browswer
-        function getCookie(name) {
-            let value = `; ${document.cookie}`;
-            let parts = value.split(`; ${name}=`);
-            if (parts.length === 2) return parts.pop().split(';').shift();
-        }
-
-
-        $(document).ready(function() {
-            // this function is use to check user role
-            let role = getCookie('role');
-            console.log(role);
-            if (role == 'admin' || role == 'super_admin') {
-                $(':input').prop('disabled', true);
-            }
-        });
-
-
-        $(document).ready(function() {
-            $('#subDivision').change(function() {
-                var selectedValue = $(this).val();
-                console.log(selectedValue);
-                $.ajax({
-                    url: 'register.php',
-                    type: 'POST',
-                    data: {
-                        value: selectedValue
-                    },
-                    success: function(response) {
-                        try {
-                            var data = JSON.parse(response);
-                            var options = '<option value="">Select Station Limit</option>';
-                            for (var i = 0; i < data.length; i++) {
-                                options += '<option value="' + data[i] + '">' + data[i] +
-                                    '</option>';
-                            }
-                            $('#stationLimit').html(options);
-                        } catch (e) {
-                            console.error('Parsing error:', e);
-                            console.error('Response:', response);
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.log('Error:', error);
-                    }
-                });
-            });
-
-
-
-        });
-    </script>
-
-    <script src="js/custom_scripts/view_case.js"></script>
 </body>
 
 </html>

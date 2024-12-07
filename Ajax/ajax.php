@@ -1,0 +1,29 @@
+<?php
+
+
+include_once '../function.php';
+
+if (isset($_POST['request_type']) && $_POST['request_type'] == 'create-url') {
+    $recordId = $_POST['record_id'];
+    $token = base64_encode(rand(100000, 999999));
+    $expiry = date('Y-m-d H:i:s', strtotime('+1 day', strtotime(date('Y-m-d H:i:s'))));
+    if (updateData('public_access', ['status' => 1], ['record_id' => $recordId])) {
+        $createURL = [
+            'record_id' => $recordId,
+            'token' => $token,
+            'expiry' => $expiry,
+        ];
+
+        if (insertData('public_access', $createURL)) {
+            echo json_encode([
+                'status' => 'success',
+                'data' => $token,
+            ]);
+        }
+    } else {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Error .',
+        ]);
+    }
+}
