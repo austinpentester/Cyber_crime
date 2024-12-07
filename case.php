@@ -1,343 +1,417 @@
 <?php
+require 'vendor/autoload.php';
+
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+
 include 'conn/conn.php';
-include 'function.php';
-include 'fun.php';
+include_once './helperFunction/SessionHelper.php';
+include_once 'function.php';
+include_once './helperFunction/Helper.php';
 
-/// verfing session
-// Verifying session
-if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'super_admin'])) {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
+authAccess(['user', 'admin', 'super_admin']);
+$limit = 5;
+$page = isset($_GET['page']) ? $_GET['page'] : 1;
+$offset = ($page - 1) * $limit;
 
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
+$search = isset($_GET['search']) ? $_GET['search'] : '';
+$search = rtrim($search);
+$district = isset($_COOKIE['district']) ? $_COOKIE['district'] : null;
+
+if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
+    $condition = "user_id =" . $_COOKIE['user'];
+} else if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'admin') {
+    $condition = "district =" . $_COOKIE['district'];
 } else {
-    header('Location: logout.php');
-    exit();
+    $condition = "1=1";
 }
 
-session_start();
+// Capture filter values
+$case = (isset($_GET['case']) ? $_GET['case'] : '');
+$age_from = isset($_GET['age_from']) ? $_GET['age_from'] : '';
+$age_to = isset($_GET['age_to']) ? $_GET['age_to'] : '';
+$gender = isset($_GET['gender']) ? $_GET['gender'] : '';
+$start_date = isset($_GET['start_date']) ? $_GET['start_date'] : '';
+$end_date = isset($_GET['end_date']) ? $_GET['end_date'] : '';
+$complint_type = isset($_GET['complint_type']) ? $_GET['complint_type'] : '';
+$sub_category = isset($_GET['sub_Category']) ? $_GET['sub_Category'] : '';
+$action_taken = isset($_GET['actionTaken']) ? $_GET['actionTaken'] : '';
 
-if (isset($_GET['deleteFIR']) && $_COOKIE['role'] == 'user') {
-    $id = $_GET['deleteFIR'];
-    $sql = "DELETE FROM fir WHERE id='$id'";
-    delete_crimeData('acc_numbers', 'FIR', $id);
-    delete_crimeData('sms', 'FIR', $id);
-    delete_crimeData('upi', 'FIR', $id);
-    delete_crimeData('social_media', 'FIR', $id);
-    delete_crimeData('numbers', 'FIR', $id);
-    delete_crimeData('email', 'FIR', $id);
-    delete_crimeData('domin', 'FIR', $id);
-    delete_crimeData('imei', 'FIR', $id);
-    if ($conn->query($sql) === true) {
-        $_SESSION['message'] = 'FIR Deleted Successfully';
-    } else {
-        $_SESSION['message'] = 'Error deleting FIR: ' . $conn->error;
+// Build the search and filter query dynamically
+$search_query = "WHERE $condition AND is_active=1 ";
+if (!empty($search)) {
+    $search_query .= " AND (case_no LIKE '%$search%' OR ncrp_no LIKE '%$search%' OR complint_type LIKE '%$search%' OR gist_of_case LIKE '%$search%')";
+}
+
+if (!empty($case)) {
+    $search_query .= " AND case_type = '$case'";
+}
+if (!empty($age_from)) {
+    $search_query .= " AND age >= $age_from";
+}
+if (!empty($age_to)) {
+    $search_query .= " AND age <= $age_to";
+}
+if (!empty($gender)) {
+    $search_query .= " AND gender = '$gender'";
+}
+if (!empty($start_date)) {
+    $search_query .= " AND DIR >= '$start_date'";
+}
+if (!empty($end_date)) {
+    $search_query .= " AND dir <= '$end_date'";
+}
+if (!empty($complint_type)) {
+    $search_query .= " AND complint_type = '$complint_type'";
+}
+if (!empty($sub_category)) {
+    $search_query .= " AND sub_type = '$sub_category'";
+}
+if (!empty($action_taken)) {
+    $search_query .= " AND action_taken = '$action_taken'";
+}
+
+if (isset($_POST['export'])) {
+    $query = "SELECT * FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query";
+    $result = $conn->query($query);
+    $rows = $result->fetch_all(MYSQLI_ASSOC);
+    $data = [];
+    $sno = 0;
+    foreach ($rows as $key => $value) {
+        $data[] = [
+            's.No' => $sno + 1,
+            'case_type' => $value['case_type'],
+            'case_no' =>   $value['case_no'],
+            'ncrp_no' => $value['ncrp_no'],
+            'money_lost' => $value['money_lost'],
+            'complint_type' => $value['complint_type'],
+            'sub_type' => $value['sub_type'],
+            'date_of_Occurance' => $value['date_of_Occurance'],
+            'dir' => $value['dir'],
+            'gist_of_case' => $value['gist_of_case'],
+        ];
+        $sno++;
     }
-    header("Location: " . $_SERVER['HTTP_REFERER']);
-    exit();
-} elseif (isset($_GET['deleteFIR'])) {
-    $_SESSION['message'] = 'The user only has permission to delete a case';
-    header("Location: " . $_SERVER['HTTP_REFERER']);
-    exit();
-}
 
-if (isset($_GET['deleteCSR']) && $_COOKIE['role'] == 'user') {
-    $id = $_GET['deleteCSR'];
-    $sql = "DELETE FROM csr WHERE id='$id'";
-    delete_crimeData('acc_numbers', 'CSR', $id);
-    delete_crimeData('sms', 'CSR', $id);
-    delete_crimeData('upi', 'CSR', $id);
-    delete_crimeData('social_media', 'CSR', $id);
-    delete_crimeData('numbers', 'CSR', $id);
-    delete_crimeData('email', 'CSR', $id);
-    delete_crimeData('domin', 'CSR', $id);
-    delete_crimeData('imei', 'CSR', $id);
-    if ($conn->query($sql) === true) {
-        $_SESSION['message'] = 'CSR Deleted Successfully';
-    } else {
-        $_SESSION['message'] = 'Error deleting CSR: ' . $conn->error;
+    $spreadsheet = new Spreadsheet();
+    $sheet = $spreadsheet->getActiveSheet();
+
+    $sheet->setTitle('Report');
+    $header = ['S.NO', 'Case Type', 'Case No', 'NCRP NO', 'Money Lost', 'Complaint Type', 'Sub Category', 'Date Of Occurrence', 'DIR', 'Gist Of Case'];
+    $sheet->fromArray($header, NULL, 'A1');
+    $headerStyle = [
+        'font' => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']],
+        'fill' => ['fillType' => 'solid', 'startColor' => ['rgb' => '4CAF50']],
+        'alignment' => ['horizontal' => 'center']
+    ];
+    $sheet->getStyle('A1:J1')->applyFromArray($headerStyle);
+    $sheet->fromArray($data, NULL, 'A2');
+    foreach (range('A', 'J') as $columnID) {
+        $sheet->getColumnDimension($columnID)->setAutoSize(true);
     }
-    header("Location: " . $_SERVER['HTTP_REFERER']);
-    exit();
-} elseif (isset($_GET['deleteCSR'])) {
-    $_SESSION['message'] = 'The user only has permission to delete a case';
-    header("Location: " . $_SERVER['HTTP_REFERER']);
-    exit();
+    $reportName = 'Report';
+    $currentDate = date('Y-m-d');
+    header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    header('Content-Disposition: attachment; filename="' . $reportName . '_' . $currentDate . '.xlsx"');
+    header('Cache-Control: max-age=0');
+    $writer = new Xlsx($spreadsheet);
+    $writer->save('php://output');
+    exit;
 }
+// Get the total count for pagination
+$count_query = "SELECT COUNT(*) AS total FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query";
+$count_result = $conn->query($count_query);
+$total_records = $count_result->fetch_assoc()['total'];
+$total_pages = ceil($total_records / $limit);
 
+// Fetch the filtered results
+$query = "SELECT * FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query LIMIT $limit OFFSET $offset";
+$result = $conn->query($query);
+
+$subCategorys = selectAll('sub_category');
+$complintTypes = selectAll('complint_type');
 ?>
-<?php include 'include/head.php';?>
-
+<?php include 'include/head.php'; ?>
 
 <body id="page-top">
-
-    <!-- Page Wrapper -->
     <div id="wrapper">
-
-        <!-- Sidebar -->
-        <?php include 'include/sidebar.php';?>
-        <!-- End of Sidebar -->
-
-        <!-- Content Wrapper -->
+        <?php include 'include/sidebar.php'; ?>
         <div id="content-wrapper" class="d-flex flex-column">
-
-            <!-- Main Content -->
             <div id="content">
-
-                <!-- Topbar -->
-                <?php include 'include/topbar.php';?>
-                <!-- End of Topbar -->
-
-                <!-- Begin Page Content -->
+                <?php include 'include/topbar.php'; ?>
                 <div class="container-fluid">
+                    <h4 class="pb-5">Your Case</h4>
 
-                    <!-- Page Heading -->
-                    <h1 class="h3 mb-2 text-gray-800 mb-3">Your Case</h1>
-                    <?php
-if (isset($_SESSION['message'])) {
-    echo '<div class="alert alert-success  text-center" role="alert">' . $_SESSION['message'] . '</div>';
-    unset($_SESSION['message']);
-}
-?>
-                    <!-- Tabs -->
-                    <ul class="nav nav-tabs" id="myTab" role="tablist">
-                        <li class="nav-item">
-                            <a class="nav-link active" id="fir-tab" data-toggle="tab" href="#fir" role="tab"
-                                aria-controls="fir" aria-selected="true">FIR</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" id="csr-tab" data-toggle="tab" href="#csr" role="tab"
-                                aria-controls="csr" aria-selected="false">CSR</a>
-                        </li>
-                    </ul>
-                    <div class="tab-content" id="myTabContent">
-                        <div class="tab-pane fade show active" id="fir" role="tabpanel" aria-labelledby="fir-tab">
-                            <!-- FIR Table -->
-                            <div class="card shadow mb-4">
-                                <div class="card-header py-3">
-                                    <h6 class="m-0 font-weight-bold text-primary">FIR Cases</h6>
-                                </div>
-                                <div class="card-body">
-                                    <div class="table-responsive">
-                                        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
-                                            <thead>
-                                                <tr>
-                                                    <th>S.NO</th>
-                                                    <th>FIR NO</th>
-                                                    <th>Date Of Occurrence</th>
-                                                    <th>Date Of Report</th>
-                                                    <th>Complaint Type</th>
-                                                    <th>Sub Type</th>
-                                                    <th>Money lost</th>
-                                                    <th>Action</th>
-                                                </tr>
-                                            </thead>
-
-                                            <tbody>
-                                                <?php
-$current_user = $_COOKIE['user'];
-
-if ($_COOKIE['role'] === 'user') {
-    $sql = "SELECT * FROM fir WHERE `investigator`='$current_user'";
-} else if ($_COOKIE['role'] === 'admin') {
-    $district = $_COOKIE['district'];
-    $sql = "SELECT * FROM fir WHERE `district`='$district'";
-} else if ($_COOKIE['role'] === 'super_admin') {
-    $district = $_COOKIE['district'];
-    $sql = "SELECT * FROM fir";
-}
-// Fetch FIR records from the database
-
-$result = $conn->query($sql);
-
-// Check if any records were returned
-if ($result->num_rows > 0) {
-    // Output data of each row
-    $id = 1;
-    while ($row = $result->fetch_assoc()) {
-        echo "<tr>";
-        echo "<td>" . $id . "</td>";
-        echo "<td>" . $row["fir_no"] . "</td>";
-        echo "<td>" . $row["date_of_Occurance"] . "</td>";
-        echo "<td>" . $row["DIR"] . "</td>";
-        echo "<td>" . $row["complint_type"] . "</td>";
-        echo "<td>" . $row["case_type"] . "</td>";
-        echo "<td>" . $row["money_lost"] . "</td>";
-
-        echo '<td><a href="view_case.php?id=' . $row["id"] . '&case=FIR&FOC_no=' . $row["fir_no"] . '" class="btn btn-success btn-sm">
-                                                        <i class="fas fa-folder-open"></i> View
-                                                        </a>
-
-                                                        <a href="case.php?deleteFIR=' . $row['id'] . '" class="btn btn-danger btn-sm">
-                                                                    <i class="fas fa-trash"></i> Delete
-                                                                </a>
-                                                        </td>';
-        echo "</tr>";
-        $id++;
-    }
-} else {
-    echo "<tr><td colspan='6'>No records found</td></tr>";
-}
-?>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
+                    <div class="bg-light">
+                        <div class="content-head"
+                            style="display:flex; align-items:center; justify-content:space-between;">
+                            <div class="btn-container" style="display: flex; gap: 10px;">
+                                <button class="btn-sm btn-primary" style="border:none;" id="filter">
+                                    <i class="fa-solid fa-arrow-up-wide-short"></i> Filters
+                                </button>
+                                <form method="post" action="">
+                                    <button name="export" type="submit" class="btn-sm btn-info" style="border:none;">
+                                        <i class="fa-solid fa-file-export"></i> Export
+                                    </button>
+                                </form>
                             </div>
+                            <form method="GET">
+                                <div class="search-box d-flex">
+                                    <input type="search" name="search" class="search form-control"
+                                        style="height:35px;width:250px; padding:4px 10px;"
+                                        value="<?= htmlspecialchars($search) ?>" placeholder="Search...">
+                                    <button type="submit" class="btn-sm btn-success px-4" style="border:none;"><i
+                                            class="fa-solid fa-magnifying-glass"></i></button>
+                                </div>
+
+
                         </div>
-                        <div class="tab-pane fade" id="csr" role="tabpanel" aria-labelledby="csr-tab">
-                            <!-- CSR Table -->
-                            <div class="card shadow mb-4">
-                                <div class="card-header py-3">
-                                    <h6 class="m-0 font-weight-bold text-primary">CSR Cases</h6>
-                                </div>
-                                <div class="card-body">
-                                    <div class="table-responsive">
-                                        <table class="table table-bordered" id="dataTable2" width="100%"
-                                            cellspacing="0">
-                                            <thead>
-                                                <tr>
-                                                    <th>S.NO</th>
-                                                    <th>CSR NO</th>
-                                                    <th>Date Of Occurrence</th>
-                                                    <th>Date Of Report</th>
-                                                    <th>Complaint Type</th>
-                                                    <th>Sub Type</th>
-                                                    <th>Money lost</th>
-                                                    <th>Action</th>
-                                                </tr>
-                                            </thead>
+                        <div class="card mt-4">
+                            <div class="card-body">
+                                <table class="table table-striped table-light">
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Case Type</th>
+                                        <th>Case No</th>
+                                        <th>NCRP NO</th>
+                                        <th>Money Lost</th>
+                                        <th>Complaint Type</th>
+                                        <th>Sub Category</th>
+                                        <th>Date Of Occurance</th>
+                                        <th>DIR</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
 
-                                            <tbody>
-                                                <?php
-include 'conn/conn.php';
-// Fetch FIR records from the database
-$current_user = $_COOKIE['user'];
+                                    </tr>
+                                    <?php if ($result->num_rows > 0): ?>
+                                        <?php $sno = $offset + 1; ?>
+                                        <?php while ($row = $result->fetch_assoc()): ?>
+                                            <tr>
+                                                <td><?= $sno++; ?></td>
+                                                <td><?= strtoupper(htmlspecialchars($row['case_type'])); ?></td>
+                                                <td><a target="_blank"
+                                                        href="./Pages/Export/view.php?recordId=<?= $row['record_id'] ?>"><?= htmlspecialchars($row['case_no']); ?></a>
+                                                </td>
+                                                <td><?= htmlspecialchars($row['ncrp_no']); ?></td>
+                                                <td><?= htmlspecialchars($row['money_lost']); ?></td>
+                                                <td><?= idTOValue($conn, 'name', 'complint_type', 'id', $row['complint_type']) ?>
+                                                </td>
+                                                <td><?= idTOValue($conn, 'sub_Category', 'sub_category', 'id', $row['sub_type']) ?>
+                                                </td>
+                                                <td><?= htmlspecialchars($row['date_of_Occurance']); ?></td>
+                                                <td><?= htmlspecialchars($row['dir']); ?></td>
+                                                <td>
+                                                    <?php if ($row['money_lost'] != 'Closed'): ?>
+                                                        <span class="badge badge-success">Active</span>
+                                                    <?php else: ?>
+                                                        <span class="badge badge-danger">Closed</span>
+                                                    <?php endif; ?>
+                                                </td>
+                                                <td>
+                                                    <a href="view_case.php?page=request&record_id=<?= $row['id']; ?>"
+                                                        class="text-primary" title="Open">
+                                                        <i class="bi  bi-envelope"></i>
+                                                    </a>
+                                                    <a href="view_case.php?record_id=<?= $row['id']; ?>" class="text-primary"
+                                                        title="Open">
+                                                        <i class="bi bi-folder"></i>
+                                                    </a>
+                                                    <a href="./functions/caseFunction.php?delete_case=<?= $row['id'] ?>"
+                                                        class="text-danger case-delete-button" title="Delete"
+                                                        onclick="return confirm('Are you sure you want to delete this item?');">
+                                                        <i class="bi bi-trash"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        <?php endwhile; ?>
+                                    <?php else: ?>
+                                        <tr>
+                                            <td colspan="7">No records found.</td>
+                                        </tr>
+                                    <?php endif; ?>
+                                </table>
+                                <nav aria-label="Page navigation example">
+                                    <ul class="pagination">
+                                        <li class="page-item <?= ($page <= 1) ? 'disabled' : '' ?>">
+                                            <a class="page-link"
+                                                href="?page=<?= $page - 1 ?>&search=<?= urlencode($search) ?>&case=<?= urlencode($case) ?>&age_from=<?= urlencode($age_from) ?>&age_to=<?= urlencode($age_to) ?>&gender=<?= urlencode($gender) ?>&start_date=<?= urlencode($start_date) ?>&end_date=<?= urlencode($end_date) ?>&complint_type=<?= urlencode($complint_type) ?>&sub_Category=<?= urlencode($sub_category) ?>&actionTaken=<?= urlencode($action_taken) ?>">Previous</a>
+                                        </li>
+                                        <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                                            <li class="page-item <?= ($i == $page) ? 'active' : '' ?>">
+                                                <a class="page-link"
+                                                    href="?page=<?= $i ?>&search=<?= urlencode($search) ?>&case=<?= urlencode($case) ?>&age_from=<?= urlencode($age_from) ?>&age_to=<?= urlencode($age_to) ?>&gender=<?= urlencode($gender) ?>&start_date=<?= urlencode($start_date) ?>&end_date=<?= urlencode($end_date) ?>&complint_type=<?= urlencode($complint_type) ?>&sub_Category=<?= urlencode($sub_category) ?>&actionTaken=<?= urlencode($action_taken) ?>"><?= $i ?></a>
+                                            </li>
+                                        <?php endfor; ?>
+                                        <li class="page-item <?= ($page >= $total_pages) ? 'disabled' : '' ?>">
+                                            <a class="page-link"
+                                                href="?page=<?= $page + 1 ?>&search=<?= urlencode($search) ?>&case=<?= urlencode($case) ?>&age_from=<?= urlencode($age_from) ?>&age_to=<?= urlencode($age_to) ?>&gender=<?= urlencode($gender) ?>&start_date=<?= urlencode($start_date) ?>&end_date=<?= urlencode($end_date) ?>&complint_type=<?= urlencode($complint_type) ?>&sub_Category=<?= urlencode($sub_category) ?>&actionTaken=<?= urlencode($action_taken) ?>">Next</a>
+                                        </li>
+                                    </ul>
+                                </nav>
 
-if ($_COOKIE['role'] === 'user') {
-    $sql = "SELECT * FROM csr WHERE `investigator`='$current_user'";
-} else if ($_COOKIE['role'] === 'admin') {
-    $district = $_COOKIE['district'];
-    $sql = "SELECT * FROM csr WHERE `district`='$district'";
-} else if ($_COOKIE['role'] === 'super_admin') {
-    $district = $_COOKIE['district'];
-    $sql = "SELECT * FROM csr";
-}
-$result = $conn->query($sql);
-
-// Check if any records were returned
-if ($result->num_rows > 0) {
-    // Output data of each row
-    $id = 1;
-    while ($row = $result->fetch_assoc()) {
-        echo "<tr>";
-        echo "<td>" . $id . "</td>";
-        echo "<td>" . $row["csr_no"] . "</td>";
-        echo "<td>" . $row["date_of_Occurance"] . "</td>";
-        echo "<td>" . $row["DIR"] . "</td>";
-        echo "<td>" . $row["complint_type"] . "</td>";
-        echo "<td>" . $row["case_type"] . "</td>";
-        echo "<td>" . $row["money_lost"] . "</td>";
-
-        echo '<td><a href="view_case.php?id=' . $row["id"] . '&case=CSR&FOC_no=' . $row["csr_no"] . '" class="btn btn-success btn-sm">
-                                                        <i class="fas fa-folder-open"></i> Open
-                                                        </a>
-
-                                                        <a href="case.php?deleteCSR=' . $row['id'] . '" class="btn btn-danger btn-sm">
-                                                                    <i class="fas fa-trash"></i> Delete
-                                                                </a>
-                                                        </td>';
-        echo "</tr>";
-        $id++;
-    }
-} else {
-    echo "<tr><td colspan='6'>No records found</td></tr>";
-}
-?>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+            <?php include 'include/footer.php'; ?>
+        </div>
+    </div>
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <div class="filter-win" id="filter-win">
+        <div class="filter-container bg-light">
+            <h4><i class="fa-solid fa-arrow-up-wide-short mr-1"></i>Filters</h4>
+            <div class="row mt-4">
+                <div class="col-4">
+                    <label for="" class="form-label">Case Type</label>
+                    <br>
+                    <select name="case" id="" class="form-select">
+                        <option selected value="">All</option>
+                        <option value="fir"
+                            <?php echo (isset($_GET['case']) && $_GET['case'] == 'fir') ? 'selected' : ''; ?>>FIR
+                        </option>
+                        <option value="csr"
+                            <?php echo (isset($_GET['case']) && $_GET['case'] == 'csr') ? 'selected' : ''; ?>>CSR
+                        </option>
+                    </select>
+                </div>
+
+
+                <div class="col-4">
+                    <label for="" class="form-label">Age Form</label>
+                    <br>
+                    <input value="<?php echo isset($_GET['age_from']) ?  $_GET['age_from'] : '' ?>" type="number"
+                        name="age_from" class="form-control">
+                </div>
+
+                <div class="col-4">
+                    <label for="" class="form-label">Age To</label>
+                    <br>
+                    <input value="<?php echo isset($_GET['age_to']) ?  $_GET['age_to'] : '' ?>" name="age_to"
+                        type="number" class="form-control">
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-4">
+                    <label for="" class="form-label">Gender</label>
+                    <br>
+                    <select name="gender" id="" class="form-select">
+                        <option
+                            value="<?php echo isset($_GET['gender']) && !empty($_GET['gender']) ? $_GET['gender'] : ''; ?>">
+                            <?php echo isset($_GET['gender']) && !empty($_GET['gender']) ? $_GET['gender'] : 'ALL'; ?>
+                        </option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="col-4">
+                    <label for="" class="form-label">Start Date</label>
+                    <br>
+                    <input value="<?php echo isset($_GET['start_date']) ?  $_GET['start_date'] : '' ?>" type="date"
+                        name="start_date" id="" class="form-date">
+                </div>
+
+                <div class="col-4">
+                    <label for="" class="form-label">End Date</label>
+                    <br>
+                    <input value="<?php echo isset($_GET['end_date']) ?  $_GET['end_date'] : '' ?>" type="date"
+                        name="end_date" id="" class="form-date">
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-4">
+                    <label for="" class="form-label">Complaint Type</label>
+                    <br>
+                    <select name="complint_type" id="" class="form-select">
+                        <option value="<?php echo isset($_GET['complint_type']) ? $_GET['complint_type'] : ''; ?>">
+                            <?php echo isset($_GET['complint_type']) && !empty($_GET['complint_type']) ? idTOValue($conn, 'name', 'complint_type', 'id', $_GET['complint_type']) : 'ALL'; ?>
+                        </option>
+                        <?php foreach ($complintTypes as $complintType) { ?>
+                            <option value="<?= $complintType['id'] ?>">
+                                <?= htmlspecialchars($complintType['name']) ?>
+                            </option>
+                        <?php } ?>
+                    </select>
+                </div>
+
+                <div class="col-4">
+                    <label for="" class="form-label">Sub Catagory</label>
+                    <br>
+                    <select name="sub_Category" id="" class="form-select">
+                        <option
+                            value="<?php echo isset($_GET['sub_Category']) && !empty($_GET['sub_Category']) ? $_GET['sub_Category'] : ''; ?>">
+                            <?php
+                            echo isset($_GET['sub_Category']) && !empty($_GET['sub_Category'])
+                                ? idTOValue($conn, 'sub_category', 'sub_category', 'id', $_GET['sub_Category'])
+                                : 'ALL';
+                            ?>
+                        </option>
+                        <?php
+                        if (!empty($subCategorys)) {
+                            foreach ($subCategorys as $subCategory) {
+                        ?>
+                                <option value="<?php echo $subCategory['id'] ?>">
+                                    <?php echo $subCategory['sub_Category'] ?>
+                                </option>
+                        <?php
+                            }
+                        } else {
+                            echo "<option disabled>No subcategories available</option>";
+                        }
+                        ?>
+                    </select>
 
                 </div>
-                <!-- /.container-fluid -->
+                <div class="col-4">
+                    <label for="" class="form-label">Action Taken</label>
+                    <br>
+                    <select name="actionTaken" id="" class="form-select">
+                        <option value=""> All </option>
+                        <option value="under_investigation"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'under_investigation') ? 'selected' : ''; ?>>
+                            Under Investigation</option>
+                        <option value="completed"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'completed') ? 'selected' : ''; ?>>
+                            Completed</option>
+                        <option value="yet_to_be_arrested"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'yet_to_be_arrested') ? 'selected' : ''; ?>>
+                            Yet to be Arrested</option>
+                        <option value="action_in_process"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'action_in_process') ? 'selected' : ''; ?>>
+                            Action in Process</option>
+                        <option value="mistake_of_fact"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'mistake_of_fact') ? 'selected' : ''; ?>>
+                            Mistake of Fact</option>
+                        <option value="accused_arrested"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'accused_arrested') ? 'selected' : ''; ?>>
+                            Accused Arrested</option>
+                        <option value="unidentified"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'unidentified') ? 'selected' : ''; ?>>
+                            Unidentified</option>
+                        <option value="closed"
+                            <?php echo (isset($_GET['actionTaken']) && $_GET['actionTaken'] == 'closed') ? 'selected' : ''; ?>>
+                            Closed</option>
+                    </select>
+                </div>
 
             </div>
-            <!-- End of Main Content -->
-            <?php include 'include/footer.php';?>
 
-            <!-- End of Footer -->
-
+            <div class="btn-option mt-4">
+                <a href="./case.php" class="btn-sm btn-warning px-3 py-1 ml-2 text-decoration-none">Clear
+                    Filter</a>
+                <button class="btn-sm btn-danger px-3 py-1 ml-2" id="cancel-filter">Cancel</button>
+                <button class="btn-sm btn-primary px-3 py-1 ml-2">Apply</button>
+            </div>
+            </form>
         </div>
-        <!-- End of Content Wrapper -->
 
     </div>
-    <!-- End of Page Wrapper -->
 
-    <!-- Scroll to Top Button-->
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+</body>
 
-    <!-- DataTables -->
-    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-
-    <!-- Buttons extension -->
-    <script src="https://cdn.datatables.net/buttons/2.2.3/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.flash.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.html5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.print.min.js"></script>
-
-
-    <script>
-    $(document).ready(function() {
-        $('#dataTable').DataTable({
-            dom: 'Bfrtip',
-            lengthChange: true,
-            lengthMenu: [
-                [10, 25, 50, -1],
-                [10, 25, 50, "All"]
-            ],
-            buttons: [
-                'copy', 'csv', 'excel', 'pdf', 'print'
-            ],
-        });
-
-    });
-    $(document).ready(function() {
-        $('#dataTable2').DataTable({
-            dom: 'Bfrtip',
-            lengthChange: true,
-            lengthMenu: [
-                [10, 25, 50, -1],
-                [10, 25, 50, "All"]
-            ],
-            buttons: [
-                'copy', 'csv', 'excel', 'pdf', 'print'
-            ],
-        });
-    });
-    // JavaScript to hide the alert after 3 seconds
-    $(document).ready(function() {
-        setTimeout(function() {
-            $(".alert-success").fadeOut("slow", function() {
-                $(this).remove();
-            });
-        }, 2000); // Time in milliseconds (3000 ms = 3 seconds)
-    });
-    </script>
+</html>

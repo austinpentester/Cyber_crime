@@ -4,39 +4,25 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 include 'conn/conn.php';
-include_once 'fun.php';
+include_once './helperFunction/SessionHelper.php';
+include_once 'function.php';
+include_once './helperFunction/Helper.php';
 
-// Verifying session
-if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
+superAdminAccess();
 
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
-
-// Start session
 session_start();
-
-// Insert Opration
 
 if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['Register'])) {
     $email = $_POST['email'];
     $password = $_POST['password'];
     $district = $_POST['district'];
+    $data = [
+        'username' => $email,
+        'password' => $password,
+        'district' => $district,
+        'status' => 1,
 
+    ];
     // Check if the email and district already exist
     $check_sql = "SELECT * FROM `admin` WHERE `username` = '$email' or `district` = '$district'";
     $check_result = mysqli_query($conn, $check_sql);
@@ -44,30 +30,22 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['Register'])) {
     if (mysqli_num_rows($check_result) > 0) {
         $_SESSION['message'] = 'Email and District already exist.';
     } else {
-        $sql = "INSERT INTO `admin`(`username`, `password`, `status`, `district`) VALUES ('$email', '$password', 1, '$district')";
-        $result = mysqli_query($conn, $sql);
-        if ($result) {
+        if (insertData('admin', $data)) {
             $_SESSION['message'] = 'Admin Created successfully.';
         } else {
             $_SESSION['message'] = 'Error creating user.';
         }
+        header("Location: " . $_SERVER['PHP_SELF']);
+        exit;
     }
 }
 
-// End Insert Opration
-
-// Handle form submissions
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (isset($_POST['delete'])) {
-        $userId = $_POST['user_id'];
-        $query = "DELETE FROM `admin` WHERE `id` = $userId";
-        if (mysqli_query($conn, $query)) {
-            $_SESSION['message'] = 'Admin Delete successfully.';
-        } else {
-            $_SESSION['message'] = 'Failed to Delete user.';
-        }
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['delete'])) {
+    if (deleteWhere($_POST['user_id'], 'admin')) {
+        $_SESSION['message'] = 'Admin Delete successfully.';
+    } else {
+        $_SESSION['message'] = 'Failed to Delete user.';
     }
-
     header('Location: ' . $_SERVER['PHP_SELF']);
     exit;
 }
@@ -92,37 +70,34 @@ if ($result) {
     $_SESSION['message'] = 'Failed to fetch user data.';
 }
 
-// Fetch data from the districts
-$query = "SELECT * FROM `districts`";
-$result = $conn->query($query);
-$districts = $result->fetch_all(MYSQLI_ASSOC);
+$districts = selectAll('districts')
 ?>
 
-<?php include 'include/head.php';?>
+<?php include 'include/head.php'; ?>
 
 <body id="page-top">
     <!-- Page Wrapper -->
     <div id="wrapper">
         <!-- Sidebar -->
-        <?php include 'include/sidebar.php';?>
+        <?php include 'include/sidebar.php'; ?>
         <!-- End of Sidebar -->
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
             <!-- Main Content -->
             <div id="content">
                 <!-- Topbar -->
-                <?php include 'include/topbar.php';?>
+                <?php include 'include/topbar.php'; ?>
                 <!-- End of Topbar -->
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
                     <!-- Page Heading -->
                     <h1 class="h3 mb-2 text-gray-800 mb-3">Admin's</h1>
                     <?php
-if (isset($_SESSION['message'])) {
-    echo '<div class="alert alert-success  text-center" role="alert">' . $_SESSION['message'] . '</div>';
-    unset($_SESSION['message']);
-}
-?>
+                    if (isset($_SESSION['message'])) {
+                        echo '<div class="alert alert-success  text-center" role="alert">' . $_SESSION['message'] . '</div>';
+                        unset($_SESSION['message']);
+                    }
+                    ?>
                     <!-- Tabs -->
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item">
@@ -159,9 +134,9 @@ if (isset($_SESSION['message'])) {
                                                 <select class="form-control" id="district1" name="district" required>
                                                     <option value="">Select Your District</option>
                                                     <?php foreach ($districts as $district): ?>
-                                                    <option value="<?php echo $district['district_name']; ?>">
-                                                        <?php echo $district['district_name']; ?></option>
-                                                    <?php endforeach;?>
+                                                        <option value="<?php echo $district['id']; ?>">
+                                                            <?php echo $district['district_name']; ?></option>
+                                                    <?php endforeach; ?>
                                                 </select>
                                             </div>
                                             <div class="form-group col-md-6">
@@ -198,25 +173,25 @@ if (isset($_SESSION['message'])) {
                                             </thead>
                                             <tbody>
                                                 <?php
-$id = 1;
-foreach ($new_users as $user): ?>
-                                                <tr>
-                                                    <td><?php echo $id ?></td>
-                                                    <td><?php echo $user['username']; ?></td>
-                                                    <td><?php echo $user['district']; ?></td>
-                                                    <td><?php echo $user['password']; ?></td>
-                                                    <td>
-                                                        <form method="post" style="display:inline;">
-                                                            <input type="hidden" name="user_id"
-                                                                value="<?php echo $user['id']; ?>">
-                                                            <button type="submit" name="delete"
-                                                                class="btn btn-danger btn-sm">Delete</button>
-                                                        </form>
-                                                    </td>
-                                                </tr>
+                                                $id = 1;
+                                                foreach ($new_users as $user): ?>
+                                                    <tr>
+                                                        <td><?php echo $id ?></td>
+                                                        <td><?php echo $user['username']; ?></td>
+                                                        <td><?php echo idTOValue($conn, 'district_name', 'districts', 'id', $user['district']) ?>
+                                                        <td><?php echo $user['password']; ?></td>
+                                                        <td>
+                                                            <form method="post" style="display:inline;">
+                                                                <input type="hidden" name="user_id"
+                                                                    value="<?php echo $user['id']; ?>">
+                                                                <button type="submit" name="delete"
+                                                                    class="btn btn-danger btn-sm">Delete</button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
                                                 <?php
-$id++;
-endforeach;?>
+                                                    $id++;
+                                                endforeach; ?>
                                             </tbody>
                                         </table>
                                     </div>
@@ -228,7 +203,7 @@ endforeach;?>
                 <!-- /.container-fluid -->
             </div>
             <!-- End of Main Content -->
-            <?php include 'include/footer.php';?>
+            <?php include 'include/footer.php'; ?>
             <!-- End of Footer -->
         </div>
         <!-- End of Content Wrapper -->
@@ -240,18 +215,19 @@ endforeach;?>
     </a>
 
     <script>
-    $(document).ready(function() {
-        $('#dataTable').DataTable();
-        $('#dataTable2').DataTable();
-        // JavaScript to hide the alert after 3 seconds
-        setTimeout(function() {
-            $(".alert-success").fadeOut("slow", function() {
-                $(this).remove();
-            });
-        }, 2000); // Time in milliseconds (2000 ms = 2 seconds)
-    });
+        $(document).ready(function() {
+            $('#dataTable').DataTable();
+            $('#dataTable2').DataTable();
+            // JavaScript to hide the alert after 3 seconds
+            setTimeout(function() {
+                $(".alert-success").fadeOut("slow", function() {
+                    $(this).remove();
+                });
+            }, 2000); // Time in milliseconds (2000 ms = 2 seconds)
+        });
     </script>
 
+    <script src="js/custom_scripts/users.js"></script>
 </body>
 
 </html>

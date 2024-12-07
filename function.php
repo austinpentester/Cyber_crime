@@ -2,80 +2,76 @@
 
 include 'conn/conn.php';
 
-function delete_data($delete_id, $table)
+
+// select data with where condition
+function selectWhere($table, $conditions = [])
 {
     global $conn;
+    $sql = "SELECT * FROM $table";
 
-    // Ensure $delete_id is not empty and is an integer
-    if (!empty($delete_id) && is_numeric($delete_id)) {
-        // Sanitize $delete_id to prevent SQL injection
-        $delete_id = mysqli_real_escape_string($conn, $delete_id);
-
-        // Construct the SQL query
-        $sql = "DELETE FROM `$table` WHERE `id` = $delete_id";
-
-        // Execute the query
-        if (mysqli_query($conn, $sql)) {
-            // Redirect back to the previous page after successful deletion
-            header("Location: " . $_SERVER['HTTP_REFERER']);
-            exit(); // Stop further execution
-        } else {
-            // Handle errors
-            echo "Error: " . mysqli_error($conn);
+    if (!empty($conditions)) {
+        $whereClauses = [];
+        foreach ($conditions as $column => $value) {
+            $whereClauses[] = "$column = '" . mysqli_real_escape_string($conn, $value) . "'";
         }
-    } else {
-        // Handle case where $delete_id is empty or not a valid integer
-        echo "Error: Invalid or empty delete ID.";
-    }
-}
-
-// write a function to check if the inserting number already exists
-function check_exists($table, $field, $data)
-{
-    global $conn;
-    $checkSql = "SELECT * FROM `$table` WHERE `$field` = '$data'";
-    $result = mysqli_query($conn, $checkSql);
-
-    $matches = array(); // Initialize an empty array to store matches
-
-    if (mysqli_num_rows($result) > 0) {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $matches[] = array(
-                'FOC_no' => $row['FOC_no'], // Store FOC_no
-                'case' => $row['case'], // Store case
-            );
-        }
+        $sql .= " WHERE " . implode(" AND ", $whereClauses);
     }
 
-    return $matches;
-}
-
-// i am write a function for when i delete a fir are csr that time i need ti delete all crime data also that tables
-
-function delete_crimeData($table, $case, $where)
-{
-    global $conn;
-    $sql = "DELETE FROM `$table` WHERE case_no = '$where' and `case`='$case';";
     $result = mysqli_query($conn, $sql);
-    if ($result) {
+    $data = [];
+
+    if ($result && mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
+    }
+    return $data;
+}
+
+
+// global uppdate function
+function updateData($tableName, $data, $where)
+{
+    global $conn;
+    $setClause = implode(", ", array_map(function ($key, $value) use ($conn) {
+        return "$key = '" . mysqli_real_escape_string($conn, $value) . "'";
+    }, array_keys($data), array_values($data)));
+
+    // Construct the WHERE clause
+    $whereClause = implode(" AND ", array_map(function ($key, $value) use ($conn) {
+        return "$key = '" . mysqli_real_escape_string($conn, $value) . "'";
+    }, array_keys($where), array_values($where)));
+
+    $query = "UPDATE $tableName SET $setClause WHERE $whereClause";
+    if (mysqli_query($conn, $query)) {
+        return true;
+    } else {
+        return "Error: " . mysqli_error($conn);
+    }
+}
+
+
+// delete function with where condition
+
+function deleteWhere($delete_id, $table)
+{
+    global $conn;
+    $sql = "DELETE FROM `$table` WHERE `id` = $delete_id";
+    if (mysqli_query($conn, $sql)) {
         return true;
     } else {
         return false;
     }
 }
 
-function fetch_data($table, $caseId, $case)
+// Select All Data From DataBase
+function selectAll($table)
 {
     global $conn;
-
-    $table = mysqli_real_escape_string($conn, $table);
-    $caseId = mysqli_real_escape_string($conn, $caseId);
-    $case = mysqli_real_escape_string($conn, $case);
-
-    $sql = "SELECT * FROM `$table` WHERE `case_no` = '$caseId' AND `case` = '$case'";
+    $sql = "SELECT * FROM $table";
     $result = mysqli_query($conn, $sql);
 
-    $data = []; // Initialize as an empty array
+    $data = [];
 
     if (mysqli_num_rows($result) > 0) {
         while ($row = mysqli_fetch_assoc($result)) {
@@ -86,59 +82,38 @@ function fetch_data($table, $caseId, $case)
     return $data;
 }
 
-function fetchAndMatch($table, $feild)
+// insert opration code :-
+function insertData($tableName, $data)
 {
     global $conn;
+    $columns = implode(", ", array_keys($data));
+    $values = implode(", ", array_map(function ($value) use ($conn) {
+        return "'" . mysqli_real_escape_string($conn, $value) . "'";
+    }, array_values($data)));
 
-    // Step 1: Find numbers that are repeated
-    $sql = "
-        SELECT `$feild`
-        FROM `$table`
-        GROUP BY `$feild`
-        HAVING COUNT(*) > 1;
-    ";
-    $result = mysqli_query($conn, $sql);
-
-    if (!$result) {
-        // Handle query error
-        echo "Error: " . mysqli_error($conn);
-        return [];
+    $query = "INSERT INTO $tableName ($columns) VALUES ($values)";
+    if (mysqli_query($conn, $query)) {
+        return true;
+    } else {
+        return "Error: " . mysqli_error($conn);
     }
-
-    // Initialize an array to hold the repeated numbers
-    $repeatedNumbers = [];
-    while ($row = mysqli_fetch_assoc($result)) {
-        $repeatedNumbers[] = $row[$feild];
-    }
-
-    // Free the result set of the first query
-    mysqli_free_result($result);
-
-    // Check if there are any repeated numbers
-    if (empty($repeatedNumbers)) {
-
-        return [];
-    }
-
-    // Step 2: Fetch all rows corresponding to the repeated numbers
-    $rows = [];
-    $numbersList = implode("','", $repeatedNumbers);
-    $sql = "
-        SELECT *
-        FROM `$table`
-        WHERE `$feild` IN ('$numbersList');
-    ";
-    $result = mysqli_query($conn, $sql);
-
-    while ($row = mysqli_fetch_assoc($result)) {
-        $rows[] = $row;
-    }
-
-    // Free the result set of the second query
-    mysqli_free_result($result);
-
-    return $rows;
 }
+
+function deleteData($table, $delete_id)
+{
+    global $conn;
+    $sql = "DELETE FROM `$table` WHERE `id` = $delete_id";
+
+    if (mysqli_query($conn, $sql)) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+
+
+
 
 // writ a code for tracking a action for users
 
@@ -195,8 +170,6 @@ function fetchMyuser($district)
     }
     return $rows; // Return the $rows array
 }
-
-// fetchMyuser this function takes all district padi data ellam eduthudu varuim  atha fetchMyuserData atha data la ula users etha table la la irukagalo atha eduka help panuim  itha function
 
 function fetchMyuserData($data, $table, $column, $from, $to, $col2)
 {
@@ -262,31 +235,6 @@ function fetchUser_track($data, $from, $to, $col2)
     return $users;
 }
 
-// fetch all data  from  data base
-function fetch_all($table)
-{
-    global $conn;
-
-    $table = mysqli_real_escape_string($conn, $table);
-
-    $sql = "SELECT * FROM `$table`";
-    $result = mysqli_query($conn, $sql);
-
-    $data = []; // Initialize as an empty array
-
-    if (mysqli_num_rows($result) > 0) {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $data[] = $row;
-        }
-    }
-
-    return $data;
-}
-
-// this is function is used to filter the report
-
-// filtter without date
-
 function getCount($table)
 {
     global $conn;
@@ -303,35 +251,7 @@ function getCount($table)
 }
 
 $investigator = $_COOKIE['user'];
-function getCountWhere_status($table, $where)
-{
-    global $conn;
-    global $investigator;
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `action_taken`= '$where' AND `investigator`='$investigator';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
 
-// filtter with date
-function getCountWhere($table, $to, $from)
-{
-    global $conn;
-    global $investigator;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `DIR` BETWEEN '$to' AND '$from' AND `investigator`='$investigator';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
 
 // this functions is customise for admin #############################################################################
 
@@ -424,4 +344,12 @@ function sa_getCountWhere($table, $to, $from)
     } else {
         return 0;
     }
+}
+
+function dd($variable)
+{
+    echo '<pre>';
+    var_dump($variable);
+    echo '</pre>';
+    die();
 }

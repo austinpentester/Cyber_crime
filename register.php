@@ -6,15 +6,28 @@ error_reporting(E_ALL);
 session_start();
 // Include database configuration
 include 'conn/conn.php';
+function selectAll($table)
+{
+    global $conn;
+    $sql = "SELECT * FROM $table";
+    $result = mysqli_query($conn, $sql);
 
-// Separate handling for form submission and AJAX request
+    $data = [];
+
+    if (mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
+    }
+
+    return $data;
+}
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (isset($_POST['full_name'])) {
         // Handle form submission
         $full_name = htmlspecialchars(trim($_POST['full_name']));
         $gender = htmlspecialchars(trim($_POST['gender']));
-        // $station_Limit = htmlspecialchars(trim($_POST['station_Limit']));
-        // $sub_division = htmlspecialchars(trim($_POST['sub_division']));
         $district = htmlspecialchars(trim($_POST['district']));
         $email = filter_var(trim($_POST['email']), FILTER_SANITIZE_EMAIL);
         $phone_number = htmlspecialchars(trim($_POST['phone_number']));
@@ -73,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         if ($result->num_rows > 0) {
             while ($row = $result->fetch_assoc()) {
-                $response[] = $row['Division']; // Fix the correct column name here
+                $response[] = $row['Division'];
             }
         }
 
@@ -83,10 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 
-// Fetch data from the districts
-$query = "SELECT * FROM `districts`";
-$result = $conn->query($query);
-$districts = $result->fetch_all(MYSQLI_ASSOC);
+$districts = selectAll('districts')
 ?>
 
 <!DOCTYPE html>
@@ -141,12 +151,12 @@ $districts = $result->fetch_all(MYSQLI_ASSOC);
                             <div class="text-center">
                                 <h1 class="h4 text-gray-900 mb-4">Create an Account!</h1>
                                 <?php
-if (isset($_SESSION['message'])) {
-    echo '<div class="alert alert-' . $_SESSION['status'] . '" role="alert">' . $_SESSION['message'] . '</div>';
-    unset($_SESSION['message']);
-    unset($_SESSION['status']);
-}
-?>
+                                if (isset($_SESSION['message'])) {
+                                    echo '<div class="alert alert-' . $_SESSION['status'] . '" role="alert">' . $_SESSION['message'] . '</div>';
+                                    unset($_SESSION['message']);
+                                    unset($_SESSION['status']);
+                                }
+                                ?>
                             </div>
                             <form class="user" action="register.php" method="POST">
                                 <div class="row">
@@ -187,21 +197,11 @@ if (isset($_SESSION['message'])) {
                                         <select class="form-control" id="district1" name="district" required>
                                             <option value="">Select Your District</option>
                                             <?php foreach ($districts as $district): ?>
-                                            <option value="<?php echo $district['district_name']; ?>">
+                                            <option value="<?php echo $district['id']; ?>">
                                                 <?php echo $district['district_name']; ?></option>
-                                            <?php endforeach;?>
+                                            <?php endforeach; ?>
                                         </select>
                                     </div>
-                                    <!-- <div class="form-group col-md-6">
-                                        <label for="sub_division">Sub Division <span style="color: red;">*</span></label>
-                                        <select class="form-control" id="sub_division" name="sub_division"></select>
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <label for="stationLimit">Station Limit <span style="color: red;">*</span></label>
-                                        <select class="form-control" id="stationLimit" name="station_Limit" required>
-                                            <option value="">Select Station Limit</option>
-                                        </select>
-                                    </div> -->
                                     <div class="form-group col-md-6">
                                         <label for="password">Password <span style="color: red;">*</span></label>
                                         <input type="password" name="password" class="form-control" id="password"
@@ -231,77 +231,9 @@ if (isset($_SESSION['message'])) {
         </div>
     </div>
     <?php
-include 'include/footer.php';
-?>
-    <script>
-    $(document).ready(function() {
-        // $('#district1').change(function() {
-        //     var selectedValue = $(this).val();
-        //     console.log(selectedValue);
-        //     $.ajax({
-        //         url: window.location.href,
-        //         type: 'POST',
-        //         data: { value1: selectedValue },
-        //         success: function(response) {
-        //             try {
-        //                 var data = JSON.parse(response);
-        //                 console.log(data);
-        //                 var options = '<option value="">Select Sub Division</option>';
-        //                 for (var i = 0; i < data.length; i++) {
-        //                     options += '<option value="' + data[i] + '">' + data[i] + '</option>';
-        //                 }
-        //                 $('#sub_division').html(options);
-        //             } catch (e) {
-        //                 console.error('Parsing error:', e);
-        //                 console.error('Response:', response);
-        //             }
-        //         },
-        //         error: function(xhr, status, error) {
-        //             console.log('Error:', error);
-        //         }
-        //     });
-        // });
-
-        // $('#sub_division').change(function() {
-        //     var selectedValue = $(this).val();
-        //     console.log(selectedValue);
-        //     $.ajax({
-        //         url: window.location.href,
-        //         type: 'POST',
-        //         data: { value: selectedValue },
-        //         success: function(response) {
-        //             try {
-        //                 var data = JSON.parse(response);
-        //                 console.log(data);
-        //                 var options = '<option value="">Select Station Limit</option>';
-        //                 for (var i = 0; i < data.length; i++) {
-        //                     options += '<option value="' + data[i] + '">' + data[i] + '</option>';
-        //                 }
-        //                 $('#stationLimit').html(options);
-        //             } catch (e) {
-        //                 console.error('Parsing error:', e);
-        //                 console.error('Response:', response);
-        //             }
-        //         },
-        //         error: function(xhr, status, error) {
-        //             console.log('Error:', error);
-        //         }
-        //     });
-        // });
-
-        document.getElementById("showPassword").addEventListener("change", function() {
-            var passwordField = document.getElementById("password");
-            var confirmPassword = document.getElementById("confirmPassword");
-            if (passwordField.type === "password") {
-                passwordField.type = "text";
-                confirmPassword.type = "text";
-            } else {
-                passwordField.type = "password";
-                confirmPassword.type = "password";
-            }
-        });
-    });
-    </script>
+    include 'include/footer.php';
+    ?>
+    <script src="js/custom_scripts/register.js"></script>
 </body>
 
 </html>

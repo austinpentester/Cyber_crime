@@ -1,29 +1,10 @@
 <?php
 session_start();
-include 'conn/conn.php'; // Include your database connection file
+include 'conn/conn.php';
+include_once './helperFunction/Helper.php';
+include_once './helperFunction/SessionHelper.php';
 
-include_once 'fun.php';
-// Verifying session
-if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin'])) {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
-
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit(); 
-        }
-    } else {
-        header('Location: logout.php');
-        exit(); 
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
-
+authAccess(['user', 'admin']);
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Get form inputs
     $current_user = $_COOKIE['user'];
@@ -43,12 +24,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Fetch the current password from the database
     $role = $_COOKIE['role'];
-    if($role === 'user'){
+    if ($role === 'user') {
         $sql = "SELECT password FROM users WHERE id = '$current_user'";
-    }else if($role === 'admin'){
+    } else if ($role === 'admin') {
         $sql = "SELECT password FROM admin WHERE id = '$current_user'";
     }
-    
+
     $result = mysqli_query($conn, $sql);
 
     if (mysqli_num_rows($result) > 0) {
@@ -57,11 +38,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // Verify the current password
         if ($currentPassword === $hashedPassword) {
-            if($role === 'user'){
+            if ($role === 'user') {
                 $updateSql = "UPDATE users SET password = '$confirmPassword' WHERE id = '$current_user'";
-            }elseif($role === 'admin'){
+            } elseif ($role === 'admin') {
                 $updateSql = "UPDATE admin SET password = '$confirmPassword' WHERE id = '$current_user'";
-
             }
             if (mysqli_query($conn, $updateSql)) {
                 $_SESSION['message'] = [
@@ -143,22 +123,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <div class="row gx-3 mb-3">
                                     <!-- Form Group (current password)-->
                                     <div class="col-md-12 mt-3">
-                                        <label class="mb-1" for="currentPassword">Current Password <span style="color: red;">*</span></label>
-                                        <input class="form-control" id="currentPassword" name="currentPassword" type="password" placeholder="Enter your current password" required>
+                                        <label class="mb-1" for="currentPassword">Current Password <span
+                                                style="color: red;">*</span></label>
+                                        <input class="form-control" id="currentPassword" name="currentPassword"
+                                            type="password" placeholder="Enter your current password" required>
                                     </div>
                                     <!-- Form Group (new password)-->
                                     <div class="col-md-12 mt-3">
-                                        <label class="mb-1" for="newPassword">New Password <span style="color: red;">*</span></label>
-                                        <input class="form-control" id="newPassword" name="newPassword" type="password" placeholder="Enter your new password" required>
+                                        <label class="mb-1" for="newPassword">New Password <span
+                                                style="color: red;">*</span></label>
+                                        <input class="form-control" id="newPassword" name="newPassword" type="password"
+                                            placeholder="Enter your new password" required>
                                     </div>
                                     <!-- Form Group (confirm password)-->
                                     <div class="col-md-12 mt-3">
-                                        <label class="mb-1" for="confirmPassword">Confirm Password <span style="color: red;">*</span></label>
-                                        <input class="form-control" id="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm your new password" required>
+                                        <label class="mb-1" for="confirmPassword">Confirm Password <span
+                                                style="color: red;">*</span></label>
+                                        <input class="form-control" id="confirmPassword" name="confirmPassword"
+                                            type="password" placeholder="Confirm your new password" required>
                                     </div>
                                 </div>
                                 <!-- Save changes button-->
-                                <button class="btn btn-dark" type="button" onclick="validatePassword()">Change Password</button>
+                                <button class="btn btn-dark" type="button" onclick="validatePassword()">Change
+                                    Password</button>
                             </form>
                         </div>
                     </div>
@@ -168,33 +155,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             </div>
             <!-- End of Main Content -->
-            <script>
-                // Hide the alert after 3 seconds
-                setTimeout(function() {
-                    var alertElement = document.getElementById('alertMessage');
-                    if (alertElement) {
-                        alertElement.style.display = 'none';
-                    }
-                }, 3000); // 3000 milliseconds = 3 seconds
-
-                function validatePassword() {
-                    var currentPassword = document.getElementById("currentPassword").value;
-                    var newPassword = document.getElementById("newPassword").value;
-                    var confirmPassword = document.getElementById("confirmPassword").value;
-
-                    if (!currentPassword || !newPassword || !confirmPassword) {
-                        alert("All fields are required.");
-                        return false;
-                    }
-
-                    if (newPassword !== confirmPassword) {
-                        alert("New password and confirm password do not match.");
-                        return false;
-                    }
-
-                    document.getElementById("changePasswordForm").submit();
-                }
-            </script>
+            <script src="js/custom_scripts/changepass.js"></script>
             <!-- Footer -->
             <?php
             include 'include/footer.php';
