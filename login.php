@@ -5,7 +5,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 include 'conn/conn.php';
-include 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 
 // Start session
 session_start();
@@ -13,7 +13,6 @@ session_start();
 if (isset($_COOKIE['role']) || isset($_COOKIE['user']) || isset($_COOKIE['token']) || isset($_COOKIE['district'])) {
     header('Location: logout.php');
     exit();
-
 }
 
 // Check if form is submitted
@@ -111,16 +110,16 @@ if (isset($_COOKIE['role']) || isset($_COOKIE['user']) || isset($_COOKIE['token'
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
 
     <style>
-    .custom-color {
-        background-color: rgb(255, 255, 255);
-    }
+        .custom-color {
+            background-color: rgb(255, 255, 255);
+        }
 
-    img {
-        vertical-align: middle;
-        border-style: none;
-        width: 350px;
-        height: 350px;
-    }
+        img {
+            vertical-align: middle;
+            border-style: none;
+            width: 350px;
+            height: 350px;
+        }
     </style>
 </head>
 
@@ -141,11 +140,11 @@ if (isset($_COOKIE['role']) || isset($_COOKIE['user']) || isset($_COOKIE['token'
                                     <div class="text-center">
                                         <h1 class="h4 text-gray-900 mb-4">Investigator Login</h1>
                                         <?php
-if (isset($_SESSION['message'])) {
-    echo '<div class="alert alert-danger" role="alert">' . $_SESSION['message'] . '</div>';
-    unset($_SESSION['message']);
-}
-?>
+                                        if (isset($_SESSION['message'])) {
+                                            echo '<div class="alert alert-danger" role="alert">' . $_SESSION['message'] . '</div>';
+                                            unset($_SESSION['message']);
+                                        }
+                                        ?>
                                     </div>
                                     <form class="user" action="login.php" method="POST">
                                         <div class="form-group">

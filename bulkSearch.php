@@ -10,29 +10,10 @@ require 'vendor/autoload.php';
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 
 include 'conn/conn.php';
-include_once 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 session_start();
 
-// Verifying session
-if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['user', 'admin', 'super_admin'])) {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
-
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
+authAccess(['user', 'admin', 'super_admin']);
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -186,7 +167,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                             <tr>
                                                 <th scope="row"><?php echo $index++; ?></th>
                                                 <td><a target="_blank"
-                                                        href="view.php?recordId=<?php echo $match['record_id']; ?>">
+                                                        href="./Pages/Export/view.php?recordId=<?php echo $match['record_id']; ?>">
                                                         <?php echo $match['record_id'] ?>
                                                     </a></td>
                                                 <td><?php echo $match['key_value']; ?></td>

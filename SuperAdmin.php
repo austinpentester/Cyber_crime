@@ -1,29 +1,9 @@
 <?php
 include 'conn/conn.php';
-include 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 include_once 'function.php';
 include_once './functions/SuperAdminFunctions.php';
-
-// Verifying session
-if (isset($_COOKIE['role']) && in_array($_COOKIE['role'], ['super_admin'])) {
-    if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
-        $user = htmlspecialchars($_COOKIE['user']);
-        $district = htmlspecialchars($_COOKIE['district']);
-        $role = htmlspecialchars($_COOKIE['role']);
-        $token = htmlspecialchars($_COOKIE['token']);
-
-        if (!verfi_session($user, $token, $district, $role)) {
-            header('Location: logout.php');
-            exit();
-        }
-    } else {
-        header('Location: logout.php');
-        exit();
-    }
-} else {
-    header('Location: logout.php');
-    exit();
-}
+superAdminAccess();
 ?>
 <?php include 'include/head.php';
 ?>

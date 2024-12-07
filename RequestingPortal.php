@@ -1,6 +1,6 @@
 <?php
 include 'conn/conn.php';
-include 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 include_once 'function.php';
 
 ?>
@@ -11,14 +11,14 @@ include_once 'function.php';
     <!-- Page Wrapper -->
     <div id="wrapper">
         <!-- Sidebar -->
-        <?php include 'include/sidebar.php';?>
+        <?php include 'include/sidebar.php'; ?>
         <!-- End of Sidebar -->
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
             <!-- Main Content -->
             <div id="content">
                 <!-- Topbar -->
-                <?php include 'include/topbar.php';?>
+                <?php include 'include/topbar.php'; ?>
                 <!-- End of Topbar -->
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
@@ -27,7 +27,7 @@ include_once 'function.php';
                 <!-- /.container-fluid -->
             </div>
             <!-- End of Main Content -->
-            <?php include 'include/footer.php';?>
+            <?php include 'include/footer.php'; ?>
             <!-- End of Footer -->
         </div>
         <!-- End of Content Wrapper -->

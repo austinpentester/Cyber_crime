@@ -5,10 +5,11 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 include 'conn/conn.php';
-include_once 'fun.php';
+include_once './helperFunction/SessionHelper.php';
 include_once 'function.php';
 include_once './helperFunction/Helper.php';
 
+authAccess(['user', 'admin', 'super_admin']);
 $limit = 5;
 $page = isset($_GET['page']) ? $_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
@@ -189,7 +190,7 @@ $complintTypes = selectAll('complint_type');
                                                 <td><?= $sno++; ?></td>
                                                 <td><?= strtoupper(htmlspecialchars($row['case_type'])); ?></td>
                                                 <td><a target="_blank"
-                                                        href="view.php?recordId=<?= $row['record_id'] ?>"><?= htmlspecialchars($row['case_no']); ?></a>
+                                                        href="./Pages/Export/view.php?recordId=<?= $row['record_id'] ?>"><?= htmlspecialchars($row['case_no']); ?></a>
                                                 </td>
                                                 <td><?= htmlspecialchars($row['ncrp_no']); ?></td>
                                                 <td><?= htmlspecialchars($row['money_lost']); ?></td>
