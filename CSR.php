@@ -4,7 +4,7 @@ include 'conn/conn.php';
 include_once 'function.php';
 include_once 'fun.php';
 
-session_start(); // Start the session
+session_start();
 
 if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
     if (isset($_COOKIE['user'], $_COOKIE['district'], $_COOKIE['token'])) {
@@ -90,18 +90,18 @@ $conn->close();
 
 
 
-<?php include 'include/head.php';?>
+<?php include 'include/head.php'; ?>
 
 <body id="page-top">
     <div id="wrapper">
         <!-- Sidebar -->
-        <?php include 'include/sidebar.php';?>
+        <?php include 'include/sidebar.php'; ?>
         <!-- End of Sidebar -->
         <div id="content-wrapper" class="d-flex flex-column">
             <!-- Main Content -->
             <div id="content">
                 <!-- Topbar -->
-                <?php include 'include/topbar.php';?>
+                <?php include 'include/topbar.php'; ?>
                 <!-- End of Topbar -->
                 <div class="container-fluid">
                     <h1 class="h3 mb-4 text-gray-800">CSR Details</h1>
@@ -109,13 +109,13 @@ $conn->close();
                         <div class="card-header py-3">
                             <h6 class="m-0 font-weight-bold text-primary mb-3">CSR Details</h6>
                             <?php
-if (isset($_SESSION['message'])) {
-    $messageType = $_SESSION['message']['type'];
-    $messageText = $_SESSION['message']['text'];
-    echo '<div class="text-center alert alert-' . $messageType . '" role="alert">' . $messageText . '</div>';
-    unset($_SESSION['message']);
-}
-?>
+                            if (isset($_SESSION['message'])) {
+                                $messageType = $_SESSION['message']['type'];
+                                $messageText = $_SESSION['message']['text'];
+                                echo '<div class="text-center alert alert-' . $messageType . '" role="alert">' . $messageText . '</div>';
+                                unset($_SESSION['message']);
+                            }
+                            ?>
                         </div>
                         <div class="card-body">
                             <form method="POST" action="">
@@ -171,12 +171,12 @@ if (isset($_SESSION['message'])) {
                                         <select class="form-control" id="sub_category" name="sub_category" required>
                                             <option selected>Select Sub Category</option>
                                             <?php
-foreach ($sub_types as $sub_type) {
-    ?>
-                                            <option value="<?=$sub_type['sub_Category']?>">
-                                                <?=$sub_type['sub_Category']?></option>
+                                            foreach ($sub_types as $sub_type) {
+                                            ?>
+                                                <option value="<?= $sub_type['sub_Category'] ?>">
+                                                    <?= $sub_type['sub_Category'] ?></option>
                                             <?php
-}?>
+                                            } ?>
                                         </select>
                                     </div>
 
@@ -196,16 +196,16 @@ foreach ($sub_types as $sub_type) {
             </div>
             <!-- End of Main Content -->
             <script>
-            // Hide the alert after 3 seconds
-            setTimeout(function() {
-                var alertElement = document.getElementById('alertMessage');
-                if (alertElement) {
-                    alertElement.style.display = 'none';
-                }
-            }, 3000); // 3000 milliseconds = 3 seconds
+                // Hide the alert after 3 seconds
+                setTimeout(function() {
+                    var alertElement = document.getElementById('alertMessage');
+                    if (alertElement) {
+                        alertElement.style.display = 'none';
+                    }
+                }, 3000); // 3000 milliseconds = 3 seconds
             </script>
             <!-- Footer -->
-            <?php include 'include/footer.php';?>
+            <?php include 'include/footer.php'; ?>
             <!-- End of Footer -->
         </div>
         <!-- End of Content Wrapper -->
@@ -219,24 +219,24 @@ foreach ($sub_types as $sub_type) {
 
 
     <script>
-    $(document).ready(function() {
-        $("#moneyloss").hide();
-        $("#complint_type").change(function() {
-            var selected = $('#complint_type').val();
-            console.log(selected);
+        $(document).ready(function() {
+            $("#moneyloss").hide();
+            $("#complint_type").change(function() {
+                var selected = $('#complint_type').val();
+                console.log(selected);
 
-            if (selected === 'Financial') {
-                $("#moneyloss").show();
-                $("#money_lost").attr("required", "required");
-            } else {
-                $("#moneyloss").hide();
-                $("#money_lost").removeAttr("required");
+                if (selected === 'Financial') {
+                    $("#moneyloss").show();
+                    $("#money_lost").attr("required", "required");
+                } else {
+                    $("#moneyloss").hide();
+                    $("#money_lost").removeAttr("required");
 
 
-            }
+                }
 
+            });
         });
-    });
     </script>
 
 </body>
