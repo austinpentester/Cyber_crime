@@ -36,19 +36,14 @@
             </div>
         </form>
     </div>
-
-    <div class="col-md-12 ">
-        <div class="row">
-            <div class="col-md-4">
-                <div class="form-group">
-                    <a href="view.php?id=" class="btn btn-dark" target="_blank">Print</a>
-                </div>
+    <div class="col-md-6">
+        <div class="input-group mt-4">
+            <input type="text" class="form-control" placeholder="No Link Genarated">
+            <div class="input-group-append">
+                <span class="input-group-text" id="basic-addon2">Copy</span>
             </div>
-            <div class="col-md-4">
-                <div class="form-group">
-                    <button type="button" class="btn btn-success" data-toggle="modal" data-target="#formModal"
-                        disabled>Already FIR Convented</button>
-                </div>
+            <div class="input-group-append">
+                <span class="input-group-text" id="basic-addon2">Reset</span>
             </div>
         </div>
     </div>
