@@ -12,19 +12,25 @@ session_start();
 
 if (!isset($_GET['public_key'])) {
     authAccess(['user', 'admin', 'super_admin']);
+} else {
+    $result = verifyToken($_GET['public_key'], base64_decode($_GET['record_id']));
+    if ($result !== true) {
+        echo $result;
+        die();
+    }
 }
+
 if (isset($_GET['public_key'])) {
     $recordId = isset($_GET['record_id'])  ? base64_decode($_GET['record_id']) : '';
 } else {
     $recordId = isset($_GET['record_id'])  ? $_GET['record_id'] : '';
 }
 
-
-$district = $_COOKIE['district'];
+$recordDetails = selectWhere('record', ['id' => $recordId]);
+$district =  $recordDetails ? $recordDetails[0]['district'] : null;
 $victimDetails = selectWhere('victim_info', ['record_id' => $recordId]) ?? null;
 $subDivisions = selectWhere('sub_division', ['district' => $district]);
 $Current_user = isset($_COOKIE['user']) ? $_COOKIE['user'] : '';
-$recordDetails = selectWhere('record', ['id' => $recordId]);
 $victimBank = selectWhere('victim_bank', ['record_id' => $recordId]);
 $socialapps = selectAll('add_application');
 $publicKey = selectWhere('public_access', ['record_id' => $recordId, 'status' => 0]);
@@ -273,10 +279,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
                                             aria-selected="false">Victim Bank Details</a>
                                         <a class="nav-item nav-link" id="outer-nav-profile-tab" data-toggle="tab"
                                             href="#outer-nav-profile" role="tab" aria-controls="outer-nav-profile"
-                                            aria-selected="false">Criminal Details</a>
-                                        <a class="nav-item nav-link" id="outer-nav-Additional-tab" data-toggle="tab"
-                                            href="#outer-nav-Additional" role="tab" aria-controls="outer-nav-Additional"
-                                            aria-selected="false">Additional Options</a>
+                                            aria-selected="false"><?php echo isset($_GET['public_key']) ? 'Request' : 'Criminal Details' ?></a>
+                                        <?php if (!isset($_GET['public_key'])) {
+                                        ?>
+                                            <a class="nav-item nav-link" id="outer-nav-Additional-tab" data-toggle="tab"
+                                                href="#outer-nav-Additional" role="tab" aria-controls="outer-nav-Additional"
+                                                aria-selected="false">Additional Options</a>
+                                        <?php } ?>
+
                                     </div>
                                 </nav>
                                 <div class="tab-content" id="outer-nav-tabContent">
@@ -293,83 +303,91 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
 
                                     <div class="tab-pane fade" id="outer-nav-profile" role="tabpanel"
                                         aria-labelledby="outer-nav-profile-tab">
-                                        <nav class="mt-3">
-                                            <div class="nav nav-tabs" id="inner-nav-tab" role="tablist">
-                                                <a class="nav-item nav-link active" id="inner-nav-home-tab"
-                                                    data-toggle="tab" href="#inner-nav-home" role="tab"
-                                                    aria-controls="inner-nav-home" aria-selected="true">Phone Number</a>
-                                                <a class="nav-item nav-link" id="inner-nav-profile-tab" data-toggle="tab"
-                                                    href="#inner-nav-profile" role="tab" aria-controls="inner-nav-profile"
-                                                    aria-selected="false">Account Number</a>
-                                                <a class="nav-item nav-link" id="inner-nav-contact-tab" data-toggle="tab"
-                                                    href="#inner-nav-contact" role="tab" aria-controls="inner-nav-contact"
-                                                    aria-selected="false">Social Media</a>
-                                                <a class="nav-item nav-link" id="inner-nav-upi-tab" data-toggle="tab"
-                                                    href="#inner-nav-upi" role="tab" aria-controls="inner-nav-upi"
-                                                    aria-selected="false">UPI ID</a>
-                                                <a class="nav-item nav-link" id="inner-nav-sms-tab" data-toggle="tab"
-                                                    href="#inner-nav-sms" role="tab" aria-controls="inner-nav-sms"
-                                                    aria-selected="false">SMS Header</a>
-                                                <a class="nav-item nav-link" id="inner-nav-email-tab" data-toggle="tab"
-                                                    href="#inner-nav-email" role="tab" aria-controls="inner-nav-email"
-                                                    aria-selected="false">Email</a>
-                                                <a class="nav-item nav-link" id="inner-nav-domin-tab" data-toggle="tab"
-                                                    href="#inner-nav-domin" role="tab" aria-controls="inner-nav-domin"
-                                                    aria-selected="false">Domain</a>
-                                                <a class="nav-item nav-link" id="inner-nav-imei-tab" data-toggle="tab"
-                                                    href="#inner-nav-imei" role="tab" aria-controls="inner-nav-imei"
-                                                    aria-selected="false">IMEI</a>
-                                                <a class="nav-item nav-link" id="inner-nav-accused-tab" data-toggle="tab"
-                                                    href="#inner-nav-accused" role="tab" aria-controls="inner-nav-accused"
-                                                    aria-selected="false">Accused Detials</a>
 
-                                            </div>
-                                        </nav>
-                                        <div class="tab-content" id="inner-nav-tabContent">
-                                            <div class="tab-pane fade show active" id="inner-nav-home" role="tabpanel"
-                                                aria-labelledby="inner-nav-home-tab">
-                                                <?php include_once './Pages/viewCase/number.php'; ?>
-                                            </div>
-                                            <div class="tab-pane fade" id="inner-nav-profile" role="tabpanel"
-                                                aria-labelledby="inner-nav-profile-tab">
-                                                <?php include_once './Pages/viewCase/accountNumber.php' ?>
-                                            </div>
-                                            <div class="tab-pane fade" id="inner-nav-contact" role="tabpanel"
-                                                aria-labelledby="inner-nav-contact-tab">
-                                                <?php include_once './Pages/viewCase/SocialMedia.php' ?>
+                                        <?php
+                                        if (isset($_GET['public_key'])) {
+                                            include_once './Pages/request/main.php';
+                                        } else { ?>
+                                            <nav class="mt-3">
+                                                <div class="nav nav-tabs" id="inner-nav-tab" role="tablist">
+                                                    <a class="nav-item nav-link active" id="inner-nav-home-tab"
+                                                        data-toggle="tab" href="#inner-nav-home" role="tab"
+                                                        aria-controls="inner-nav-home" aria-selected="true">Phone Number</a>
+                                                    <a class="nav-item nav-link" id="inner-nav-profile-tab" data-toggle="tab"
+                                                        href="#inner-nav-profile" role="tab" aria-controls="inner-nav-profile"
+                                                        aria-selected="false">Account Number</a>
+                                                    <a class="nav-item nav-link" id="inner-nav-contact-tab" data-toggle="tab"
+                                                        href="#inner-nav-contact" role="tab" aria-controls="inner-nav-contact"
+                                                        aria-selected="false">Social Media</a>
+                                                    <a class="nav-item nav-link" id="inner-nav-upi-tab" data-toggle="tab"
+                                                        href="#inner-nav-upi" role="tab" aria-controls="inner-nav-upi"
+                                                        aria-selected="false">UPI ID</a>
+                                                    <a class="nav-item nav-link" id="inner-nav-sms-tab" data-toggle="tab"
+                                                        href="#inner-nav-sms" role="tab" aria-controls="inner-nav-sms"
+                                                        aria-selected="false">SMS Header</a>
+                                                    <a class="nav-item nav-link" id="inner-nav-email-tab" data-toggle="tab"
+                                                        href="#inner-nav-email" role="tab" aria-controls="inner-nav-email"
+                                                        aria-selected="false">Email</a>
+                                                    <a class="nav-item nav-link" id="inner-nav-domin-tab" data-toggle="tab"
+                                                        href="#inner-nav-domin" role="tab" aria-controls="inner-nav-domin"
+                                                        aria-selected="false">Domain</a>
+                                                    <a class="nav-item nav-link" id="inner-nav-imei-tab" data-toggle="tab"
+                                                        href="#inner-nav-imei" role="tab" aria-controls="inner-nav-imei"
+                                                        aria-selected="false">IMEI</a>
+                                                    <a class="nav-item nav-link" id="inner-nav-accused-tab" data-toggle="tab"
+                                                        href="#inner-nav-accused" role="tab" aria-controls="inner-nav-accused"
+                                                        aria-selected="false">Accused Detials</a>
+
+                                                </div>
+                                            </nav>
+                                            <div class="tab-content" id="inner-nav-tabContent">
+                                                <div class="tab-pane fade show active" id="inner-nav-home" role="tabpanel"
+                                                    aria-labelledby="inner-nav-home-tab">
+                                                    <?php include_once './Pages/viewCase/number.php'; ?>
+                                                </div>
+                                                <div class="tab-pane fade" id="inner-nav-profile" role="tabpanel"
+                                                    aria-labelledby="inner-nav-profile-tab">
+                                                    <?php include_once './Pages/viewCase/accountNumber.php' ?>
+                                                </div>
+                                                <div class="tab-pane fade" id="inner-nav-contact" role="tabpanel"
+                                                    aria-labelledby="inner-nav-contact-tab">
+                                                    <?php include_once './Pages/viewCase/SocialMedia.php' ?>
+                                                </div>
+
+                                                <div class="tab-pane fade" id="inner-nav-upi" role="tabpanel"
+                                                    aria-labelledby="inner-nav-upi-tab">
+                                                    <?php include './Pages/viewCase/upi.php' ?>
+                                                </div>
+                                                <div class="tab-pane fade" id="inner-nav-sms" role="tabpanel"
+                                                    aria-labelledby="inner-nav-sms-tab">
+                                                    <?php include './Pages/viewCase/SMSHeader.php' ?>
+                                                </div>
+
+
+                                                <div class="tab-pane fade" id="inner-nav-email" role="tabpanel"
+                                                    aria-labelledby="inner-nav-sms-tab">
+                                                    <?php include './Pages/viewCase/email.php' ?>
+                                                </div>
+
+
+                                                <div class="tab-pane fade" id="inner-nav-domin" role="tabpanel"
+                                                    aria-labelledby="inner-nav-domin-tab">
+                                                    <?php include './Pages/viewCase/domain.php' ?>
+                                                </div>
+
+                                                <div class="tab-pane fade" id="inner-nav-imei" role="tabpanel"
+                                                    aria-labelledby="inner-nav-imei-tab">
+                                                    <?php include './Pages/viewCase/imei.php' ?>
+                                                </div>
+
+                                                <div class="tab-pane fade" id="inner-nav-accused" role="tabpanel"
+                                                    aria-labelledby="inner-nav-accused-tab">
+                                                    <?php include_once './Pages/viewCase/Accused.php' ?>
+                                                </div>
                                             </div>
 
-                                            <div class="tab-pane fade" id="inner-nav-upi" role="tabpanel"
-                                                aria-labelledby="inner-nav-upi-tab">
-                                                <?php include './Pages/viewCase/upi.php' ?>
-                                            </div>
-                                            <div class="tab-pane fade" id="inner-nav-sms" role="tabpanel"
-                                                aria-labelledby="inner-nav-sms-tab">
-                                                <?php include './Pages/viewCase/SMSHeader.php' ?>
-                                            </div>
 
-
-                                            <div class="tab-pane fade" id="inner-nav-email" role="tabpanel"
-                                                aria-labelledby="inner-nav-sms-tab">
-                                                <?php include './Pages/viewCase/email.php' ?>
-                                            </div>
-
-
-                                            <div class="tab-pane fade" id="inner-nav-domin" role="tabpanel"
-                                                aria-labelledby="inner-nav-domin-tab">
-                                                <?php include './Pages/viewCase/domain.php' ?>
-                                            </div>
-
-                                            <div class="tab-pane fade" id="inner-nav-imei" role="tabpanel"
-                                                aria-labelledby="inner-nav-imei-tab">
-                                                <?php include './Pages/viewCase/imei.php' ?>
-                                            </div>
-
-                                            <div class="tab-pane fade" id="inner-nav-accused" role="tabpanel"
-                                                aria-labelledby="inner-nav-accused-tab">
-                                                <?php include_once './Pages/viewCase/Accused.php' ?>
-                                            </div>
-                                        </div>
+                                        <?php } ?>
                                     </div>
 
                                     <div class="tab-pane fade" id="outer-nav-Additional" role="tabpanel"
@@ -415,6 +433,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['accused_name'])) {
         <i class="fas fa-angle-up"></i>
     </a>
 
+    <script>
+        $(document).ready(function() {
+            let role = $.cookie('role');
+
+            if (role == 'admin' || role == 'super_admin') {
+                $(':input').prop('disabled', true);
+            }
+        });
+    </script>
 </body>
 
 </html>

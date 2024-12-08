@@ -36,7 +36,7 @@ if (!isset($_GET['public_key']) && isset($_COOKIE['role'])) {
     if (isset($_GET['public_key'])) {
     ?>
         <li class="nav-item">
-            <a class="nav-link" href="case.php">
+            <a class="nav-link" href="<?= $publicLink ?>">
                 <i class="fas fa-fw fa-briefcase"></i> <!-- Similar icon -->
                 <span>View Case</span>
             </a>
@@ -125,6 +125,15 @@ if (!isset($_GET['public_key']) && isset($_COOKIE['role'])) {
                 <a class="nav-link" href="SuperAdmin.php?page=AddSubCategory">
                     <i class="fas fa-fw fa-file-alt"></i> <!-- Similar icon -->
                     <span>Sub category</span>
+                </a>
+            </li>
+        <?php } ?>
+        <?php if ($role === 'super_admin') { ?>
+
+            <li class="nav-item">
+                <a class="nav-link" href="SuperAdmin.php?page=AddNewBank">
+                    <i class="fas fa-fw fa-wallet"></i> <!-- Similar icon -->
+                    <span>Add Bank</span>
                 </a>
             </li>
         <?php } ?>

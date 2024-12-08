@@ -24,19 +24,6 @@ span.onclick = function() {
     modal.style.display = "none";
 }
 
-function getCookie(name) {
-    let value = `; ${document.cookie}`;
-    let parts = value.split(`; ${name}=`);
-    if (parts.length === 2) return parts.pop().split(';').shift();
-}
-
-
-$(document).ready(function() {
-    let role = getCookie('role');
-    if (role == 'admin' || role == 'super_admin') {
-        $(':input').prop('disabled', true);
-    }
-});
 
 $(document).ready(function() {
     $('#subDivision').change(function() {

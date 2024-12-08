@@ -104,3 +104,27 @@ function checkExists($table, $col, $slug, $data, $recordId)
         return false;
     }
 }
+
+
+function verifyToken($token, $recordId)
+{
+    $currentTime = new DateTime();
+    $publicInfo = selectWhere('public_access', ['record_id' => $recordId, 'status' => 0]);
+
+    if (empty($publicInfo) || !isset($publicInfo[0]['token'], $publicInfo[0]['expiry'])) {
+        return 'Record not found or invalid parameters';
+    }
+
+    $storedToken = $publicInfo[0]['token'];
+    $expiryTime = new DateTime($publicInfo[0]['expiry']);
+
+    if ($storedToken != $token) {
+        return 'Token Invalid';
+    }
+
+    if ($currentTime > $expiryTime) {
+        return 'This link has expired';
+    }
+
+    return true;
+}

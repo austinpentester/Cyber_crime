@@ -1,12 +1,7 @@
-
+console.log('hello from script file');
 let userRole= $.cookie('role');
-
-console.log('this is under script page');
-
-
-
-
 $('#sub-category-table').DataTable();
+$('#bank-name-table').DataTable();
 
 
 setTimeout(function () {
