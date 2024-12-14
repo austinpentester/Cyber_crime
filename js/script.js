@@ -35,6 +35,15 @@ if(userRole != 'user'){
 $('#usertable').DataTable();
 
 $('#dataTable').DataTable();
+$('#ac-table-crime-section').DataTable();
+$('#socialMedia-table-crime-section').DataTable();
+$('#upi-table-crime-section').DataTable();
+$('#sms-table-crime-section').DataTable();
+$('#imei-table-crime-section').DataTable();
+$('#email-table-crime-section').DataTable();
+$('#domain-table-crime-section').DataTable();
+$('#accused-table-crime-section').DataTable();
+$('#mobilenumber-table-crime-section').DataTable();
 
 
 setTimeout(function() {

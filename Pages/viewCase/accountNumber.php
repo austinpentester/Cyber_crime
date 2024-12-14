@@ -34,7 +34,7 @@
     </form>
 </div>
 <div class="mt-5">
-    <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+    <table class="table table-bordered" id="ac-table-crime-section" width="100%" cellspacing="0">
         <thead>
             <tr>
                 <th>Account Number</th>
