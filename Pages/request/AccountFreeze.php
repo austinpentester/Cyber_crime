@@ -2,13 +2,13 @@
     <div class="col-md-4 mb-3">
         <label for="mode_of_transfer" class="form-label">Payee Account Number</label>
         <select class="form-select form-control" name="mode_of_transfer" id="mode_of_transfer" required>
-            <option selected value="">Select Mode of Transfer</option>
+            <option selected value="">Select Payee Account Number</option>
         </select>
     </div>
     <div class="col-md-4 mb-3">
         <label for="mode_of_transfer" class="form-label">Payee Bank Name</label>
         <select class="form-select form-control" name="mode_of_transfer" id="mode_of_transfer" required>
-            <option selected value="">Select Mode of Transfer</option>
+            <option selected value="">Select Payee Bank Name</option>
         </select>
     </div>
     <div class="col-md-4 mb-3">

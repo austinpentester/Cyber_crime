@@ -10,7 +10,7 @@ include_once 'function.php';
 include_once './helperFunction/Helper.php';
 
 authAccess(['user', 'admin', 'super_admin']);
-$limit = 5;
+$limit = 10;
 $page = isset($_GET['page']) ? $_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
 
@@ -72,7 +72,7 @@ if (!empty($action_taken)) {
 }
 
 if (isset($_POST['export'])) {
-    $query = "SELECT * FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query";
+    $query = "SELECT * FROM record LEFT JOIN victim_info ON record.id = victim_info.record_id $search_query";
     $result = $conn->query($query);
     $rows = $result->fetch_all(MYSQLI_ASSOC);
     $data = [];
@@ -119,13 +119,15 @@ if (isset($_POST['export'])) {
     exit;
 }
 // Get the total count for pagination
-$count_query = "SELECT COUNT(*) AS total FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query";
+$count_query = "SELECT COUNT(*) AS total FROM record LEFT JOIN victim_info ON record.id = victim_info.record_id $search_query";
 $count_result = $conn->query($count_query);
 $total_records = $count_result->fetch_assoc()['total'];
 $total_pages = ceil($total_records / $limit);
 
 // Fetch the filtered results
-$query = "SELECT * FROM record INNER JOIN victim_info ON record.id = victim_info.record_id $search_query LIMIT $limit OFFSET $offset";
+
+$query = "SELECT * FROM record  $search_query LIMIT $limit OFFSET $offset";
+
 $result = $conn->query($query);
 
 $subCategorys = selectAll('sub_category');
@@ -190,7 +192,7 @@ $complintTypes = selectAll('complint_type');
                                                 <td><?= $sno++; ?></td>
                                                 <td><?= strtoupper(htmlspecialchars($row['case_type'])); ?></td>
                                                 <td><a target="_blank"
-                                                        href="./Pages/Export/view.php?recordId=<?= $row['record_id'] ?>"><?= htmlspecialchars($row['case_no']); ?></a>
+                                                        href="./Pages/Export/view.php?recordId=<?= $row['id'] ?>"><?= htmlspecialchars($row['case_no']); ?></a>
                                                 </td>
                                                 <td><?= htmlspecialchars($row['ncrp_no']); ?></td>
                                                 <td><?= htmlspecialchars($row['money_lost']); ?></td>
