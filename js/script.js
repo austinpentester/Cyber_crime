@@ -32,3 +32,13 @@ if(userRole != 'user'){
     $('.case-delete-button').addClass('disabled-link');
 }
 
+$('#usertable').DataTable();
+
+$('#dataTable').DataTable();
+
+
+setTimeout(function() {
+    $(".alert-success").fadeOut("slow", function() {
+        $(this).remove();
+    });
+}, 2000); 
