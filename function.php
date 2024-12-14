@@ -3,6 +3,7 @@
 include 'conn/conn.php';
 
 
+
 // select data with where condition
 function selectWhere($table, $conditions = [])
 {
@@ -235,116 +236,6 @@ function fetchUser_track($data, $from, $to, $col2)
     return $users;
 }
 
-function getCount($table)
-{
-    global $conn;
-    global $investigator;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE  `investigator`='$investigator';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-$investigator = $_COOKIE['user'];
-
-
-// this functions is customise for admin #############################################################################
-
-$district = $_COOKIE['district'];
-
-function a_getCount($table)
-{
-    global $conn;
-    global $district;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE  `district`='$district';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-function a_getCountWhere_status($table, $where)
-{
-    global $conn;
-    global $district;
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `action_taken`= '$where' AND `district`='$district';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-// filtter with date
-function a_getCountWhere($table, $to, $from)
-{
-    global $conn;
-    global $district;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `DIR` BETWEEN '$to' AND '$from' AND `district`='$district';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-// this functions is customise for super_admin #############################################################################
-
-function sa_getCount($table)
-{
-    global $conn;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table;";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-function sa_getCountWhere_status($table, $where)
-{
-    global $conn;
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `action_taken`= '$where';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-// filtter with date
-function sa_getCountWhere($table, $to, $from)
-{
-    global $conn;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `DIR` BETWEEN '$to' AND '$from';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
 
 function dd($variable)
 {

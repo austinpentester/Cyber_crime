@@ -106,3 +106,49 @@ $('#victim-bank-details').on('submit', function(e) {
     });
 
 });
+
+
+$(document).ready(function () {
+    console.log('from ready function');
+    if ($('#public-access-key').val() == "") {
+        $('#create-link').text('Create');
+    } else {
+        $('#create-link').text('Reset');
+    }
+});
+
+
+
+$('#create-link').on('click', function(e){
+    let recordId = $('#record-id').val();
+    $.ajax({
+        type: 'POST',
+        url: 'Ajax/ajax.php',
+        data: {
+            'record_id': recordId,
+            'request_type': 'create-url'
+        },
+        success: function(response) {
+            let baseUrl = window.location.origin;
+            const data = JSON.parse(response);
+            if (data.status === 'success') {
+                let publicLink = baseUrl+"/view_case.php?record_id="+btoa(recordId)+"&public_key="+data.data;
+                $('#public-access-key').val('');
+                $('#public-access-key').val(publicLink);
+                $('#create-link').text('Reset');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.log(response);
+        }
+    });
+})
+
+$('#copy-public-key').on('click', function(e){
+    let textToCopy = $('#public-access-key').val();
+    navigator.clipboard.writeText(textToCopy).then(function () {
+        $('#copy-public-key').text('Copied!')
+    }).catch(function (error) {
+        $('#copy-public-key').text('error!')
+    });
+})

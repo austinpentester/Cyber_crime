@@ -27,6 +27,8 @@ superAdminAccess();
                     include_once './Pages/SuperAdmin/sub_category.php';
                 } elseif (isset($_GET['page']) && $_GET['page'] == 'AddSocialMedia') {
                     include_once './Pages/SuperAdmin/socialMedia.php';
+                } elseif (isset($_GET['page']) && $_GET['page'] == 'AddNewBank') {
+                    include_once './Pages/SuperAdmin/AddBank.php';
                 }
                 ?>
                 <!-- /.container-fluid -->

@@ -42,9 +42,12 @@
 
             </div>
             <button type="submit" name="beneficiaryRequest" class="btn btn-primary">Add</button>
-            <a target="_blank"
-                href="./Pages/Export/beneficiaryRequest.php?record_id=<?= isset($_GET['record_id']) && !empty($_GET['record_id']) ? $_GET['record_id'] : '' ?>"
-                class="btn btn-dark">Print</a>
+            <?php if (!isset($_GET['public_key'])) {
+            ?>
+                <a target="_blank"
+                    href="./Pages/Export/beneficiaryRequest.php?record_id=<?= isset($_GET['record_id']) && !empty($_GET['record_id']) ? $_GET['record_id'] : '' ?>"
+                    class="btn btn-dark">Print</a>
+            <?php } ?>
         </form>
     </div>
     <div class="col-md-12">

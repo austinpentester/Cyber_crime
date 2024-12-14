@@ -38,12 +38,13 @@
     </div>
     <div class="col-md-6">
         <div class="input-group mt-4">
-            <input type="text" class="form-control" placeholder="No Link Genarated">
+            <input type="hidden" id="record-id"
+                value="<?php echo isset($_GET['record_id']) ? $_GET['record_id'] : null ?>">
+            <input id="public-access-key" value="<?= $publicLink ?>" type="text" class="form-control"
+                placeholder="Create Link" disabled>
             <div class="input-group-append">
-                <span class="input-group-text" id="basic-addon2">Copy</span>
-            </div>
-            <div class="input-group-append">
-                <span class="input-group-text" id="basic-addon2">Reset</span>
+                <button class="btn btn-outline-secondary" type="button" id="create-link">Create</button>
+                <button class="btn btn-outline-secondary" type="button" id="copy-public-key">Copy</button>
             </div>
         </div>
     </div>
