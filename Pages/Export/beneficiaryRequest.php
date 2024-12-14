@@ -14,12 +14,12 @@ $beneficiaryRequest = selectWhere('beneficiary_request', ['record_id' => $record
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Police Department Report</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
     </style>
 </head>
 <?php
@@ -110,9 +110,9 @@ include_once '../../include/head.php';
                     <?php
                     foreach ($beneficiaryRequest as $beneficiary) {
                     ?>
-                        <tr>
-                            <td>
-                                <?php
+                    <tr>
+                        <td>
+                            <?php
                                 if ($recordDetails && isset($recordDetails[0])) {
                                     $caseType = $recordDetails[0]['case_type'] === 'csr' ? 'CSR' : 'FIR';
                                     $caseNo = $recordDetails[0]['case_no'] ?? 'N/A';
@@ -122,14 +122,14 @@ include_once '../../include/head.php';
                                 ?>
 
 
-                            </td>
-                            <td><?= idTOValue($conn, 'name', 'payment_mode', 'id', $beneficiary['mode_of_transfer']) ?></td>
-                            <td><?= $beneficiary['form_account_number'] ?><br><?= $beneficiary['ifsc_code'] ?></td>
-                            <td><?= $beneficiary['to_account'] ?></td>
-                            <td><?= $beneficiary['transaction_id'] ?></td>
-                            <td><?= $beneficiary['date'] ?></td>
-                            <td>₹<?= $beneficiary['amount'] ?></td>
-                        </tr>
+                        </td>
+                        <td><?= idTOValue($conn, 'name', 'payment_mode', 'id', $beneficiary['mode_of_transfer']) ?></td>
+                        <td><?= $beneficiary['form_account_number'] ?><br><?= $beneficiary['ifsc_code'] ?></td>
+                        <td><?= $beneficiary['to_account'] ?></td>
+                        <td><?= $beneficiary['transaction_id'] ?></td>
+                        <td><?= $beneficiary['date'] ?></td>
+                        <td>₹<?= $beneficiary['amount'] ?></td>
+                    </tr>
                     <?php } ?>
 
                     <!-- Add other rows here -->

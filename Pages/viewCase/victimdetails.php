@@ -126,9 +126,6 @@
                 Transgender
             </label>
         </div>
-
-
-
         <div class="form-group col-md-6">
             <label for="subDivision">Sub Division <span style="color: red;">*</span></label>
             <select class="form-control" name="sub_division" id="subDivision" required>

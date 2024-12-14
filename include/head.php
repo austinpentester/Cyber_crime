@@ -9,7 +9,7 @@
     <meta name="author" content="">
 
     <title>TN - Cyber Crime Police</title>
-    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="icon" href="./img/logo/logo.png" type="image/x-icon">
 
     <!-- Custom fonts for this template -->
     <link href="css/caseview.css" rel="stylesheet">
