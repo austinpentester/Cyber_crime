@@ -22,7 +22,7 @@
             </form>
         </div>
         <div class="col-md-6">
-            <table class="table table-bordered">
+            <table class="table table-bordered" id="add-social-media-table">
                 <thead>
                     <tr>
                         <th scope="col">#</th>

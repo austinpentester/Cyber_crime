@@ -11,8 +11,8 @@
                        <?php
                         foreach ($socialapps as $socialapp) {
                         ?>
-                       <option value="<?php echo $socialapp['id']; ?>">
-                           <?php echo $socialapp['social_media']; ?></option>
+                           <option value="<?php echo $socialapp['id']; ?>">
+                               <?php echo $socialapp['social_media']; ?></option>
                        <?php
                         } ?>
                    </select>
@@ -34,7 +34,7 @@
            </form>
        </div>
        <div class="col-md-8">
-           <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+           <table class="table table-bordered" id="socialMedia-table-crime-section" width="100%" cellspacing="0">
                <thead>
                    <tr>
                        <th>Social Media</th>
@@ -47,20 +47,20 @@
                    <?php
                     foreach ($socialMedia as $sm) {
                     ?>
-                   <tr>
-                       <td><?php echo $sm["link"]; ?>
-                       </td>
-                       <td><?php echo $sm["profile_name"]; ?>
-                       </td>
-                       <td><?php echo idTOValue($conn, 'social_media', 'add_application', 'id', $sm["add_application_id"]); ?>
-                       </td>
-                       <td>
-                           <form method="post">
-                               <input type="hidden" name="delete_social_media" value="<?= $sm['id'] ?>">
-                               <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                           </form>
-                       </td>
-                   </tr>
+                       <tr>
+                           <td><?php echo $sm["link"]; ?>
+                           </td>
+                           <td><?php echo $sm["profile_name"]; ?>
+                           </td>
+                           <td><?php echo idTOValue($conn, 'social_media', 'add_application', 'id', $sm["add_application_id"]); ?>
+                           </td>
+                           <td>
+                               <form method="post">
+                                   <input type="hidden" name="delete_social_media" value="<?= $sm['id'] ?>">
+                                   <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                               </form>
+                           </td>
+                       </tr>
                    <?php } ?>
                </tbody>
            </table>

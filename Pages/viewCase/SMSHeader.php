@@ -12,7 +12,7 @@
         </form>
     </div>
     <div class="col-md-6">
-        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+        <table class="table table-bordered" id="sms-table-crime-section" width="100%" cellspacing="0">
             <thead>
                 <tr>
                     <th>SMS Header</th>

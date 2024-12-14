@@ -11,7 +11,7 @@ if (!isset($_GET['public_key']) && isset($_COOKIE['role'])) {
     <!-- Sidebar - Brand -->
     <a class="sidebar-brand d-flex align-items-center justify-content-center mt-3 mb-3" href="index.php">
         <div class="sidebar-brand-icon rotate">
-            <img width="50px" src="logo.png" alt="image not found">
+            <img width="50px" src="./img/logo/logo.png" alt="image not found">
         </div>
         <div class="sidebar-brand-text mx-3">Cyber Crime Wing </div>
     </a>

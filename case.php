@@ -203,7 +203,7 @@ $complintTypes = selectAll('complint_type');
                                                 <td><?= htmlspecialchars($row['date_of_Occurance']); ?></td>
                                                 <td><?= htmlspecialchars($row['dir']); ?></td>
                                                 <td>
-                                                    <?php if ($row['money_lost'] != 'Closed'): ?>
+                                                    <?php if ($row['action_taken'] != 'closed'): ?>
                                                         <span class="badge badge-success">Active</span>
                                                     <?php else: ?>
                                                         <span class="badge badge-danger">Closed</span>

@@ -1,7 +1,7 @@
 <div class="row mt-3">
     <div class="col-md-12">
         <form method="POST" action="" enctype="multipart/form-data">
-            <div class="row">
+            <div class="row mb-4">
                 <div class="col-md-4">
                     <div class="form-group">
                         <label for="accused_name">Accused Name</label>
@@ -49,7 +49,7 @@
     </div>
     <div class="col-md-12">
 
-        <table class="table table-bordered mt-3" id="dataTable" width="100%" cellspacing="0">
+        <table class="table table-bordered mt-3" id="accused-table-crime-section" width="100%" cellspacing="0">
             <thead>
                 <tr>
                     <th>Accused Name</th>
