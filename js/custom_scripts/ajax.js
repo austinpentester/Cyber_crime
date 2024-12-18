@@ -1,4 +1,3 @@
-
 // to store a caase information
 $('#caseForm').on('submit', function(e) {
     e.preventDefault();
@@ -152,3 +151,4 @@ $('#copy-public-key').on('click', function(e){
         $('#copy-public-key').text('error!')
     });
 })
+

@@ -33,6 +33,7 @@ $subDivisions = selectWhere('sub_division', ['district' => $district]);
 $Current_user = isset($_COOKIE['user']) ? $_COOKIE['user'] : '';
 $victimBank = selectWhere('victim_bank', ['record_id' => $recordId]);
 $socialapps = selectAll('add_application');
+$banks = selectAll('bank_names');
 $publicKey = selectWhere('public_access', ['record_id' => $recordId, 'status' => 0]);
 $publicLink = $publicKey ? Base_URL . "view_case.php?record_id=" . base64_encode($recordId) . '&public_key=' . $publicKey[0]['token']  : "";
 
@@ -40,23 +41,51 @@ if (isset($_POST['key_info'])) {
     $keyType = $_POST['key_type'];
     $keyValue = mysqli_real_escape_string($conn, $_POST['key_value']);
     if ($_POST['key_type'] == 'account_number') {
-        $bankData = $_POST;
-        $bankData['record_id'] = $recordId;
-        unset($bankData['key_type']);
-        unset($bankData['key_info']);
-        if (checkExists('acc_numbers', 'acc_number', $keyType, $_POST['acc_number'], $recordId)) {
-            $message = "This " . $keyType . " already exists with some cases";
-            $_SESSION['message'] = $message;
-            $_SESSION['type'] = 'danger';
+        if ($_POST['request_type'] == 'update') {
+            $bankData = $_POST;
+            $bankData['record_id'] = $recordId;
+            $updateId = $bankData['id_value'];
+            unset($bankData['id_value']);
+            unset($bankData['key_type']);
+            unset($bankData['key_info']);
+            unset($bankData['request_type']);
+
+            if (checkExists('acc_numbers', 'acc_number', $keyType, $_POST['acc_number'], $recordId)) {
+                $message = "This " . $keyType . " already exists with some cases";
+                $_SESSION['message'] = $message;
+                $_SESSION['type'] = 'danger';
+            } else {
+                $message = $keyType . " Update Successfully";
+                $_SESSION['message'] = $message;
+            }
+            if (updateData('acc_numbers', $bankData, ['id' => $updateId])) {
+                header("Location: " . $_SERVER['HTTP_REFERER']);
+                exit();
+            } else {
+                echo "Error: " . mysqli_error($conn);
+            }
         } else {
-            $message = $keyType . " Stored Successfully";
-            $_SESSION['message'] = $message;
-        }
-        if (insertData('acc_numbers', $bankData)) {
-            header("Location: " . $_SERVER['HTTP_REFERER']);
-            exit();
-        } else {
-            echo "Error: " . mysqli_error($conn);
+            $bankData = $_POST;
+            $bankData['record_id'] = $recordId;
+            unset($bankData['key_type']);
+            unset($bankData['key_info']);
+            unset($bankData['request_type']);
+            unset($bankData['id_value']);
+
+            if (checkExists('acc_numbers', 'acc_number', $keyType, $_POST['acc_number'], $recordId)) {
+                $message = "This " . $keyType . " already exists with some cases";
+                $_SESSION['message'] = $message;
+                $_SESSION['type'] = 'danger';
+            } else {
+                $message = $keyType . " Stored Successfully";
+                $_SESSION['message'] = $message;
+            }
+            if (insertData('acc_numbers', $bankData)) {
+                header("Location: " . $_SERVER['HTTP_REFERER']);
+                exit();
+            } else {
+                echo "Error: " . mysqli_error($conn);
+            }
         }
     } elseif ($_POST['key_type'] == 'social_media') {
         $data = [

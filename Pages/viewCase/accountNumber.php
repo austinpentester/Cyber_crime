@@ -2,6 +2,8 @@
     <form method="POST" action="">
         <input type="hidden" name="key_type" value="account_number">
         <input type="hidden" name="slug" value="account_number">
+        <input id="request-type-value" type="hidden" name="request_type" value="store">
+        <input id="accountnumber-id" type="hidden" name="id_value" value="">
         <div class="row">
             <div class="mb-3 col-md-4">
                 <label for="account_number" class="form-label">Account Number <span style="color: red;">*</span></label>
@@ -12,23 +14,47 @@
                 <input type="text" id="acc_holder_name" class="form-control" name="account_holder">
             </div>
             <div class="mb-3 col-md-4">
-                <label for="bank_name" class="form-label">Bank Name</label>
-                <input type="text" class="form-control" name="bank_name" id="bank_name">
+                <label for="bank_name" class="form-label">Payee Bank Name</label>
+                <select class="form-select form-control select-to" name="bank_name" id="bank_name_value">
+                    <option selected value="">Select Payee Bank Name</option>
+                    <?php
+                    foreach ($banks as $bank) {
+                    ?>
+                        <option value="<?php echo $bank['id']; ?>">
+                            <?php echo $bank['bank_name']; ?></option>
+                    <?php
+                    } ?>
+                </select>
             </div>
         </div>
         <div class="row">
             <div class="mb-3 col-md-4">
-                <label for="ifsc_code" class="form-label">IFSC Code</label>
-                <input type="text" class="form-control" name="ifsc_code" id="ifsc_code">
+                <label for="ifsc_code_value" class="form-label">IFSC Code</label>
+                <input type="text" class="form-control" name="ifsc_code" id="ifsc_code_value">
             </div>
             <div class="mb-3 col-md-4">
-                <label for="branch_name" class="form-label">Branch Name</label>
-                <input type="text" class="form-control" name="branch_Name" id="branch_name">
+                <label for="branch_Name_value" class="form-label">Branch Name</label>
+                <input type="text" class="form-control" name="branch_Name" id="branch_Name_value">
+            </div>
+            <div class="mb-3 col-md-4">
+                <label for="amount" class="form-label">Amount</label>
+                <input type="text" class="form-control" name="amount" id="amount">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="mb-3 col-md-4">
+                <label for="transaction_date" class="form-label">Transaction Date </label>
+                <input type="date" class="form-control" name="transaction_date" id="transaction_date">
+            </div>
+            <div class="mb-3 col-md-4">
+                <label for="rrn" class="form-label">RRN</label>
+                <input type="number" class="form-control" name="rrn" id="rrn">
             </div>
         </div>
         <div class="row">
             <div class="col-md-12 text-end">
-                <button type="submit" name="key_info" class="btn btn-primary">Add</button>
+                <button id="add-accountnumber-btn" type="submit" name="key_info" class="btn btn-primary">Add</button>
             </div>
         </div>
     </form>
@@ -37,32 +63,50 @@
     <table class="table table-bordered" id="ac-table-crime-section" width="100%" cellspacing="0">
         <thead>
             <tr>
+                <th>S.NO</th>
                 <th>Account Number</th>
                 <th>Account Holder Name</th>
                 <th>Bank Name</th>
                 <th>IFSC Code</th>
                 <th>Branch Name</th>
+                <th>Amount</th>
+                <th>Transaction Date</th>
+                <th>RRN</th>
                 <th>Action</th>
             </tr>
         </thead>
         <tbody>
             <?php
+            $id = 1;
             foreach ($bankNumbers as $bankNumber) {
             ?>
                 <tr>
-                    <td><?php echo $bankNumber["acc_number"] ?></td>
-                    <td><?php echo $bankNumber["account_holder"] ?></td>
-                    <td><?php echo $bankNumber["bank_name"] ?></td>
-                    <td><?php echo $bankNumber["ifsc_code"] ?></td>
-                    <td><?php echo $bankNumber["branch_Name"] ?></td>
+                    <td><?php echo $id ?></td>
+                    <td class="accnumber"><?php echo $bankNumber["acc_number"] ?></td>
+                    <td class="accountholder"><?php echo $bankNumber["account_holder"] ?></td>
+                    <td class="bankname"><?php echo $bankNumber["bank_name"] ?></td>
+                    <td class="ifsccode"><?php echo $bankNumber["ifsc_code"] ?></td>
+                    <td class="branchName"><?php echo $bankNumber["branch_Name"] ?></td>
+                    <td class="amount_text"><?php echo $bankNumber["amount"] ?></td>
+                    <td class="transactiondate"><?php echo $bankNumber["transaction_date"] ?></td>
+                    <td class="rrn_text"><?php echo $bankNumber["rrn"] ?></td>
                     <td>
-                        <form method="post">
-                            <input type="hidden" name="acc_delete" value="<?= $bankNumber['id']; ?>">
-                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                        </form>
+                        <div class="flex">
+                            <form method="post">
+                                <input type="hidden" name="acc_delete" value="<?= $bankNumber['id']; ?>">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                            <button value="<?= $bankNumber["id"]; ?>" class="edit-account-number btn btn-dark btn-sm">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
                     </td>
                 </tr>
-            <?php } ?>
+            <?php $id++;
+            } ?>
         </tbody>
+
     </table>
 </div>
