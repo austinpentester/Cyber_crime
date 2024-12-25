@@ -78,7 +78,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $conn->close();
         exit;
     } else if (isset($_POST['value1'])) {
-        // Handle AJAX request for sub_division
         $value = $_POST['value1'];
         $sql = "SELECT * FROM sub_division WHERE `district` = '$value'";
         $result = $conn->query($sql);
@@ -86,7 +85,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         if ($result->num_rows > 0) {
             while ($row = $result->fetch_assoc()) {
-                $response[] = $row['Division'];
+                $response[] = [
+                    'id' => $row['id'],
+                    'division' => $row['Division']
+                ];
             }
         }
 

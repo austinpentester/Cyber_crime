@@ -244,3 +244,27 @@ function dd($variable)
     echo '</pre>';
     die();
 }
+
+
+
+function bankRequest($recordId)
+{
+    global $conn;
+    $sql = "SELECT acc_numbers.id, bank_names.bank_name, bank_names.id AS bank_id  
+        FROM acc_numbers 
+        INNER JOIN bank_names 
+        ON acc_numbers.bank_name = bank_names.id  
+        WHERE acc_numbers.record_id = $recordId 
+        GROUP BY bank_names.bank_name;";
+    $result = mysqli_query($conn, $sql);
+
+    $data = [];
+
+    if (mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
+    }
+
+    return $data;
+}

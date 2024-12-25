@@ -80,4 +80,4 @@ if (isset($_POST['social_media_request_delete'])) {
 
 // account freeze Request code section
 
-$accusedAccountNumbers = selectWhere('acc_numbers', ['record_id' => $recordId]) ?? null;
+$bankRequests = bankRequest($recordId);

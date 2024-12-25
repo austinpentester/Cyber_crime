@@ -152,3 +152,55 @@ $('#copy-public-key').on('click', function(e){
     });
 })
 
+$('#district1').on('change', function(e){
+    let districtId = $(this).val();
+    $.ajax({
+        type: 'POST',
+        url: 'Ajax/ajax.php',
+        data: {
+            'id': districtId,
+            'request_type': 'get-sub-division'
+        },
+        success: function(response) {
+            const data = JSON.parse(response);
+            if (data.status === 'success') {
+                var options = '<option value="">Select Sub Division</option>';
+                $.each(data.data, function(index, item) {
+                    options += '<option value="' + item.id + '">' + item.Division + '</option>';
+                });
+                $('#sub_division').html(options);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.log(response);
+        }
+    });
+})
+
+
+
+$('#sub-division-fetch').on('change', function(e){
+    console.log('triger working fine');
+    let subDivision = $(this).val();
+    $.ajax({
+        type: 'POST',
+        url: 'Ajax/ajax.php',
+        data: {
+            'id': subDivision,
+            'request_type': 'get-station-limit'
+        },
+        success: function(response) {
+            const data = JSON.parse(response);
+            if (data.status === 'success') {
+                var options = '<option value="">Select Station Limit</option>';
+                $.each(data.data, function(index, item) {
+                    options += '<option value="' + item.id + '">' + item.station_Limit + '</option>';
+                });
+                $('#station-Limit').html(options);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.log(response);
+        }
+    });
+})
