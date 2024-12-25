@@ -143,7 +143,7 @@
 
         <div class="form-group  col-md-6">
             <label for="station-Limit">Station Limit <span style="color: red;">*</span></label>
-            <select class="form-select form-control select-to" id="station-Limit" name="station_limit">
+            <select class="form-select form-control select-to" id="station-Limit" name="station_limit" required>
                 <option selected value="<?php echo $victimDetails ? $victimDetails[0]['station_limit'] : ''; ?>">
                     <?php echo $victimDetails ? idTOValue($conn, 'station_limit', 'station_limit', 'id', $victimDetails[0]['station_limit']) : ''; ?>
                 </option>
