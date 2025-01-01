@@ -91,3 +91,16 @@ $(document).on("click", ".edit-account-number", function () {
     $('#request-type-value').val('update');
 
 });
+
+// convert CSR to FIR
+
+$('#csrToFir').on('change', function() {
+    if ($(this).prop('checked')) {
+        $('#firNumber').prop('disabled', false);
+        $('#convert-button').prop('disabled', false);
+    } else {
+        $('#firNumber').prop('disabled', true);
+        $('#convert-button').prop('disabled', true);
+    }
+});
+

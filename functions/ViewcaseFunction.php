@@ -1,4 +1,7 @@
 <?php
+$recordId = isset($_GET['record_id'])  ? $_GET['record_id'] : '';
+
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_type']) && $_POST['request_type'] === 'save') {
 
     $caseForm = $_POST;
@@ -127,4 +130,19 @@ function verifyToken($token, $recordId)
     }
 
     return true;
+}
+
+
+if (isset($_POST['request']) && $_POST['request'] == 'fir-convert') {
+    $data = [
+        'case_type' => 'fir',
+        'case_no' => $_POST['firNumber'],
+        'copy_csr' => 1
+    ];
+
+    if (updateData('record', $data, ['id' => $recordId])) {
+        $message = " FIR Converted Successfully";
+        $_SESSION['message'] = $message;
+        header("Location: " . $_SERVER['HTTP_REFERER']);
+    }
 }
