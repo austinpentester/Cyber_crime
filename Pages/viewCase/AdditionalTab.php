@@ -49,3 +49,31 @@
         </div>
     </div>
 </div>
+
+<hr class="border border-2 border-dark">
+
+<form action="" method="POST">
+
+    <div class="row mt-4 p-5">
+        <div class="col-md-12 mb-5">
+            <h4 class="text-center"> Convert to FIR Section
+            </h4>
+        </div>
+        <div class="col-md-3 form-check">
+            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+            <label class="form-check-label" for="flexCheckDefault">
+                Convert to FIR
+            </label>
+        </div>
+
+        <div class="col-md-6 form-check">
+            <div class="mb-4">
+                <input type="text" class="form-control" id="text" placeholder="Enter FIR NO" required>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-dark">Create</button>
+        </div>
+    </div>
+</form>

@@ -9,7 +9,7 @@ session_start();
 
 userAccess();
 
-$current_user = $_SESSION['user_id'];
+$current_user = $_COOKIE['user_id'];
 
 // fetch data from database
 $sql = "SELECT * FROM users WHERE id = $current_user";

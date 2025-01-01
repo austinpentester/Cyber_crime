@@ -21,12 +21,6 @@
 
         <div class="col-md-12">
             <button type="submit" name="socialMediaRequest" class="btn btn-primary">Add</button>
-            <?php if (!isset($_GET['public_key'])) {
-            ?>
-                <a target="_blank"
-                    href="./Pages/Export/beneficiaryRequest.php?record_id=<?= isset($_GET['record_id']) && !empty($_GET['record_id']) ? $_GET['record_id'] : '' ?>"
-                    class="btn btn-dark">Print</a>
-            <?php } ?>
         </div>
     </div>
 </form>
@@ -51,11 +45,10 @@
                             <form method="post">
                                 <input type="hidden" name="social_media_request_delete"
                                     value="<?= $socialRequeste['id']; ?>">
-                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                                <button type="submit" class="btn btn-success btn-sm">View</button>
                                 <a target="_blank"
-                                    href="./Pages/Export/beneficiaryRequest.php?record_id=<?= isset($_GET['record_id']) && !empty($_GET['record_id']) ? $_GET['record_id'] : '' ?>"
-                                    class="btn btn-dark btn-sm">Download</a>
+                                    href="./Pages/Export/SocialMediaRequestExport.php?record_id=<?= isset($_GET['record_id']) && !empty($_GET['record_id']) ? $_GET['record_id'] : '' ?>&applicationId=<?= $socialRequeste['application_id'] ?>"
+                                    class="btn btn-dark btn-sm">View</a>
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                             </form>
                         </td>
                     </tr>

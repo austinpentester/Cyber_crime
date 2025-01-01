@@ -48,7 +48,7 @@ if (isset($_POST['socialMediaRequest'])) {
 
 function selectSocialRequest($recordId, $conn)
 {
-    $sql = "SELECT socilmedia_request.id, add_application.social_media FROM socilmedia_request 
+    $sql = "SELECT socilmedia_request.id, add_application.social_media, socilmedia_request.application_id FROM socilmedia_request 
             INNER JOIN add_application 
             ON socilmedia_request.application_id = add_application.id 
             WHERE record_id = '$recordId'";
