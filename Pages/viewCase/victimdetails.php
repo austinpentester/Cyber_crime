@@ -127,8 +127,8 @@
             </label>
         </div>
         <div class="form-group col-md-6">
-            <label for="subDivision">Sub Division <span style="color: red;">*</span></label>
-            <select class="form-control" name="sub_division" id="subDivision" required>
+            <label for="sub-division-fetch">Sub Division <span style="color: red;">*</span></label>
+            <select class="form-select form-control select-to" name="sub_division" id="sub-division-fetch" required>
                 <option selected value="<?php echo $victimDetails ? $victimDetails[0]['sub_division'] : ''; ?>">
                     <?php echo $victimDetails ? idTOValue($conn, 'Division', 'sub_division', 'id', $victimDetails[0]['sub_division']) : ''; ?>
                 </option>
@@ -142,10 +142,10 @@
         </div>
 
         <div class="form-group  col-md-6">
-            <label for="victim-station-limit">Station Limit <span style="color: red;">*</span></label>
-            <select class="form-control" id="stationLimit" name="station_limit">
+            <label for="station-Limit">Station Limit <span style="color: red;">*</span></label>
+            <select class="form-select form-control select-to" id="station-Limit" name="station_limit" required>
                 <option selected value="<?php echo $victimDetails ? $victimDetails[0]['station_limit'] : ''; ?>">
-                    <?php echo $victimDetails ? $victimDetails[0]['station_limit'] : ''; ?>
+                    <?php echo $victimDetails ? idTOValue($conn, 'station_limit', 'station_limit', 'id', $victimDetails[0]['station_limit']) : ''; ?>
                 </option>
             </select>
         </div>

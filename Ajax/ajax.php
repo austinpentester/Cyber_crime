@@ -27,3 +27,54 @@ if (isset($_POST['request_type']) && $_POST['request_type'] == 'create-url') {
         ]);
     }
 }
+
+
+if (isset($_POST['request_type']) && $_POST['request_type'] == 'get-account-info') {
+    $accountNumber = $_POST['acc_number_id'];
+    $accountdetails = selectWhere('acc_numbers', ['id' => $accountNumber]);
+    if ($accountdetails) {
+        echo json_encode([
+            'status' => 'success',
+            'data' => $accountdetails,
+        ]);
+    } else {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Error .',
+        ]);
+    }
+}
+
+
+if (isset($_POST['request_type']) && $_POST['request_type'] == 'get-sub-division') {
+    $districtId = $_POST['id'];
+    $subDivision = selectWhere('sub_division', ['district' => $districtId]);
+    if ($subDivision) {
+        echo json_encode([
+            'status' => 'success',
+            'data' => $subDivision,
+        ]);
+    } else {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Error .',
+        ]);
+    }
+}
+
+
+if (isset($_POST['request_type']) && $_POST['request_type'] == 'get-station-limit') {
+    $subDivisionId = $_POST['id'];
+    $stationLimit = selectWhere('station_limit', ['SubDivision' => $subDivisionId]);
+    if ($stationLimit) {
+        echo json_encode([
+            'status' => 'success',
+            'data' => $stationLimit,
+        ]);
+    } else {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Error .',
+        ]);
+    }
+}

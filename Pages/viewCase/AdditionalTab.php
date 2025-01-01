@@ -49,3 +49,45 @@
         </div>
     </div>
 </div>
+
+
+
+
+
+<?php
+if ($recordDetails[0]['case_type'] != 'fir') {
+?>
+    <hr class="border border-2 border-dark">
+
+
+    <form action="" method="POST">
+        <input type="hidden" name="request" value="fir-convert">
+        <div class="row mt-4 p-5">
+            <div class="col-md-12 mb-5">
+                <h4 class="text-center"> Convert to FIR Section
+                </h4>
+            </div>
+            <div class="col-md-3 form-check">
+                <input class="form-check-input" type="checkbox" value="" id="csrToFir">
+                <label class="form-check-label" for="csrToFir">
+                    Convert to FIR
+                </label>
+            </div>
+
+            <div class="col-md-6 form-check">
+                <div class="mb-4">
+                    <input type="text" name="firNumber" class="form-control" id="firNumber" placeholder="Enter FIR NO"
+                        disabled required>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <button id="convert-button" disabled type="submit" class="btn btn-dark">Create</button>
+            </div>
+        </div>
+    </form>
+
+
+<?php
+}
+?>

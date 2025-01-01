@@ -5,6 +5,8 @@
             aria-selected="true">Beneficiary Request</a>
         <a class="nav-item nav-link" id="account-number-tab" data-toggle="tab" href="#account-number-content" role="tab"
             aria-controls="account-number-content" aria-selected="false">Account Freeze Request</a>
+        <a class="nav-item nav-link" id="social-request-tab" data-toggle="tab" href="#social-request-content" role="tab"
+            aria-controls="social-request-content" aria-selected="false">Social Media Request</a>
     </div>
 </nav>
 <div class="tab-content" id="inner-nav-tabContent">
@@ -14,5 +16,8 @@
     </div>
     <div class="tab-pane fade" id="account-number-content" role="tabpanel" aria-labelledby="account-number-tab">
         <?php include_once 'AccountFreeze.php'; ?>
+    </div>
+    <div class="tab-pane fade" id="social-request-content" role="tabpanel" aria-labelledby="social-request-tab">
+        <?php include_once 'SocialMediaRequest.php'; ?>
     </div>
 </div>

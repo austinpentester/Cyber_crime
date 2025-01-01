@@ -1,54 +1,29 @@
-<div class="m-3 row">
-    <div class="col-md-4 mb-3">
-        <label for="mode_of_transfer" class="form-label">Payee Account Number</label>
-        <select class="form-select form-control" name="mode_of_transfer" id="mode_of_transfer" required>
-            <option selected value="">Select Payee Account Number</option>
-        </select>
-    </div>
-    <div class="col-md-4 mb-3">
-        <label for="mode_of_transfer" class="form-label">Payee Bank Name</label>
-        <select class="form-select form-control" name="mode_of_transfer" id="mode_of_transfer" required>
-            <option selected value="">Select Payee Bank Name</option>
-        </select>
-    </div>
-    <div class="col-md-4 mb-3">
-        <label for="amount" class="form-label">Payee IFSC Code</label>
-        <input type="number" class="form-control" name="amount" id="amount" required>
-    </div>
-    <div class="col-md-4 mb-3">
-        <label for="amount" class="form-label">Amount</label>
-        <input type="number" class="form-control" name="amount" id="amount" required>
-    </div>
-    <div class="col-md-4 mb-3">
-        <label for="amount" class="form-label">RRN</label>
-        <input type="number" class="form-control" name="amount" id="amount" required>
-    </div>
-    <div class="col-md-4 mb-3">
-        <label for="amount" class="form-label">Payer Account No</label>
-        <input type="number" class="form-control" name="amount" id="amount" required>
-    </div>
-    <div class="col-md-4 mb-3">
-        <label for="amount" class="form-label">Transaction Date</label>
-        <input type="number" class="form-control" name="amount" id="amount" required>
-    </div>
-</div>
 <div class="row m-3">
     <div class="col-md-12">
         <table class="table table-bordered dataTable" width="100%" cellspacing="0">
             <thead>
                 <tr>
                     <th>S.No</th>
-                    <th>Payee Account Number</th>
                     <th>Payee Bank Name</th>
-                    <th>Payee IFSC Code</th>
-                    <th>Amount</th>
-                    <th>RRN</th>
-                    <th>Payer Account No</th>
-                    <th>Transaction Date</th>
                     <th>Action</th>
                 </tr>
             </thead>
-
+            <tbody>
+                <?php
+                $id = 1;
+                foreach ($bankRequests as $bankRequest) { ?>
+                    <tr>
+                        <td><?= $id ?></td>
+                        <td><?= $bankRequest['bank_name'] ?></td>
+                        <td><a target="_blank"
+                                href="./Pages/Export/BankRequestExport.php?record_id=<?= $recordId ?>&bank_id=<?= $bankRequest['bank_id'] ?>"
+                                class="btn btn-dark">Print</a></td>
+                    </tr>
+                <?php
+                    $id++;
+                }
+                ?>
+            </tbody>
         </table>
     </div>
 </div>

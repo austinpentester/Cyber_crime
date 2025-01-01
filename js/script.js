@@ -14,6 +14,13 @@ $('#mobilenumber-table-crime-section').DataTable();
 $('#add-social-media-table').DataTable();
 
 
+$(document).ready(function() {
+    $('.select-to').select2();
+    $('.select-to').select2({
+      width: '100%'
+    });
+});
+
 let userRole= $.cookie('role');
 $('#sub-category-table').DataTable();
 $('#bank-name-table').DataTable();
@@ -55,3 +62,45 @@ setTimeout(function() {
         $(this).remove();
     });
 }, 2000); 
+
+
+$(document).on("click", ".edit-account-number", function () {
+
+    let accountId = $(this).val();
+    let clickedRow = $(this).closest("tr");
+    let accountNumber = clickedRow.find(".accnumber").text();
+    let accountHolderName = clickedRow.find(".accountholder").text();
+    let bankName = clickedRow.find(".bankname").text();
+    let ifscCode = clickedRow.find(".ifsccode").text();
+    let branchName = clickedRow.find(".branchName").text();
+    let amount = clickedRow.find(".amount_text").text();
+    let transactionDate = clickedRow.find(".transactiondate").text();
+    let rrn = clickedRow.find(".rrn_text").text();
+    
+    $('#account_number').val(accountNumber);
+    $('#acc_holder_name').val(accountHolderName);
+    $('#bank_name_value').val(bankName).trigger('change');
+    $('#ifsc_code_value').val(ifscCode);
+    $('#branch_Name_value').val(branchName);
+    $('#amount').val(amount);
+    $('#transaction_date').val(transactionDate);
+    $('#rrn').val(rrn);
+    $('#accountnumber-id').val(accountId);
+
+    $('#add-accountnumber-btn').text("Update");
+    $('#request-type-value').val('update');
+
+});
+
+// convert CSR to FIR
+
+$('#csrToFir').on('change', function() {
+    if ($(this).prop('checked')) {
+        $('#firNumber').prop('disabled', false);
+        $('#convert-button').prop('disabled', false);
+    } else {
+        $('#firNumber').prop('disabled', true);
+        $('#convert-button').prop('disabled', true);
+    }
+});
+
