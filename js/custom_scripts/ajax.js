@@ -204,3 +204,31 @@ $('#sub-division-fetch').on('change', function(e){
         }
     });
 })
+
+$('#on-track-beneficiary, #on-track-account-freeze, #on-track-social-media').on('change', function(e) {
+    let recordId = $('#hiddden-record-id').val();
+    let name = $(this).attr('data-name');
+    let stateValue = 0;
+    if($(this).is(':checked')){
+        stateValue = 1;
+    }
+    $.ajax({
+        type: 'POST',
+        url: 'Ajax/ajax.php',
+        data: {
+            'record_id': recordId,
+            'request_type': 'ontrack',
+            'name' : name,
+            'state': stateValue
+        },
+        success: function(response) {
+            const data = JSON.parse(response);
+            if (data.status === 'success') {
+                console.log('sucess');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.log(response);
+        }
+    });
+})

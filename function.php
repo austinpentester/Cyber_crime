@@ -116,7 +116,6 @@ function deleteData($table, $delete_id)
 
 
 
-// writ a code for tracking a action for users
 
 function fetch_timestamp($table, $from, $to)
 {
@@ -250,12 +249,12 @@ function dd($variable)
 function bankRequest($recordId)
 {
     global $conn;
-    $sql = "SELECT acc_numbers.id, bank_names.bank_name, bank_names.id AS bank_id  
+    $sql = "SELECT acc_numbers.ifsc_code, acc_numbers.id, bank_names.bank_name, bank_names.id AS bank_id
         FROM acc_numbers 
         INNER JOIN bank_names 
         ON acc_numbers.bank_name = bank_names.id  
         WHERE acc_numbers.record_id = $recordId 
-        GROUP BY bank_names.bank_name;";
+        GROUP BY acc_numbers.ifsc_code;";
     $result = mysqli_query($conn, $sql);
 
     $data = [];
@@ -267,4 +266,21 @@ function bankRequest($recordId)
     }
 
     return $data;
+}
+
+
+function requestStatus($recordId)
+{
+    $trackRequest = selectWhere('track_request', ['record_id' => $recordId]);
+    $status = 2; // No Request
+    if ($trackRequest) {
+        if ($trackRequest[0]['track_beneficiary'] == 1 || $trackRequest[0]['track_bank'] == 1 || $trackRequest[0]['track_socialMedia'] == 1) {
+            $status  = 1; // Active
+        }
+        if ($trackRequest[0]['track_beneficiary'] == 0 && $trackRequest[0]['track_bank'] == 0 && $trackRequest[0]['track_socialMedia'] == 0) {
+            $status = 0; // Not Active
+        }
+    }
+
+    return $status;
 }

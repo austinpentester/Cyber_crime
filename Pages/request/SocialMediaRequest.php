@@ -18,6 +18,13 @@
             <label for="victim_social_application" class="form-label">Victim Social Media Details</label>
             <input type="text" class="form-control" name="victim_social_media" id="victim_social_application" required>
         </div>
+        <div class="col-md-4 form-check mt-4 text-center on-track-social-media">
+            <input class="form-check-input" type="checkbox" value="" id="on-track-social-media"
+                data-name="track_socialMedia" <?php echo $trackSocialMedia == '1' ? 'checked' : '' ?>>
+            <label class="form-check-label" for="on-track-social-media">
+                On Track
+            </label>
+        </div>
 
         <div class="col-md-12">
             <button type="submit" name="socialMediaRequest" class="btn btn-primary">Add</button>
@@ -26,7 +33,7 @@
 </form>
 <div class="row m-3">
     <div class="col-md-12">
-        <table class="table table-bordered dataTable" width="100%" cellspacing="0">
+        <table class="table table-bordered dataTable">
             <thead>
                 <tr>
                     <th>S.No</th>

@@ -2,7 +2,7 @@
     <div class="col-md-12 mb-4">
         <form method="POST" action="">
             <div class="row">
-                <input type="hidden" name="record_id" value="<?= $recordId ?>">
+                <input type="hidden" id="hiddden-record-id" name="record_id" value="<?= $recordId ?>">
                 <div class="col-md-4 mb-3">
                     <label for="mode_of_transfer" class="form-label">Mode of Transfer</label>
                     <select class="form-select form-control" name="mode_of_transfer" id="mode_of_transfer" required>
@@ -39,19 +39,34 @@
                     <label for="amount" class="form-label">Amount</label>
                     <input type="number" class="form-control" name="amount" id="amount" required>
                 </div>
-
             </div>
-            <button type="submit" name="beneficiaryRequest" class="btn btn-primary">Add</button>
-            <?php if (!isset($_GET['public_key'])) {
-            ?>
-                <a target="_blank"
-                    href="./Pages/Export/beneficiaryRequest.php?record_id=<?= isset($_GET['record_id']) && !empty($_GET['record_id']) ? $_GET['record_id'] : '' ?>"
-                    class="btn btn-dark">Print</a>
-            <?php } ?>
+
+            <div class="row">
+                <div class="col-md-1">
+                    <button type="submit" name="beneficiaryRequest" class="btn btn-primary">Add</button>
+                </div>
+                <div class="col-md-1">
+                    <?php if (!isset($_GET['public_key'])) {
+                    ?>
+                        <a target="_blank"
+                            href="./Pages/Export/beneficiaryRequest.php?record_id=<?= isset($_GET['record_id']) && !empty($_GET['record_id']) ? $_GET['record_id'] : '' ?>"
+                            class="btn btn-dark">Print</a>
+                    <?php } ?>
+                </div>
+
+                <div class="col-md-5 form-check mt-2">
+                    <input class="form-check-input" type="checkbox" value="" id="on-track-beneficiary"
+                        data-name="track_beneficiary" <?php echo $trackBeneficiary == '1' ? 'checked' : '' ?>>
+                    <label class="form-check-label" for="on-track-beneficiary">
+                        On Track
+                    </label>
+                </div>
+            </div>
+
         </form>
     </div>
     <div class="col-md-12">
-        <table class="table table-bordered dataTable" width="100%" cellspacing="0">
+        <table class="table table-bordered dataTable">
             <thead>
                 <tr>
                     <th>S.No</th>
