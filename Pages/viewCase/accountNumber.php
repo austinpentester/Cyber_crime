@@ -51,6 +51,10 @@
                 <label for="rrn" class="form-label">RRN</label>
                 <input type="number" class="form-control" name="rrn" id="rrn">
             </div>
+            <div class="mb-3 col-md-4">
+                <label for="to_address">Bank To Address</label>
+                <textarea class="form-control" name="to_address" id="to_address" rows="3"></textarea>
+            </div>
         </div>
         <div class="row">
             <div class="col-md-12 text-end">
@@ -60,10 +64,9 @@
     </form>
 </div>
 <div class="mt-5">
-    <table class="table table-bordered" id="ac-table-crime-section" width="100%" cellspacing="0">
+    <table class="table table-bordered" id="ac-table-crime-section">
         <thead>
             <tr>
-                <th>S.NO</th>
                 <th>Account Number</th>
                 <th>Account Holder Name</th>
                 <th>Bank Name</th>
@@ -72,6 +75,7 @@
                 <th>Amount</th>
                 <th>Transaction Date</th>
                 <th>RRN</th>
+                <th>Bank To Address</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -81,7 +85,6 @@
             foreach ($bankNumbers as $bankNumber) {
             ?>
                 <tr>
-                    <td><?php echo $id ?></td>
                     <td class="accnumber"><?php echo $bankNumber["acc_number"] ?></td>
                     <td class="accountholder"><?php echo $bankNumber["account_holder"] ?></td>
                     <td class="bankname"><?php echo $bankNumber["bank_name"] ?></td>
@@ -90,15 +93,17 @@
                     <td class="amount_text"><?php echo $bankNumber["amount"] ?></td>
                     <td class="transactiondate"><?php echo $bankNumber["transaction_date"] ?></td>
                     <td class="rrn_text"><?php echo $bankNumber["rrn"] ?></td>
+                    <td class="to_address"><?php echo $bankNumber["to_address"] ?></td>
                     <td>
                         <div class="flex">
                             <form method="post">
                                 <input type="hidden" name="acc_delete" value="<?= $bankNumber['id']; ?>">
-                                <button type="submit" class="btn btn-danger btn-sm">
+                                <button title="delete" type="submit" class="btn btn-danger btn-sm">
                                     <i class="fas fa-trash-alt"></i>
                                 </button>
                             </form>
-                            <button value="<?= $bankNumber["id"]; ?>" class="edit-account-number btn btn-dark btn-sm">
+                            <button title="edit" value="<?= $bankNumber["id"]; ?>"
+                                class="edit-account-number btn btn-dark btn-sm">
                                 <i class="fas fa-edit"></i>
                             </button>
                         </div>

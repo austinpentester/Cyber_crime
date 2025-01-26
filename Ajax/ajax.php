@@ -78,3 +78,24 @@ if (isset($_POST['request_type']) && $_POST['request_type'] == 'get-station-limi
         ]);
     }
 }
+
+
+if (isset($_POST['request_type']) && $_POST['request_type'] == 'ontrack') {
+    $recordId = $_POST['record_id'];
+    if (selectWhere('track_request', ['record_id' => $recordId])) {
+        $requestTrack = updateData('track_request', [$_POST['name'] => $_POST['state']], ['record_id' => $recordId]);
+    } else {
+        $requestTrack = insertData('track_request', ['record_id' => $recordId, $_POST['name'] => $_POST['state']]);
+    }
+    if ($requestTrack) {
+        echo json_encode([
+            'status' => 'success',
+            'data' => true,
+        ]);
+    } else {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Error .',
+        ]);
+    }
+}

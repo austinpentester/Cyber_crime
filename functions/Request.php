@@ -81,3 +81,33 @@ if (isset($_POST['social_media_request_delete'])) {
 // account freeze Request code section
 
 $bankRequests = bankRequest($recordId);
+
+
+
+// On Track Checkbox handle
+
+$onTrackState = selectWhere('track_request', ['record_id' => $recordId]);
+
+$trackBeneficiary = 0;
+$trackBank = 0;
+$trackSocialMedia = 0;
+
+if ($onTrackState) {
+    if ($onTrackState[0]['track_beneficiary'] == '0') {
+        $trackBeneficiary = 0;
+    } else {
+        $trackBeneficiary = 1;
+    }
+
+    if ($onTrackState[0]['track_bank'] == '0') {
+        $trackBank = 0;
+    } else {
+        $trackBank = 1;
+    }
+
+    if ($onTrackState[0]['track_socialMedia'] == '0') {
+        $trackSocialMedia = 0;
+    } else {
+        $trackSocialMedia = 1;
+    }
+}

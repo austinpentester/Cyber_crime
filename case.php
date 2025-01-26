@@ -20,7 +20,7 @@ $district = isset($_COOKIE['district']) ? $_COOKIE['district'] : null;
 
 if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'user') {
     $condition = "user_id =" . $_COOKIE['user'];
-} else if (isset($_COOKIE['role']) && $_COOKIE['role'] == 'admin') {
+} elseif (isset($_COOKIE['role']) && $_COOKIE['role'] == 'admin') {
     $condition = "district =" . $_COOKIE['district'];
 } else {
     $condition = "1=1";
@@ -178,9 +178,9 @@ $complintTypes = selectAll('complint_type');
                                         <th>NCRP NO</th>
                                         <th>Money Lost</th>
                                         <th>Complaint Type</th>
-                                        <th>Sub Category</th>
                                         <th>Date Of Occurance</th>
                                         <th>DIR</th>
+                                        <th>Request</th>
                                         <th>Status</th>
                                         <th>Action</th>
 
@@ -198,10 +198,22 @@ $complintTypes = selectAll('complint_type');
                                                 <td><?= htmlspecialchars($row['money_lost']); ?></td>
                                                 <td><?= idTOValue($conn, 'name', 'complint_type', 'id', $row['complint_type']) ?>
                                                 </td>
-                                                <td><?= idTOValue($conn, 'sub_Category', 'sub_category', 'id', $row['sub_type']) ?>
                                                 </td>
                                                 <td><?= htmlspecialchars($row['date_of_Occurance']); ?></td>
                                                 <td><?= htmlspecialchars($row['dir']); ?></td>
+                                                <td>
+                                                    <?php
+                                                    $requestStatus = requestStatus($row['id']);
+                                                    if ($requestStatus == 1) {
+                                                        echo '<span class="badge bg-warning  text-dark">On Track</span>';
+                                                    } elseif ($requestStatus == 0) {
+                                                        echo '<span class="badge bg-info text-light">Closed</span>';
+                                                    } else {
+                                                        echo '<span class="badge bg-primary text-light">None</span>';
+                                                    }
+
+                                                    ?>
+                                                </td>
                                                 <td>
                                                     <?php if ($row['action_taken'] != 'closed'): ?>
                                                         <span class="badge badge-success">Active</span>

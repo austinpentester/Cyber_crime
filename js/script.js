@@ -76,7 +76,7 @@ $(document).on("click", ".edit-account-number", function () {
     let amount = clickedRow.find(".amount_text").text();
     let transactionDate = clickedRow.find(".transactiondate").text();
     let rrn = clickedRow.find(".rrn_text").text();
-    
+    let toAddress = clickedRow.find(".to_address").text();
     $('#account_number').val(accountNumber);
     $('#acc_holder_name').val(accountHolderName);
     $('#bank_name_value').val(bankName).trigger('change');
@@ -85,6 +85,7 @@ $(document).on("click", ".edit-account-number", function () {
     $('#amount').val(amount);
     $('#transaction_date').val(transactionDate);
     $('#rrn').val(rrn);
+    $('#to_address').val(toAddress);
     $('#accountnumber-id').val(accountId);
 
     $('#add-accountnumber-btn').text("Update");
