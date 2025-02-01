@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 07, 2024 at 09:38 AM
+-- Generation Time: Feb 01, 2025 at 02:09 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -39,6 +39,13 @@ CREATE TABLE `accused_data` (
   `timestamp` datetime(6) NOT NULL DEFAULT current_timestamp(6)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `accused_data`
+--
+
+INSERT INTO `accused_data` (`id`, `record_id`, `accused_name`, `arrested_place`, `arrested_Date`, `address`, `image`, `passport`, `timestamp`) VALUES
+(10, 25, 'Test hello world', 'world', '2025-01-05', 'test hello worrld', 'uploads/1664952265558.jpeg', 'qwerwgnunu', '2025-01-05 19:55:38.308700');
+
 -- --------------------------------------------------------
 
 --
@@ -54,18 +61,30 @@ CREATE TABLE `acc_numbers` (
   `ifsc_code` varchar(100) DEFAULT NULL,
   `branch_Name` varchar(255) DEFAULT NULL,
   `account_holder` varchar(255) DEFAULT NULL,
-  `timestamp` timestamp(6) NOT NULL DEFAULT current_timestamp(6)
+  `timestamp` timestamp(6) NOT NULL DEFAULT current_timestamp(6),
+  `amount` varchar(255) DEFAULT NULL,
+  `transaction_date` date DEFAULT NULL,
+  `rrn` varchar(255) DEFAULT NULL,
+  `to_address` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `acc_numbers`
 --
 
-INSERT INTO `acc_numbers` (`id`, `acc_number`, `record_id`, `slug`, `bank_name`, `ifsc_code`, `branch_Name`, `account_holder`, `timestamp`) VALUES
-(10, '858756858755', 24, 'account_number', 'hello', 'kuviu3', 'kebfiueb7', 'hello', '2024-11-11 19:58:43.176650'),
-(11, '858756858755', 24, 'account_number', 'iugiugiu', 'iugiug', 'iugui', 't87ttigi', '2024-11-11 19:58:57.271192'),
-(13, '858756858755', 25, 'account_number', 'iugiub', 'iuugiub', 'iugiu', 'ohfoifbvb', '2024-11-11 19:59:49.355874'),
-(14, '98779887987987', 30, 'account_number', 'IOB', 'IOOPPBJB6464', 'vadakan kulam', 'helllooo', '2024-11-13 19:07:21.890319');
+INSERT INTO `acc_numbers` (`id`, `acc_number`, `record_id`, `slug`, `bank_name`, `ifsc_code`, `branch_Name`, `account_holder`, `timestamp`, `amount`, `transaction_date`, `rrn`, `to_address`) VALUES
+(10, '858756858755', 24, 'account_number', 'hello', 'kuviu3', 'kebfiueb7', 'hello', '2024-11-11 19:58:43.176650', NULL, NULL, NULL, NULL),
+(11, '858756858755', 24, 'account_number', 'iugiugiu', 'iugiug', 'iugui', 't87ttigi', '2024-11-11 19:58:57.271192', NULL, NULL, NULL, NULL),
+(14, '98779887987987', 30, 'account_number', 'IOB', 'IOOPPBJB6464', 'vadakan kulam', 'helllooo', '2024-11-13 19:07:21.890319', NULL, NULL, NULL, NULL),
+(15, '1010010101', 30, 'account_number', 'IOB', 'JHVU6644', 'Vadakankulam', 'Austin', '2024-12-15 17:02:09.831895', NULL, NULL, NULL, NULL),
+(22, '79878979797', 25, 'account_number', '4', '98489984949849', 'india', 'Austin', '2024-12-18 18:32:13.639752', '500', '2024-12-19', '97977987979797', 'Hello Text some 1'),
+(24, '465465444', 26, 'account_number', '1', 'IUBIBUIBUI765578', 'Indian', 'Austin', '2024-12-18 18:43:04.552024', '700', '2024-12-19', '98498489489', NULL),
+(25, '54646545489465', 26, 'account_number', '1', '365566365', 'Vadakankulam', 'Arun', '2024-12-22 09:07:49.716291', '5000', '2024-12-18', '984984', NULL),
+(26, '7987987987987987', 26, 'account_number', '3', '9444948HVUYVU', 'test', 'Tamil', '2024-12-22 09:08:47.422096', '98797', '2024-12-25', '8848948494', NULL),
+(27, '7587578877', 33, 'account_number', '1', '5875875875478', 'jyfuyfjh', 'Austinb', '2025-01-04 14:18:57.796854', '156464', '2025-01-30', '6486096857', NULL),
+(28, '098779896969', 25, 'account_number', '4', '8888888878', 'Test', 'test', '2025-01-23 18:16:40.445215', '79869889', '2025-01-24', '651566', 'test account number'),
+(29, '454545454545', 35, 'account_number', '1', 'IFSC34444', 'Branch Kuluthurai', 'John', '2025-01-26 05:48:56.317272', '987987987', '2025-01-27', '987987978897', '12 Kelipakam Bank \r\nArasu maruthuvamanai opp, Vadakan kulam'),
+(30, '79709907009097', 35, 'account_number', '3', 'IFSC34444', 'evrbvrbrtb', '43353534534535', '2025-01-26 05:49:58.388273', '87987', '2025-01-26', '79879879', 'oioububuibboonvounwr owuneo cwreou vovnosdv ovnwe ovnow vrovnw econwev koin wroirnvj sdvn  ');
 
 -- --------------------------------------------------------
 
@@ -115,7 +134,29 @@ CREATE TABLE `admin` (
 
 INSERT INTO `admin` (`id`, `username`, `password`, `status`, `district`, `timestamp`, `updated_at`) VALUES
 (16, 'admin@admin.com', '123', 1, '29', '2024-07-27 15:44:54.359616', '2024-11-13 18:49:00.273910'),
-(27, 'austin@gmail.com', '123', 1, '38', '2024-11-15 18:00:28.595541', '2024-11-15 18:00:28.595541');
+(27, 'austin@gmail.com', '123', 1, '38', '2024-11-15 18:00:28.595541', '2024-11-15 18:00:28.595541'),
+(28, 'covai@covai.com', '123', 1, '4', '2024-12-14 18:15:56.491241', '2024-12-14 18:15:56.491241');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `bank_names`
+--
+
+CREATE TABLE `bank_names` (
+  `id` int(32) NOT NULL,
+  `bank_name` varchar(255) NOT NULL,
+  `timestamp` datetime(6) NOT NULL DEFAULT current_timestamp(6)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `bank_names`
+--
+
+INSERT INTO `bank_names` (`id`, `bank_name`, `timestamp`) VALUES
+(1, 'State Bank Of India', '2024-12-08 22:01:28.499100'),
+(3, 'TMB', '2024-12-08 22:02:01.547936'),
+(4, 'Austin Bank Of India', '2024-12-08 22:02:17.002708');
 
 -- --------------------------------------------------------
 
@@ -132,18 +173,23 @@ CREATE TABLE `beneficiary_request` (
   `transaction_id` varchar(255) DEFAULT NULL,
   `date` date DEFAULT NULL,
   `amount` varchar(255) DEFAULT NULL,
-  `mode_of_transfer` int(32) DEFAULT NULL
+  `mode_of_transfer` int(32) DEFAULT NULL,
+  `is_track` int(5) NOT NULL DEFAULT 1,
+  `timestamp` timestamp(6) NOT NULL DEFAULT current_timestamp(6),
+  `updated_at` timestamp(6) NOT NULL DEFAULT current_timestamp(6) ON UPDATE current_timestamp(6)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `beneficiary_request`
 --
 
-INSERT INTO `beneficiary_request` (`id`, `record_id`, `form_account_number`, `ifsc_code`, `to_account`, `transaction_id`, `date`, `amount`, `mode_of_transfer`) VALUES
-(8, 27, '7657775887578', '875875875', '8587587', '87587587', '2024-11-14', '9849849849', 1),
-(9, 27, '65858578787587', '5875875875', '858758758', '875875875', '2024-11-20', '8755768758', 2),
-(10, 27, '988978998797987', '77897dbu', 'austin@upi.com', '87897987897987', '2024-11-20', '10000', 2),
-(11, 27, '98907070979', '070979076958GF', 'some@upi.com', '875875875', '2024-11-13', '10000', 1);
+INSERT INTO `beneficiary_request` (`id`, `record_id`, `form_account_number`, `ifsc_code`, `to_account`, `transaction_id`, `date`, `amount`, `mode_of_transfer`, `is_track`, `timestamp`, `updated_at`) VALUES
+(8, 27, '7657775887578', '875875875', '8587587', '87587587', '2024-11-14', '9849849849', 1, 1, '2025-01-04 15:22:12.428010', '2025-01-04 15:22:12.428010'),
+(9, 27, '65858578787587', '5875875875', '858758758', '875875875', '2024-11-20', '8755768758', 2, 1, '2025-01-04 15:22:12.428010', '2025-01-04 15:22:12.428010'),
+(10, 27, '988978998797987', '77897dbu', 'austin@upi.com', '87897987897987', '2024-11-20', '10000', 2, 1, '2025-01-04 15:22:12.428010', '2025-01-04 15:22:12.428010'),
+(11, 27, '98907070979', '070979076958GF', 'some@upi.com', '875875875', '2024-11-13', '10000', 1, 1, '2025-01-04 15:22:12.428010', '2025-01-04 15:22:12.428010'),
+(12, 26, '97979877', '97979777', '98789789789', '9879797', '2025-01-02', '8789798798987', 1, 1, '2025-01-04 15:22:12.428010', '2025-01-04 15:22:12.428010'),
+(13, 26, '6985896236', 'IFCSCodeIIII', '46t874523745', 'JYVYFHBKUDBJ', '2025-01-26', '200', 2, 1, '2025-01-26 11:16:12.591733', '2025-01-26 11:16:12.591733');
 
 -- --------------------------------------------------------
 
@@ -270,7 +316,12 @@ INSERT INTO `key_informations` (`id`, `record_id`, `slug`, `key_value`, `timesta
 (91, 30, 'upi', 'test@gyuwfyu', '2024-11-13 19:07:32.022446'),
 (92, 30, 'email', 'austin@gmail.com', '2024-11-13 19:07:38.259829'),
 (93, 30, 'domain', 'clovion.com\\\'', '2024-11-13 19:07:48.555505'),
-(94, 24, 'number', '758758', '2024-11-17 17:28:11.284451');
+(94, 24, 'number', '758758', '2024-11-17 17:28:11.284451'),
+(95, 34, 'number', '3132323232', '2024-12-14 19:34:56.622573'),
+(96, 35, 'domain', 'test@gmail.con', '2025-01-26 05:46:07.303418'),
+(97, 35, 'imei', '98798798797', '2025-01-26 05:46:50.046868'),
+(98, 35, 'number', '979879879', '2025-01-26 05:47:08.028068'),
+(99, 35, 'sms_header', 'SMS Header One', '2025-01-26 05:50:27.241919');
 
 -- --------------------------------------------------------
 
@@ -291,6 +342,41 @@ CREATE TABLE `payment_mode` (
 INSERT INTO `payment_mode` (`id`, `slug`, `name`) VALUES
 (1, 'g_pay', 'G Pay'),
 (2, 'phone_pay', 'Phone Pay');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `public_access`
+--
+
+CREATE TABLE `public_access` (
+  `id` int(30) NOT NULL,
+  `record_id` int(30) NOT NULL,
+  `token` text DEFAULT NULL,
+  `status` int(5) NOT NULL DEFAULT 0,
+  `expiry` datetime(6) DEFAULT NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT current_timestamp(6),
+  `updated_at` datetime(6) NOT NULL DEFAULT current_timestamp(6) ON UPDATE current_timestamp(6)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `public_access`
+--
+
+INSERT INTO `public_access` (`id`, `record_id`, `token`, `status`, `expiry`, `created_at`, `updated_at`) VALUES
+(25, 24, 'OTkzOTIw', 1, '2024-12-08 18:31:00.000000', '2024-12-07 23:01:01.000138', '2024-12-07 23:01:08.882726'),
+(26, 24, 'NjE1MDc3', 1, '2024-12-08 18:31:08.000000', '2024-12-07 23:01:08.904491', '2024-12-07 23:01:31.234898'),
+(27, 24, 'NjQ5NzYz', 1, '2024-12-08 18:31:31.000000', '2024-12-07 23:01:31.241671', '2024-12-07 23:02:30.721962'),
+(28, 24, 'NDIzMTg1', 1, '2024-12-08 18:32:30.000000', '2024-12-07 23:02:30.726298', '2024-12-07 23:02:44.052441'),
+(29, 24, 'NjA3NDEy', 1, '2024-12-08 18:32:44.000000', '2024-12-07 23:02:44.060372', '2024-12-07 23:10:18.453416'),
+(30, 24, 'NDgzNjUy', 1, '2024-12-08 18:40:18.000000', '2024-12-07 23:10:18.457336', '2024-12-07 23:14:04.476757'),
+(31, 24, 'NDEwNzIy', 1, '2024-12-08 18:44:04.000000', '2024-12-07 23:14:04.482851', '2024-12-07 23:18:00.115043'),
+(32, 24, 'MTAwNTg0', 0, '2024-12-08 18:48:00.000000', '2024-12-07 23:18:00.120053', '2024-12-07 23:18:00.120053'),
+(33, 25, 'Nzk1OTYy', 1, '2024-12-08 18:57:06.000000', '2024-12-07 23:27:06.056200', '2024-12-21 21:32:39.477337'),
+(34, 26, 'NDU4OTA5', 0, '2024-12-09 09:43:39.000000', '2024-12-08 14:13:39.907352', '2024-12-08 14:13:39.907352'),
+(35, 34, 'NDg1OTQ1', 0, '2024-12-15 20:33:05.000000', '2024-12-15 01:03:05.551789', '2024-12-15 01:03:05.551789'),
+(36, 30, 'NTgyMTIy', 0, '2024-12-16 09:38:54.000000', '2024-12-15 14:08:54.650848', '2024-12-15 14:08:54.650848'),
+(37, 25, 'ODk5OTg5', 0, '2024-12-22 17:02:39.000000', '2024-12-21 21:32:39.483658', '2024-12-21 21:32:39.483658');
 
 -- --------------------------------------------------------
 
@@ -325,12 +411,16 @@ CREATE TABLE `record` (
 --
 
 INSERT INTO `record` (`id`, `user_id`, `case_type`, `case_no`, `ncrp_no`, `date_of_Occurance`, `place_of_Occurance`, `dir`, `complint_type`, `sub_type`, `money_lost`, `year_of_recod`, `action_taken`, `district`, `copy_csr`, `closed_date`, `is_active`, `timestamp`, `updated_at`) VALUES
-(24, 3, 'fir', 101, 2147483647, '2024-11-13', 'instagram', '2024-11-21', 1, 10, '', '2024', NULL, 29, 0, NULL, 1, '2024-11-10 21:11:32.272078', '2024-11-10 21:11:32.272078'),
-(25, 3, 'csr', 201, 2147483647, '2024-11-19', 'facebook', '2024-11-19', 2, 7, '', '2024', NULL, 29, 0, NULL, 1, '2024-11-10 21:12:09.473678', '2024-11-10 21:12:09.473678'),
+(24, 3, 'fir', 85885, 2147483647, '2024-11-13', 'instagram', '2024-11-21', 1, 10, '', '2024', 'closed', 29, 1, NULL, 1, '2024-11-10 21:11:32.272078', '2025-01-01 18:01:11.435892'),
+(25, 3, 'fir', 8888888, 2147483647, '2024-11-19', 'facebook', '2024-11-19', 2, 7, '', '2024', NULL, 29, 1, NULL, 1, '2024-11-10 21:12:09.473678', '2025-01-01 18:01:36.758203'),
 (26, 3, 'fir', 987, 2147483647, '2024-11-13', 'instagram', '2024-11-13', 1, 7, '', '2024', NULL, 29, 0, NULL, 1, '2024-11-12 17:10:51.166106', '2024-11-12 17:10:51.166106'),
 (27, 3, 'csr', 654654, 2147483647, '2024-11-29', 'facebook', '2024-11-12', 2, 10, '', '2024', NULL, 29, 0, NULL, 1, '2024-11-12 17:11:32.867585', '2024-11-13 18:13:33.678703'),
 (30, 3, 'fir', 987987, 2147483647, '2024-11-11', 'facebook', '2024-11-14', 2, 10, '', '2024', NULL, 29, 0, NULL, 1, '2024-11-13 19:04:41.787677', '2024-11-13 19:04:41.787677'),
-(31, 3, 'csr', 2147483647, 2147483647, '2024-12-19', 'facebook', '2025-01-09', 1, 7, '467', '2024', NULL, 29, 0, NULL, 1, '2024-12-01 01:26:07.860913', '2024-12-01 01:26:07.860913');
+(31, 3, 'fir', 0, 2147483647, '2024-12-19', 'facebook', '2025-01-09', 1, 7, '467', '2024', NULL, 29, 1, NULL, 1, '2024-12-01 01:26:07.860913', '2025-01-01 18:05:31.230013'),
+(32, 3, 'fir', 2587, 2147483647, '2024-12-12', 'instagram', '2024-12-25', 1, 4, '5000', '2024', NULL, 29, 0, NULL, 1, '2024-12-08 16:46:08.677119', '2024-12-08 16:46:08.677119'),
+(33, 3, 'fir', 4508, 2147483647, '2024-12-24', 'faceboook', '2024-12-25', 2, 6, '', '2024', NULL, 29, 0, NULL, 1, '2024-12-08 16:47:20.756625', '2024-12-08 16:47:20.756625'),
+(34, 10, 'fir', 321, 2147483647, '2024-12-17', 'offline', '2024-12-16', 1, 6, '1000000', '2024', NULL, 4, 0, NULL, 1, '2024-12-14 19:10:10.567534', '2024-12-14 19:10:10.567534'),
+(35, 3, 'fir', 8976, 1234567890, '2025-01-27', 'instagram', '2025-01-27', 2, 6, '', '2025', NULL, 29, 0, NULL, 1, '2025-01-26 05:37:07.166142', '2025-01-26 05:37:07.166142');
 
 -- --------------------------------------------------------
 
@@ -561,7 +651,42 @@ INSERT INTO `session` (`id`, `userId`, `session_token`, `time`, `expiry`, `activ
 (201, '3', 'NDEyNDAw', '2024-12-07 07:32:26.535615', '2025-02-05 08:32:26', 0, 'user', '29', '106.220.248.133', '2401:4900:4d48:9ce8:f460:cf8a:33d5:932', '2024-12-07 07:32:26.535615', '2024-12-07 07:37:45.773907'),
 (202, '3', 'NDQxNzI5', '2024-12-07 07:46:41.674735', '2025-02-05 08:46:41', 1, 'user', '29', '106.220.248.133', '2401:4900:4d48:9ce8:f460:cf8a:33d5:932', '2024-12-07 07:46:41.674735', '2024-12-07 07:46:41.674735'),
 (203, '3', 'Njg3MDg3', '2024-12-07 07:57:24.168301', '2025-02-05 08:57:24', 1, 'user', '29', '106.220.248.133', '2401:4900:4d48:9ce8:f460:cf8a:33d5:932', '2024-12-07 07:57:24.168301', '2024-12-07 07:57:24.168301'),
-(204, '3', 'Nzg1MTAy', '2024-12-07 08:01:31.301896', '2025-02-05 09:01:31', 1, 'user', '29', '106.220.248.133', '2401:4900:4d48:9ce8:f460:cf8a:33d5:932', '2024-12-07 08:01:31.301896', '2024-12-07 08:01:31.301896');
+(204, '3', 'Nzg1MTAy', '2024-12-07 08:01:31.301896', '2025-02-05 09:01:31', 0, 'user', '29', '106.220.248.133', '2401:4900:4d48:9ce8:f460:cf8a:33d5:932', '2024-12-07 08:01:31.301896', '2024-12-07 10:50:54.653670'),
+(205, '16', 'NzU4NDA0', '2024-12-07 10:51:14.810022', '2025-02-05 11:51:14', 0, 'admin', '29', '106.220.248.133', '2401:4900:4d48:9ce8:f460:cf8a:33d5:932', '2024-12-07 10:51:14.810022', '2024-12-07 10:52:25.971497'),
+(206, '1', 'NDkwODk2', '2024-12-07 10:52:38.713142', '2025-02-05 11:52:38', 0, 'super_admin', 'ALL', '106.220.248.133', '2401:4900:4d48:9ce8:f460:cf8a:33d5:932', '2024-12-07 10:52:38.713142', '2024-12-07 10:53:50.472754'),
+(207, '3', 'NDYxNjQw', '2024-12-07 15:56:17.512204', '2025-02-05 16:56:17', 0, 'user', '29', '106.220.248.133', '2401:4900:4d48:9ce8:344b:b3f:4562:5a74', '2024-12-07 15:56:17.512204', '2024-12-08 08:42:51.110241'),
+(208, '3', 'OTU0NDA5', '2024-12-07 17:03:05.336748', '2025-02-05 18:03:05', 0, 'user', '29', '106.220.248.133', '2401:4900:4d48:9ce8:344b:b3f:4562:5a74', '2024-12-07 17:03:05.336748', '2024-12-07 17:53:12.997806'),
+(209, '3', 'MzY2NTMx', '2024-12-07 17:53:15.485092', '2025-02-05 18:53:15', 0, 'user', '29', '106.220.248.133', '2401:4900:4d48:9ce8:344b:b3f:4562:5a74', '2024-12-07 17:53:15.485092', '2024-12-08 16:22:43.540203'),
+(210, '3', 'MzI2MDU1', '2024-12-08 08:42:59.163647', '2025-02-06 09:42:59', 0, 'user', '29', '223.185.205.47', '2401:4900:263d:470f:2da6:8ae6:bbbe:add6', '2024-12-08 08:42:59.163647', '2024-12-08 13:43:48.582288'),
+(211, '1', 'NDgzNjcw', '2024-12-08 13:44:25.298377', '2025-02-06 14:44:25', 0, 'super_admin', 'ALL', '223.181.217.135', '2401:4900:1739:3a7f:d0d6:c1a6:a479:b145', '2024-12-08 13:44:25.298377', '2024-12-08 15:34:09.383036'),
+(212, '3', 'OTIyNjk2', '2024-12-08 15:34:22.738664', '2025-02-06 16:34:22', 0, 'user', '29', '223.181.217.135', '2401:4900:1739:3a7f:dc94:73a3:1329:9b3', '2024-12-08 15:34:22.738664', '2024-12-08 16:09:46.082715'),
+(213, '1', 'Nzc0NTk4', '2024-12-08 16:10:16.449923', '2025-02-06 17:10:16', 0, 'super_admin', 'ALL', '223.181.217.135', '2401:4900:1739:3a7f:dc94:73a3:1329:9b3', '2024-12-08 16:10:16.449923', '2024-12-14 17:47:57.858246'),
+(214, '1', 'OTEzOTYz', '2024-12-08 16:23:18.749970', '2025-02-06 17:23:18', 0, 'super_admin', 'ALL', '223.181.217.135', '', '2024-12-08 16:23:18.749970', '2024-12-08 16:33:40.696919'),
+(215, '3', 'OTU0NzU1', '2024-12-08 16:34:17.345810', '2025-02-06 17:34:17', 0, 'user', '29', '223.181.217.135', '', '2024-12-08 16:34:17.345810', '2024-12-08 16:54:37.447486'),
+(216, '3', 'NzI0MjQ0', '2024-12-08 16:54:48.890171', '2025-02-06 17:54:48', 0, 'user', '29', '223.181.217.135', '', '2024-12-08 16:54:48.890171', '2024-12-15 19:41:32.573393'),
+(217, '3', 'NDk1OTQ4', '2024-12-14 17:48:19.040539', '2025-02-12 18:48:19', 0, 'user', '29', '106.208.18.9', '2401:4900:2348:43d7:8d7:ed3b:957b:3c9f', '2024-12-14 17:48:19.040539', '2024-12-14 18:09:45.859818'),
+(218, '16', 'NTcwMzE3', '2024-12-14 18:10:05.771331', '2025-02-12 19:10:05', 0, 'admin', '29', '106.208.18.9', '2401:4900:2348:43d7:8d7:ed3b:957b:3c9f', '2024-12-14 18:10:05.771331', '2024-12-14 18:10:39.357832'),
+(219, '1', 'MTYwNzc3', '2024-12-14 18:14:56.711681', '2025-02-12 19:14:56', 0, 'super_admin', 'ALL', '106.208.18.9', '2401:4900:2348:43d7:8d7:ed3b:957b:3c9f', '2024-12-14 18:14:56.711681', '2024-12-14 18:16:48.029311'),
+(220, '28', 'MTg5NzI5', '2024-12-14 18:17:04.371533', '2025-02-12 19:17:04', 0, 'admin', '4', '106.208.18.9', '2401:4900:2348:43d7:8d7:ed3b:957b:3c9f', '2024-12-14 18:17:04.371533', '2024-12-14 19:04:04.261886'),
+(221, '10', 'NTg5NjAw', '2024-12-14 19:06:24.853925', '2025-02-12 20:06:24', 0, 'user', '4', '106.208.18.9', '2401:4900:2348:43d7:8d7:ed3b:957b:3c9f', '2024-12-14 19:06:24.853925', '2024-12-14 19:36:19.375592'),
+(222, '3', 'NTk1NjEw', '2024-12-14 19:36:47.634403', '2025-02-12 20:36:47', 0, 'user', '29', '106.208.18.9', '2401:4900:2348:43d7:8d7:ed3b:957b:3c9f', '2024-12-14 19:36:47.634403', '2024-12-14 19:48:50.978394'),
+(223, '1', 'ODgwNDEy', '2024-12-14 19:49:22.816787', '2025-02-12 20:49:22', 0, 'super_admin', 'ALL', '106.208.18.9', '2401:4900:2348:43d7:8d7:ed3b:957b:3c9f', '2024-12-14 19:49:22.816787', '2024-12-14 19:55:12.941746'),
+(224, '16', 'MTEyMzU0', '2024-12-14 20:01:10.835813', '2025-02-12 21:01:10', 0, 'admin', '29', '106.208.18.9', '2401:4900:2348:43d7:8d7:ed3b:957b:3c9f', '2024-12-14 20:01:10.835813', '2024-12-14 20:03:11.691549'),
+(225, '3', 'MTYyMDA0', '2024-12-15 04:58:53.601955', '2025-02-13 05:58:53', 0, 'user', '29', '106.208.18.9', '2401:4900:2348:43d7:e5df:cdbb:9d2e:14b1', '2024-12-15 04:58:53.601955', '2024-12-15 08:20:59.220988'),
+(226, '3', 'MzkzMjQ2', '2024-12-15 08:21:20.321047', '2025-02-13 09:21:20', 0, 'user', '29', '106.197.88.144', '2401:4900:6068:9cae:7421:691b:62b0:8ad7', '2024-12-15 08:21:20.321047', '2024-12-21 15:17:26.200660'),
+(227, '3', 'NzgwMjU1', '2024-12-18 17:40:39.419982', '2025-02-16 18:40:39', 0, 'user', '29', '106.197.104.135', '2401:4900:6078:9026:d51:7e7a:b240:47f0', '2024-12-18 17:40:39.419982', '2024-12-18 19:15:03.827739'),
+(228, '3', 'MTUxODE0', '2024-12-21 15:21:56.973299', '2025-02-19 16:21:56', 0, 'user', '29', '223.181.203.231', '', '2024-12-21 15:21:56.973299', '2024-12-22 06:57:34.202631'),
+(229, '3', 'MTU5NjUz', '2024-12-22 06:57:47.825586', '2025-02-20 07:57:47', 0, 'user', '29', '223.181.203.231', '2401:4900:4a9c:4542:5f4:92d8:ad5e:883a', '2024-12-22 06:57:47.825586', '2024-12-25 19:00:07.910744'),
+(230, '3', 'NjE2MTkz', '2024-12-25 19:00:18.614367', '2025-02-23 20:00:18', 0, 'user', '29', '106.222.116.68', '2401:4900:4c18:9026:1430:a0c2:b2c5:72d8', '2024-12-25 19:00:18.614367', '2024-12-25 19:06:55.491252'),
+(231, '3', 'MTI0NTEz', '2024-12-25 19:07:03.646047', '2025-02-23 20:07:03', 0, 'user', '29', '106.222.116.68', '2401:4900:4c18:9026:1430:a0c2:b2c5:72d8', '2024-12-25 19:07:03.646047', '2024-12-25 19:14:40.017881'),
+(232, '1', 'ODM4MjQz', '2024-12-25 19:15:04.548864', '2025-02-23 20:15:04', 0, 'super_admin', 'ALL', '106.222.116.68', '2401:4900:4c18:9026:1430:a0c2:b2c5:72d8', '2024-12-25 19:15:04.548864', '2024-12-28 15:56:16.786198'),
+(233, '1', 'NzU1OTE3', '2024-12-25 19:29:47.509987', '2025-02-23 20:29:47', 0, 'super_admin', 'ALL', '106.222.116.68', '2401:4900:4c18:9026:1430:a0c2:b2c5:72d8', '2024-12-25 19:29:47.509987', '2024-12-25 20:25:42.031043'),
+(234, '3', 'NDQxMjkx', '2024-12-25 20:25:59.440932', '2025-02-23 21:25:59', 0, 'user', '29', '106.222.116.68', '2401:4900:4c18:9026:1430:a0c2:b2c5:72d8', '2024-12-25 20:25:59.440932', '2024-12-28 15:57:18.107022'),
+(235, '3', 'NDkzNTYz', '2024-12-28 15:57:26.124242', '2025-02-26 16:57:26', 0, 'user', '29', '106.222.116.68', '', '2024-12-28 15:57:26.124242', '2024-12-28 16:48:41.392008'),
+(236, '3', 'NDgwNTc0', '2024-12-28 16:50:00.384657', '2025-02-26 17:50:00', 0, 'user', '29', '106.222.116.68', '2401:4900:4c18:9026:35af:e011:6b21:54c1', '2024-12-28 16:50:00.384657', '2024-12-28 16:52:30.960415'),
+(237, '3', 'MzgxMjgz', '2024-12-28 16:52:43.851059', '2025-02-26 17:52:43', 0, 'user', '29', '106.222.116.68', '2401:4900:4c18:9026:35af:e011:6b21:54c1', '2024-12-28 16:52:43.851059', '2025-01-01 18:23:15.151156'),
+(238, '3', 'ODAxMjgy', '2025-01-04 13:46:43.176650', '2025-03-05 14:46:43', 1, 'user', '29', '106.211.209.17', '', '2025-01-04 13:46:43.176650', '2025-01-04 13:46:43.176650'),
+(239, '3', 'ODIyMzYy', '2025-01-23 17:54:37.215999', '2025-03-24 18:54:37', 0, 'user', '29', '', '', '2025-01-23 17:54:37.215999', '2025-01-23 18:31:16.119752');
 
 -- --------------------------------------------------------
 
@@ -586,7 +711,32 @@ INSERT INTO `social_media` (`id`, `record_id`, `slug`, `add_application_id`, `li
 (2, 21, 'social_media', 2, 'egnwuebgu', 'oirngobno'),
 (6, 24, 'social_media', 0, 'https://www.youtube.com/watch?v=rxp_zOtY-IA&list=RDWJbu2Ib3ozE&index=9	', 'nbbb'),
 (7, 24, 'social_media', 2, 'eeeee', 'eeee'),
-(8, 25, 'social_media', 4, 'eeeee', 'seeeee');
+(8, 25, 'social_media', 4, 'eeeee', 'seeeee'),
+(9, 33, 'social_media', 4, 'google.com', 'google user'),
+(10, 35, 'social_media', 17, 'https://google/indyta', 'Test er');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `socilmedia_request`
+--
+
+CREATE TABLE `socilmedia_request` (
+  `id` int(32) NOT NULL,
+  `record_id` int(32) NOT NULL,
+  `application_id` int(255) NOT NULL,
+  `victim_social_media` varchar(255) NOT NULL,
+  `is_aprove` int(5) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `socilmedia_request`
+--
+
+INSERT INTO `socilmedia_request` (`id`, `record_id`, `application_id`, `victim_social_media`, `is_aprove`) VALUES
+(7, 30, 10, '987987', 0),
+(12, 26, 4, '5694645', 0),
+(14, 35, 17, 'developer', 0);
 
 -- --------------------------------------------------------
 
@@ -597,7 +747,7 @@ INSERT INTO `social_media` (`id`, `record_id`, `slug`, `add_application_id`, `li
 CREATE TABLE `station_limit` (
   `id` int(255) NOT NULL,
   `station_Limit` varchar(255) NOT NULL,
-  `SubDivision` varchar(255) NOT NULL
+  `SubDivision` int(32) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -605,11 +755,9 @@ CREATE TABLE `station_limit` (
 --
 
 INSERT INTO `station_limit` (`id`, `station_Limit`, `SubDivision`) VALUES
-(1, 'palaioor', 'Valliyoor Sub-Division'),
-(2, 'Paruthivilai', 'Nagercoil - Sub'),
-(3, 'GN Mill', 'Gathipuram'),
-(4, 'small pallavaram', 'Pallavaram'),
-(8, 'Krishnapuram', 'Valliyoor Sub-Division');
+(11, 'Krishnapuram', 1),
+(12, 'Vadakankulam', 1),
+(13, 'Test Ooor', 13);
 
 -- --------------------------------------------------------
 
@@ -685,6 +833,31 @@ INSERT INTO `super_admin` (`id`, `username`, `password`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `track_request`
+--
+
+CREATE TABLE `track_request` (
+  `id` int(20) NOT NULL,
+  `record_id` int(20) DEFAULT NULL,
+  `track_beneficiary` int(5) NOT NULL DEFAULT 1,
+  `track_bank` int(5) NOT NULL DEFAULT 1,
+  `track_socialMedia` int(5) NOT NULL DEFAULT 1,
+  `timestamp` timestamp(6) NOT NULL DEFAULT current_timestamp(6),
+  `updated_at` timestamp(6) NOT NULL DEFAULT current_timestamp(6) ON UPDATE current_timestamp(6)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `track_request`
+--
+
+INSERT INTO `track_request` (`id`, `record_id`, `track_beneficiary`, `track_bank`, `track_socialMedia`, `timestamp`, `updated_at`) VALUES
+(1, 26, 0, 0, 0, '2025-01-05 09:55:08.227915', '2025-01-05 12:07:32.575849'),
+(2, 30, 1, 1, 1, '2025-01-05 11:25:36.177311', '2025-01-05 11:25:36.177311'),
+(3, 27, 1, 1, 1, '2025-01-26 05:34:47.916208', '2025-01-26 05:34:47.916208');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `users`
 --
 
@@ -708,9 +881,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `full_name`, `email`, `phone_number`, `password`, `gender`, `station_Limit`, `sub_division`, `status`, `district`, `timestamp`, `updated_at`) VALUES
-(3, 'Austin R', 'austin@gmail.com', '9629765171', '123', 'male', NULL, NULL, 1, '29', '2024-07-27 21:29:33.188380', '2024-11-03 14:34:44.414802'),
-(8, 'test', 'test@gmail.com', '123456789', '123456', 'male', NULL, NULL, 0, '4', '2024-11-03 20:03:29.426400', '2024-11-03 14:33:29.426400'),
-(9, 'Arun', 'arun@gmail.com', '9879879878', '123', 'male', NULL, NULL, 1, '29', '2024-11-14 00:14:09.824465', '2024-11-13 18:49:28.687829');
+(3, 'Austin R', 'austin@gmail.com', '9629765171', '123', 'male', NULL, NULL, 1, '29', '2024-07-27 21:29:33.188380', '2024-12-18 19:12:17.240481'),
+(9, 'Arun', 'arun@gmail.com', '9879879878', '123', 'male', NULL, NULL, 1, '29', '2024-11-14 00:14:09.824465', '2024-11-13 18:49:28.687829'),
+(10, 'Agash R', 'agash@gmail.com', '8969857854', '123', 'male', NULL, NULL, 1, '4', '2024-12-14 23:44:02.187772', '2024-12-14 19:08:17.976874');
 
 -- --------------------------------------------------------
 
@@ -735,7 +908,9 @@ CREATE TABLE `victim_bank` (
 
 INSERT INTO `victim_bank` (`id`, `record_id`, `account_no`, `account_name`, `bank_name`, `ifsc_code`, `branch`, `timestamp`) VALUES
 (2, 24, '321231231231235552', 'Major', 'Indian Bank', '654jygfig87', 'Vdakankulam', '2024-11-10 21:14:25.593728'),
-(3, 30, '321321321', '6545465465', 'IOB', 'IUGUGU64984', 'vadakan kulam', '2024-11-13 19:06:48.354074');
+(3, 30, '321321321', '6545465465', 'IOB', 'IUGUGU64984', 'vadakan kulam', '2024-11-13 19:06:48.354074'),
+(4, 26, '456778587578757', 'Austin', 'SBI', 'IYBH', 'indian BNK', '2024-12-08 09:24:51.829385'),
+(5, 35, '987987987987', 'Anish', 'State Bank of india', 'IFSC987', 'Branch  Vadakankulam', '2025-01-26 05:41:31.703418');
 
 -- --------------------------------------------------------
 
@@ -773,10 +948,11 @@ CREATE TABLE `victim_info` (
 
 INSERT INTO `victim_info` (`id`, `record_id`, `name`, `father_name`, `phone_no`, `village_name`, `pincode`, `sub_division`, `station_limit`, `address`, `gist_of_case`, `age`, `gender`, `is_victim`, `complainant_name`, `complainant_father_name`, `complainant_phone_number`, `complainant_address`, `complainant_relation`, `timestamp`, `updated_at`) VALUES
 (24, 24, 'major', 'lt col', '9877898797', 'india', '789456', 1, 0, 'india', 'text  fdiubiufbdbt0hjrhr', '54', 'male', 0, 'karupasami', 'kupasami', '7844445655', 'test hello', '<br />\r\n<b>Warning</b>:  Undefined variable $Complainant_relation in <b>C:\\xampp\\htdocs\\Cyber_crime\\Pages\\viewCase\\victimdetails.php</b> on line <b>43</b><br />\r\n', '2024-11-10 21:13:45.616363', '2024-11-11 19:40:53.478627'),
-(25, 25, 'test', 'dather', '98798798798', 'krishnapyram', '123456984', 1, 0, 'address', 'test case ', '87', 'male', 0, '', '', '', '', '<br />\r\n<b>Warning</b>:  Undefined variable $Complainant_relation in <b>C:\\xampp\\htdocs\\Cyber_crime\\Pages\\viewCase\\victimdetails.php</b> on line <b>43</b><br />\r\n', '2024-11-13 17:48:10.368642', '2024-11-13 17:48:10.368642'),
-(26, 26, 'tedt', 'test', '7899879878', 'krishnapuram', '627133', 1, 0, 'addresss tamil nadu', 'test case entru', '21', 'male', 0, '', '', '', '', '<br />\r\n<b>Warning</b>:  Undefined variable $Complainant_relation in <b>C:\\xampp\\htdocs\\Cyber_crime\\Pages\\viewCase\\victimdetails.php</b> on line <b>43</b><br />\r\n', '2024-11-13 18:04:29.516602', '2024-11-13 18:04:29.516602'),
-(27, 27, 'test er', 'tester dad', '7899879878', 'kaniyakumari', '626563', 1, 0, 'address for tester', 'hello test er', '65', 'female', 0, '', '', '', '', '<br />\r\n<b>Warning</b>:  Undefined variable $Complainant_relation in <b>C:\\xampp\\htdocs\\Cyber_crime\\Pages\\viewCase\\victimdetails.php</b> on line <b>43</b><br />\r\n', '2024-11-13 18:05:15.929584', '2024-11-13 18:05:15.929584'),
-(29, 30, 'test', 'test  record', '98798987897987', 'kaniyakumari', '64654564654', 1, 0, 'address ', 'hello test 123', '87', 'female', 0, 'akash', 'aksr kumar', '98798798798', 'kaniyakumari parrithivilai', 'Child', '2024-11-13 19:05:40.172864', '2024-11-13 19:06:26.109651');
+(25, 25, 'test', 'dather', '98798798798', 'krishnapyram', '123456984', 1, 12, 'address', 'test case ', '87', 'male', 0, '', '', '', '', '<br />\r\n<b>Warning</b>:  Undefined variable $Complainant_relation in <b>C:\\xampp\\htdocs\\Cyber_crime\\Pages\\viewCase\\victimdetails.php</b> on line <b>43</b><br />\r\n', '2024-11-13 17:48:10.368642', '2024-12-25 20:51:41.343632'),
+(26, 26, 'tedt4555', 'test', '7899879878', 'krishnapuram', '627133', 1, 0, 'addresss tamil nadu', 'test case entru', '21', 'male', 0, '', '', '', '', '<br />\r\n<b>Warning</b>:  Undefined variable $Complainant_relation in <b>C:\\xampp\\htdocs\\Cyber_crime\\Pages\\viewCase\\victimdetails.php</b> on line <b>43</b><br />\r\n', '2024-11-13 18:04:29.516602', '2024-12-08 09:24:15.297206'),
+(27, 27, 'test er', 'tester dad', '7899879878', 'kaniyakumari', '626563', 1, 11, 'address for tester', 'hello test er', '65', 'female', 0, '', '', '', '', '<br />\r\n<b>Warning</b>:  Undefined variable $Complainant_relation in <b>C:\\xampp\\htdocs\\Cyber_crime\\Pages\\viewCase\\victimdetails.php</b> on line <b>43</b><br />\r\n', '2024-11-13 18:05:15.929584', '2024-12-28 16:46:05.357501'),
+(30, 30, 'Austin', 'Ravi', '688489498498', 'kjvbksbdb', '9849847', 1, 0, 'sbcsuiuiiubui', 'hello test', '21', 'female', 0, '', '', '', '', '<br />\r\n<b>Warning</b>:  Undefined variable $Complainant_relation in <b>C:\\xampp\\htdocs\\Cyber_crime\\Pages\\viewCase\\victimdetails.php</b> on line <b>43</b><br />\r\n', '2024-12-15 08:43:12.215076', '2024-12-15 08:43:12.215076'),
+(31, 35, 'Anish Kumar', 'Suraesh kumar', '9879879879', 'kuluthurai', '9879887', 1, 12, 'anish kannan', 'ivan ahh emathitagoooooo', '22', 'male', 0, '', '', '', '', '<br />\r\n<b>Warning</b>:  Undefined variable $Complainant_relation in <b>C:\\xampp\\htdocs\\Cyber_crime\\Pages\\viewCase\\victimdetails.php</b> on line <b>43</b><br />\r\n', '2025-01-26 05:40:14.550320', '2025-01-26 05:40:14.550320');
 
 --
 -- Indexes for dumped tables
@@ -806,6 +982,12 @@ ALTER TABLE `add_application`
 -- Indexes for table `admin`
 --
 ALTER TABLE `admin`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `bank_names`
+--
+ALTER TABLE `bank_names`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -841,6 +1023,13 @@ ALTER TABLE `payment_mode`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `public_access`
+--
+ALTER TABLE `public_access`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `record_fk_public_access` (`record_id`);
+
+--
 -- Indexes for table `record`
 --
 ALTER TABLE `record`
@@ -860,10 +1049,19 @@ ALTER TABLE `social_media`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `socilmedia_request`
+--
+ALTER TABLE `socilmedia_request`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `application_fk_request` (`record_id`),
+  ADD KEY `record_fk_request` (`application_id`);
+
+--
 -- Indexes for table `station_limit`
 --
 ALTER TABLE `station_limit`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `sub_divition_fk` (`SubDivision`);
 
 --
 -- Indexes for table `sub_category`
@@ -882,6 +1080,13 @@ ALTER TABLE `sub_division`
 --
 ALTER TABLE `super_admin`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `track_request`
+--
+ALTER TABLE `track_request`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `record_fk_track` (`record_id`);
 
 --
 -- Indexes for table `users`
@@ -911,13 +1116,13 @@ ALTER TABLE `victim_info`
 -- AUTO_INCREMENT for table `accused_data`
 --
 ALTER TABLE `accused_data`
-  MODIFY `id` int(30) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(30) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `acc_numbers`
 --
 ALTER TABLE `acc_numbers`
-  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `add_application`
@@ -929,13 +1134,19 @@ ALTER TABLE `add_application`
 -- AUTO_INCREMENT for table `admin`
 --
 ALTER TABLE `admin`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+
+--
+-- AUTO_INCREMENT for table `bank_names`
+--
+ALTER TABLE `bank_names`
+  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `beneficiary_request`
 --
 ALTER TABLE `beneficiary_request`
-  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `complint_type`
@@ -953,7 +1164,7 @@ ALTER TABLE `districts`
 -- AUTO_INCREMENT for table `key_informations`
 --
 ALTER TABLE `key_informations`
-  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=95;
+  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=100;
 
 --
 -- AUTO_INCREMENT for table `payment_mode`
@@ -962,28 +1173,40 @@ ALTER TABLE `payment_mode`
   MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
+-- AUTO_INCREMENT for table `public_access`
+--
+ALTER TABLE `public_access`
+  MODIFY `id` int(30) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
+
+--
 -- AUTO_INCREMENT for table `record`
 --
 ALTER TABLE `record`
-  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- AUTO_INCREMENT for table `session`
 --
 ALTER TABLE `session`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=205;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=240;
 
 --
 -- AUTO_INCREMENT for table `social_media`
 --
 ALTER TABLE `social_media`
-  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT for table `socilmedia_request`
+--
+ALTER TABLE `socilmedia_request`
+  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `station_limit`
 --
 ALTER TABLE `station_limit`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `sub_category`
@@ -1004,22 +1227,28 @@ ALTER TABLE `super_admin`
   MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
+-- AUTO_INCREMENT for table `track_request`
+--
+ALTER TABLE `track_request`
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(32) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `victim_bank`
 --
 ALTER TABLE `victim_bank`
-  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `victim_info`
 --
 ALTER TABLE `victim_info`
-  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- Constraints for dumped tables
@@ -1048,6 +1277,31 @@ ALTER TABLE `beneficiary_request`
 --
 ALTER TABLE `key_informations`
   ADD CONSTRAINT `record_fk_2` FOREIGN KEY (`record_id`) REFERENCES `record` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `public_access`
+--
+ALTER TABLE `public_access`
+  ADD CONSTRAINT `record_fk_public_access` FOREIGN KEY (`record_id`) REFERENCES `record` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `socilmedia_request`
+--
+ALTER TABLE `socilmedia_request`
+  ADD CONSTRAINT `application_fk_request` FOREIGN KEY (`record_id`) REFERENCES `record` (`id`),
+  ADD CONSTRAINT `record_fk_request` FOREIGN KEY (`application_id`) REFERENCES `add_application` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `station_limit`
+--
+ALTER TABLE `station_limit`
+  ADD CONSTRAINT `sub_divition_fk` FOREIGN KEY (`SubDivision`) REFERENCES `sub_division` (`id`) ON UPDATE CASCADE;
+
+--
+-- Constraints for table `track_request`
+--
+ALTER TABLE `track_request`
+  ADD CONSTRAINT `record_fk_track` FOREIGN KEY (`record_id`) REFERENCES `record` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `victim_bank`
