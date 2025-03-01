@@ -78,7 +78,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $conn->close();
         exit;
     } else if (isset($_POST['value1'])) {
-        // Handle AJAX request for sub_division
         $value = $_POST['value1'];
         $sql = "SELECT * FROM sub_division WHERE `district` = '$value'";
         $result = $conn->query($sql);
@@ -86,7 +85,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         if ($result->num_rows > 0) {
             while ($row = $result->fetch_assoc()) {
-                $response[] = $row['Division'];
+                $response[] = [
+                    'id' => $row['id'],
+                    'division' => $row['Division']
+                ];
             }
         }
 
@@ -106,35 +108,35 @@ $districts = selectAll('districts')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cyber Crime</title>
-    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="icon" href="./img/logo/logo.png" type="image/x-icon">
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
     <link href="css/sb-admin-2.min.css" rel="stylesheet">
     <style>
-    .custom-color {
-        background-color: rgb(255, 255, 255);
-    }
+        .custom-color {
+            background-color: rgb(255, 255, 255);
+        }
 
-    .form-control-user {
-        font-size: 1rem;
-        border-radius: 10rem;
-        padding-left: 1.5rem;
-    }
+        .form-control-user {
+            font-size: 1rem;
+            border-radius: 10rem;
+            padding-left: 1.5rem;
+        }
 
-    .form-check-inline {
-        display: inline-block;
-        margin-right: 10px;
-    }
+        .form-check-inline {
+            display: inline-block;
+            margin-right: 10px;
+        }
 
-    img {
-        vertical-align: middle;
-        border-style: none;
-        width: 400px;
-        height: 400px;
-        padding-top: 20px;
-    }
+        img {
+            vertical-align: middle;
+            border-style: none;
+            width: 400px;
+            height: 400px;
+            padding-top: 20px;
+        }
     </style>
 </head>
 
@@ -144,7 +146,7 @@ $districts = selectAll('districts')
             <div class="card-body p-0">
                 <div class="row">
                     <div class="col-lg-5 d-none d-lg-block text-center">
-                        <img class="mt-5" src="logo.png" alt="">
+                        <img class="mt-5" src="./img/logo/logo.png" alt="">
                     </div>
                     <div class="col-lg-7">
                         <div class="p-5">
@@ -197,8 +199,8 @@ $districts = selectAll('districts')
                                         <select class="form-control" id="district1" name="district" required>
                                             <option value="">Select Your District</option>
                                             <?php foreach ($districts as $district): ?>
-                                            <option value="<?php echo $district['id']; ?>">
-                                                <?php echo $district['district_name']; ?></option>
+                                                <option value="<?php echo $district['id']; ?>">
+                                                    <?php echo $district['district_name']; ?></option>
                                             <?php endforeach; ?>
                                         </select>
                                     </div>

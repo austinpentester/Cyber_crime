@@ -52,3 +52,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 }
 
 $applicaation = selectAll('add_application');
+
+// add new bank code....
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['bank_name'])) {
+    $data = [
+        'bank_name' => $_POST['bank_name'],
+    ];
+    if (insertData('bank_names', $data)) {
+        $_SESSION['message'] = "Bank name added successfully.";
+    } else {
+        $_SESSION['message'] = "Failed";
+    }
+    header("Location: SuperAdmin.php?page=AddNewBank");
+    exit();
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_bank'])) {
+    if (deleteWhere($_POST['id'], 'bank_names')) {
+        $_SESSION['message'] = "Deleted successfully.";
+    } else {
+        $_SESSION['message'] = "Failed to delete .";
+    }
+    header("Location: SuperAdmin.php?page=AddNewBank");
+    exit();
+}
+$bankNames = selectAll('bank_names');

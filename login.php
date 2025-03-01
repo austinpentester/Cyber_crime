@@ -98,7 +98,7 @@ if (isset($_COOKIE['role']) || isset($_COOKIE['user']) || isset($_COOKIE['token'
     <meta name="author" content="">
 
     <title>Cyber Crime</title>
-    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="icon" href="./img/logo/logo.png" type="image/x-icon">
 
     <!-- Custom fonts for this template-->
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -133,7 +133,7 @@ if (isset($_COOKIE['role']) || isset($_COOKIE['user']) || isset($_COOKIE['token'
                         <!-- Nested Row within Card Body -->
                         <div class="row">
                             <div class="col-lg-6 d-none d-lg-block text-center">
-                                <img class="mt-5" src="logo.png" alt="">
+                                <img class="mt-5" src="./img/logo/logo.png" alt="">
                             </div>
                             <div class="col-lg-6">
                                 <div class="p-5">

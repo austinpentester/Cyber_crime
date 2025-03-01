@@ -6,24 +6,6 @@ include_once './helperFunction/Helper.php';
 session_start();
 superAdminAccess();
 
-if (isset($_POST['value'])) {
-    $value = $_POST['value'];
-    $sql = "SELECT * FROM sub_division WHERE `district` = '$value'";
-    $result = $conn->query($sql);
-    $response = [];
-
-    if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
-            $response[] = $row['Division']; // Fix the correct column name here
-        }
-    }
-    echo json_encode($response);
-    $conn->close();
-    exit;
-}
-
-
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add'])) {
     $data = [
         'Division' => $_POST['station_limit'],
@@ -132,7 +114,8 @@ $districts = selectAll('districts');
                                                 <div class="form-group">
                                                     <label for="sub_division">Districts <span
                                                             style="color: red;">*</span></label>
-                                                    <select class="form-control" id="district" name="district" required>
+                                                    <select class="form-select form-control select-to" id="district"
+                                                        name="district" required>
                                                         <option>Select Your District</option>
                                                         <?php foreach ($districts as $district): ?>
                                                             <option value="<?php echo $district['id']; ?>">
@@ -201,7 +184,8 @@ $districts = selectAll('districts');
                                             <div class="form-group col-md-4">
                                                 <label for="sub_division">District <span
                                                         style="color: red;">*</span></label>
-                                                <select class="form-control" id="district1" name="district" required>
+                                                <select class="form-select form-control select-to" id="district1"
+                                                    name="district" required>
                                                     <option>Select Your District</option>
                                                     <?php foreach ($districts as $district): ?>
                                                         <option value="<?php echo $district['id']; ?>">
@@ -213,7 +197,8 @@ $districts = selectAll('districts');
                                             <div class="form-group col-md-4">
                                                 <label for="sub_division">Sub Division <span
                                                         style="color: red;">*</span></label>
-                                                <select class="form-control" id="sub_division" name="sub_division">
+                                                <select class="form-select form-control select-to" id="sub_division"
+                                                    name="sub_division">
 
                                                 </select>
                                             </div>
@@ -254,7 +239,7 @@ $districts = selectAll('districts');
                                                     while ($row = $result->fetch_assoc()) {
                                                         echo "<tr>";
                                                         echo "<td>" . $id . "</td>";
-                                                        echo "<td>" . $row["SubDivision"] . "</td>";
+                                                        echo "<td>" . idTOValue($conn, 'Division', 'sub_division', 'id', $row["SubDivision"]) . "</td>";
                                                         echo "<td>" . $row["station_Limit"] . "</td>";
                                                         echo "<td>";
                                                         echo "<form method='post' action=''>";

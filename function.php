@@ -3,6 +3,7 @@
 include 'conn/conn.php';
 
 
+
 // select data with where condition
 function selectWhere($table, $conditions = [])
 {
@@ -115,7 +116,6 @@ function deleteData($table, $delete_id)
 
 
 
-// writ a code for tracking a action for users
 
 function fetch_timestamp($table, $from, $to)
 {
@@ -235,116 +235,6 @@ function fetchUser_track($data, $from, $to, $col2)
     return $users;
 }
 
-function getCount($table)
-{
-    global $conn;
-    global $investigator;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE  `investigator`='$investigator';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-$investigator = $_COOKIE['user'];
-
-
-// this functions is customise for admin #############################################################################
-
-$district = $_COOKIE['district'];
-
-function a_getCount($table)
-{
-    global $conn;
-    global $district;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE  `district`='$district';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-function a_getCountWhere_status($table, $where)
-{
-    global $conn;
-    global $district;
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `action_taken`= '$where' AND `district`='$district';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-// filtter with date
-function a_getCountWhere($table, $to, $from)
-{
-    global $conn;
-    global $district;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `DIR` BETWEEN '$to' AND '$from' AND `district`='$district';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-// this functions is customise for super_admin #############################################################################
-
-function sa_getCount($table)
-{
-    global $conn;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table;";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-function sa_getCountWhere_status($table, $where)
-{
-    global $conn;
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `action_taken`= '$where';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
-
-// filtter with date
-function sa_getCountWhere($table, $to, $from)
-{
-    global $conn;
-
-    $sql = "SELECT COUNT(*) AS total_rows FROM $table WHERE `DIR` BETWEEN '$to' AND '$from';";
-    $result_fir = $conn->query($sql);
-    if ($result_fir->num_rows > 0) {
-        $row_fir = $result_fir->fetch_assoc();
-        return $row_fir['total_rows'];
-    } else {
-        return 0;
-    }
-}
 
 function dd($variable)
 {
@@ -352,4 +242,45 @@ function dd($variable)
     var_dump($variable);
     echo '</pre>';
     die();
+}
+
+
+
+function bankRequest($recordId)
+{
+    global $conn;
+    $sql = "SELECT acc_numbers.ifsc_code, acc_numbers.id, bank_names.bank_name, bank_names.id AS bank_id
+        FROM acc_numbers 
+        INNER JOIN bank_names 
+        ON acc_numbers.bank_name = bank_names.id  
+        WHERE acc_numbers.record_id = $recordId 
+        GROUP BY acc_numbers.ifsc_code;";
+    $result = mysqli_query($conn, $sql);
+
+    $data = [];
+
+    if (mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
+    }
+
+    return $data;
+}
+
+
+function requestStatus($recordId)
+{
+    $trackRequest = selectWhere('track_request', ['record_id' => $recordId]);
+    $status = 2; // No Request
+    if ($trackRequest) {
+        if ($trackRequest[0]['track_beneficiary'] == 1 || $trackRequest[0]['track_bank'] == 1 || $trackRequest[0]['track_socialMedia'] == 1) {
+            $status  = 1; // Active
+        }
+        if ($trackRequest[0]['track_beneficiary'] == 0 && $trackRequest[0]['track_bank'] == 0 && $trackRequest[0]['track_socialMedia'] == 0) {
+            $status = 0; // Not Active
+        }
+    }
+
+    return $status;
 }

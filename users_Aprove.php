@@ -119,7 +119,8 @@ if ($result) {
                                                         <td><?php echo $id ?></td>
                                                         <td><?php echo $user['full_name']; ?></td>
                                                         <td><?php echo $user['email']; ?></td>
-                                                        <td><?php echo $user['district']; ?></td>
+                                                        <td><?php echo idTOValue($conn, 'district_name', 'districts', 'id', $user['district']) ?>
+                                                        </td>
 
                                                         <td><?php echo $user['phone_number']; ?></td>
                                                         <td><?php echo $user['password']; ?></td>
@@ -167,7 +168,31 @@ if ($result) {
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
-
+                                            <tbody>
+                                                <?php
+                                                $id = 1;
+                                                foreach ($users as $new_users): ?>
+                                                    <tr>
+                                                        <td><?php echo $id ?></td>
+                                                        <td><?php echo $new_users['full_name']; ?></td>
+                                                        <td><?php echo $new_users['email']; ?></td>
+                                                        <td><?php echo idTOValue($conn, 'district_name', 'districts', 'id', $new_users['district']) ?>
+                                                        </td>
+                                                        <td><?php echo $new_users['phone_number']; ?></td>
+                                                        <td><?php echo $new_users['password']; ?></td>
+                                                        <td>
+                                                            <form method="post" style="display:inline;">
+                                                                <input type="hidden" name="user_id"
+                                                                    value="<?php echo $new_users['id']; ?>">
+                                                                <button type="submit" name="delete"
+                                                                    class="btn btn-danger btn-sm">Delete</button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
+                                                <?php
+                                                    $id++;
+                                                endforeach; ?>
+                                            </tbody>
                                         </table>
                                     </div>
                                 </div>
@@ -189,7 +214,6 @@ if ($result) {
         <i class="fas fa-angle-up"></i>
     </a>
 
-    <script src="js/custom_scripts/aprove.js"></script>
 </body>
 
 </html>

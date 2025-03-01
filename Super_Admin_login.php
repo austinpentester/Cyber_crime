@@ -95,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <!-- Nested Row within Card Body -->
                         <div class="row">
                             <div class="col-lg-6 d-none d-lg-block text-center">
-                                <img class="mt-5" src="logo.png" alt="">
+                                <img class="mt-5" src="./img/logo/logo.png" alt="">
                             </div>
                             <div class="col-lg-6">
                                 <div class="p-5">

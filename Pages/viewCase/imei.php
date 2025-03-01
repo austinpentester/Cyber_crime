@@ -11,7 +11,7 @@
             </form>
         </div>
         <div class="col-md-6">
-            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+            <table class="table table-bordered" id="imei-table-crime-section" width="100%" cellspacing="0">
                 <thead>
                     <tr>
                         <th>IMEI Number</th>

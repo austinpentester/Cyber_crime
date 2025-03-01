@@ -1,4 +1,6 @@
 <?php
+$recordId = isset($_GET['record_id'])  ? $_GET['record_id'] : '';
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_type']) && $_POST['request_type'] === 'save') {
 
@@ -103,5 +105,44 @@ function checkExists($table, $col, $slug, $data, $recordId)
         return true;
     } else {
         return false;
+    }
+}
+
+
+function verifyToken($token, $recordId)
+{
+    $currentTime = new DateTime();
+    $publicInfo = selectWhere('public_access', ['record_id' => $recordId, 'status' => 0]);
+
+    if (empty($publicInfo) || !isset($publicInfo[0]['token'], $publicInfo[0]['expiry'])) {
+        return 'Record not found or invalid parameters';
+    }
+
+    $storedToken = $publicInfo[0]['token'];
+    $expiryTime = new DateTime($publicInfo[0]['expiry']);
+
+    if ($storedToken != $token) {
+        return 'Token Invalid';
+    }
+
+    if ($currentTime > $expiryTime) {
+        return 'This link has expired';
+    }
+
+    return true;
+}
+
+
+if (isset($_POST['request']) && $_POST['request'] == 'fir-convert') {
+    $data = [
+        'case_type' => 'fir',
+        'case_no' => $_POST['firNumber'],
+        'copy_csr' => 1
+    ];
+
+    if (updateData('record', $data, ['id' => $recordId])) {
+        $message = " FIR Converted Successfully";
+        $_SESSION['message'] = $message;
+        header("Location: " . $_SERVER['HTTP_REFERER']);
     }
 }

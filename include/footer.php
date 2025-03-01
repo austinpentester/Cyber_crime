@@ -73,6 +73,7 @@
 <script src="js/custom_scripts/Reports.js"></script>
 <script src="js/custom_scripts/ajax.js"></script>
 <script src="js/script.js"></script>
+<script src="js/custom_scripts/view_case.js"></script>
 
 
 </body>
