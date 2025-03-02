@@ -101,7 +101,6 @@ function checkExists($table, $col, $slug, $data, $recordId)
             'slug' => $slug,
             'key_value' => $data,
         ];
-        insertData('matching_list', $data);
         return true;
     } else {
         return false;

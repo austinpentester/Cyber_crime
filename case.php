@@ -1,4 +1,8 @@
 <?php
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 require 'vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -40,7 +44,7 @@ $action_taken = isset($_GET['actionTaken']) ? $_GET['actionTaken'] : '';
 // Build the search and filter query dynamically
 $search_query = "WHERE $condition AND is_active=1 ";
 if (!empty($search)) {
-    $search_query .= " AND (case_no LIKE '%$search%' OR ncrp_no LIKE '%$search%' OR complint_type LIKE '%$search%' LIKE '%$search%')";
+    $search_query .= " AND (case_no LIKE '%$search%' OR ncrp_no LIKE '%$search%' OR complint_type LIKE '%$search%')";
 }
 
 if (!empty($case)) {
