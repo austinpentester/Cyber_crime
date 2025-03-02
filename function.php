@@ -250,11 +250,12 @@ function bankRequest($recordId)
 {
     global $conn;
     $sql = "SELECT acc_numbers.ifsc_code, acc_numbers.id, bank_names.bank_name, bank_names.id AS bank_id
-        FROM acc_numbers 
-        INNER JOIN bank_names 
-        ON acc_numbers.bank_name = bank_names.id  
-        WHERE acc_numbers.record_id = $recordId 
-        GROUP BY acc_numbers.ifsc_code;";
+        FROM acc_numbers
+        INNER JOIN bank_names
+        ON acc_numbers.bank_name = bank_names.id
+        WHERE acc_numbers.record_id = $recordId
+        GROUP BY acc_numbers.ifsc_code, acc_numbers.id, bank_names.bank_name, bank_names.id;";
+
     $result = mysqli_query($conn, $sql);
 
     $data = [];
